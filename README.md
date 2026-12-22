@@ -153,8 +153,6 @@ node tools/kb-200smart.mjs show cards/c024-memory-addressing-pointer-io-plan.md
 
 ## 重要边界
 
-- `.awl` 必须与数据块一起导入，否则参数初值为 0、程序可能“没反应”。
-- “编译通过”不等于“能画成梯形图”；必须在 MicroWIN 逐块翻看。
 - 系统块（CPU/固件、扩展模块、保持范围、通信、库存储器）不会随通用 `.smart` 能力自动配置，需按核对单在 MicroWIN 设置；扩展模块手工添加。
 - `MBUS_CTRL` / `MBUS_MSG` 是受保护库块，不能凭空生成 `CALL`；在程序中预留地址、建好符号，并在 MicroWIN 中手工插入指令。
 - 详细条目见 `AI使用说明.md` 与 `plc-gen/AGENTS.md`、`plc-gen/docs/deliverables-definition.md`。
