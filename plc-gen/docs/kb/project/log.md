@@ -1,6 +1,7 @@
 # 更新日志
 
 ## 2026-12-22
+* **Update**: 2026-12-22 按用户要求删除纯净项目使用者思维导图及对应模板，构建映射与文档引用同步移除 —— [project/process-plugin-architecture](process-plugin-architecture.md)
 * **Update**: 纯净项目保留可插拔工艺插件宿主：registry、契约、架构文档与宿主测试；排除中央供料与示例工艺骨架；构建 398/223 测试 —— [project/process-plugin-architecture](process-plugin-architecture.md)
 * **Update**: G70 更新：full 包移除、独立纯净项目构建，staging 测试残留按预期文件集合清理 —— [project/gotchas](gotchas.md)
 * **Update**: 移除 full 包，build-release 只生成独立纯净项目 dsh-auto-smart-pure；模板改为 repo/pure 两变体并清理测试残留 —— [project/process-plugin-architecture](process-plugin-architecture.md)

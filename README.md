@@ -25,7 +25,7 @@
 | `S7-200-SMART蒸馏技能/` | 56 张能力卡 / 17 个能力域；`plc-gen/tools/kb-200smart.mjs` 的运行时依赖 |
 | `dsh-plc-smart-0.1.1/` | 引擎封装插件：调用本机 STEP 7-Micro/WIN SMART 引擎生成/导出 `.smart`（MIT；生成 `.smart` 的依赖） |
 | `文件夹地图.md` | 整个项目的定位与目录规范 |
-| `AI使用说明.md` / `使用者思维导图.html` | 给 AI 的完整操作手册 / 给使用者的思维导图 |
+| `AI使用说明.md` | 给 AI 的完整操作手册 |
 
 ## 项目里有什么
 
@@ -34,7 +34,6 @@ dsh-auto-smart-pure/
 ├── README.md                 本文件
 ├── 文件夹地图.md              按目录说明每个位置放什么
 ├── AI使用说明.md              给 AI/自动化代理的完整操作手册（命令、契约、规则、边界）
-├── 使用者思维导图.html         给使用者的单文件交互式说明（打开即看）
 ├── S7-200-SMART蒸馏技能/      56 张能力卡 / 17 个能力域（官方手册摘要，带页锚点）
 ├── dsh-plc-smart-0.1.1/       `.smart` 官方引擎封装（smart-engine.exe 等）
 └── plc-gen/                   核心代码、工具、测试、文档
@@ -148,7 +147,7 @@ node tools/kb-200smart.mjs show cards/c024-memory-addressing-pointer-io-plan.md
 
 ## 给使用者与给 AI 的文档
 
-- **第一次接触**：打开 `使用者思维导图.html`，按“能做什么 → 怎么用 → 怎么养工艺 → 要盯什么”浏览。
+ - **第一次接触**：先看本文件“快速开始”，按提示词把项目交给 AI Agent；再浏览“这个项目能做什么”和“纯净包使用流程”。
 - **动手前**：读 `AI使用说明.md` 的防坑清单与最小上手；所有命令、规格字段、交付物契约、已知边界都在里面。
 - **规则与历史**：`plc-gen/AGENTS.md` 为规则总入口；`plc-gen/docs/deliverables-definition.md` 为交付物合同唯一来源；`plc-gen/docs/generation-norms.md` 为规范权威；`plc-gen/docs/kb/` 为实测事实库。
 
