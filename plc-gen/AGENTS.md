@@ -24,22 +24,25 @@
 - 产物编码:**GB18030/GBK + CRLF**(见 `lib/gbk-encode.mjs`)
 
 
-- **分层**与入口：通用本体（`core/`、`lib/`、`platform/`、`tools/`）；声明式入口是 `tools/plc-program.mjs`（`.awl`）与 `tools/gen-smart.mjs`（`.smart`）。
-- **本项目是通用 PLC 程序工具链（通用本体）**：不内置具体工艺插件、预置规格或工艺样本；具体工艺由使用者用自己的声明式 JSON spec 或脚本表达，工艺规格与样例放在使用者自己的目录中。
+- **分层**与入口：通用本体（`core/`、`lib/`、`platform/`、`tools/`）+ 可插拔工艺插件（`processes/<工艺>/`）；声明式入口是 `tools/plc-program.mjs`（`.awl`）与 `tools/gen-smart.mjs`（`.smart`）；插件接口见 `processes/README.md` 与 `docs/arch-process-plugin.md`。
+- **工艺插件**：宿主 `processes/registry.mjs` 启动时扫描 `processes/<目录>/index.mjs` 自动注册，删除目录即卸载；`node processes/registry.mjs` 列出已安装工艺。本项目不附带任何具体工艺或示例插件；具体工艺由使用者用自己的声明式 JSON spec、脚本或自己的插件表达，不要改宿主，也不要把工艺常量塞进 `lib/` 核心。
 
 
 ## 2. 构建 / 运行 / 测试(实测可跑)
 
 ```bash
 
+# 查看已安装工艺插件（宿主直接运行）
+node processes/registry.mjs
+
 # 通用声明式 spec → .smart(本体自带，不需要工艺插件)
 node tools/gen-smart.mjs examples/programs/pump_rotation.json -o samples/pump_rotation.smart
 
-# 全量测试：node --test 自动发现 test/
+# 全量测试：node --test 自动发现 test/ 与 processes/*/test/
 node --test
 
 
-# 全套测试(当前 217 条,必须全绿)
+# 全套测试(当前 223 条,必须全绿)
 # 知识库校验(OKF v0.2,当前 39 概念 / 0 问题)
 python tools/kb.py validate
 

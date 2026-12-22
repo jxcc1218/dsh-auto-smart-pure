@@ -2,7 +2,7 @@
 
 > 本页回答：本包准备了哪些工具、规范与成果，分别在哪。
 > 详细文件说明见 `docs/files-map.md`；规则总入口见 `AGENTS.md`。
-> 架构：通用本体（core / lib / platform / tools）+ 使用者自写声明式 spec / 脚本。
+> 架构：通用本体（core / lib / platform / tools）+ 可插拔工艺插件（`processes/`，本项目只带宿主与契约）+ 使用者自写声明式 spec / 脚本。
 
 # 一、成果与样本
 
@@ -45,6 +45,7 @@ lib/                                      ← 通用库
 
 platform/                                 ← 平台适配与 .smart 容器改写
 core/                                     ← 工艺无关内核（拆网/审计/STL 对齐）
+processes/                                ← 工艺插件层（宿主 registry.mjs、README.md；当前未安装插件）
 test/                                     ← 全部测试（node --test 自动发现）
 ```
 
@@ -55,6 +56,7 @@ docs/
 ├── generation-norms.md                   生成规范唯一权威
 ├── files-map.md / project-assets-map.md  文件地图 / 本资产总览
 ├── deliverables-definition.md            交付物合同
+├── arch-process-plugin.md                 工艺插件架构与契约说明
 ├── io-addressing-rules.md                硬件地址规则
 ├── kb/                                   知识库（OKF v0.2；概念数以 AGENTS.md §2 为准）
 │   ├── index.md
@@ -68,7 +70,7 @@ docs/
 
 完整条文见 `AGENTS.md` 与 `docs/generation-norms.md`，KB 踩坑见 `docs/kb/project/gotchas.md`。
 
-- 通用本体只保留通用规则；工艺规则、规格参数与专属知识由使用者按自己的设备沉淀。
+- 通用本体只保留通用规则；工艺规则、规格参数与专属知识由使用者按自己的设备沉淀，可做成 `processes/` 下的可插拔插件。
 - 新知识回写 KB 并同步 skill；提交前跑 `node --test`、`python tools/rulecheck.py --skip R7`、`python tools/kb.py validate`。
 - 规格示例看 `examples/`。
 

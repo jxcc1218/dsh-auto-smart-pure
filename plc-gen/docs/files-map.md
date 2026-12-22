@@ -64,6 +64,14 @@
 |---|---|
 | 可移植插件主机源码(`plc_program` 工具;动态插件 id=`plcg-1`,重建说明见文中注) | `plugins/plcg1.host.mjs` |
 
+### 1.5b 可插拔工艺插件(宿主与契约)
+| 功能 | 文件 |
+|---|---|
+| **工艺插件宿主**:启动时扫描 `processes/*/index.mjs` 自动注册;校验必需导出与唯一 id;直接运行列出已安装工艺 | `processes/registry.mjs` ★ |
+| 插件契约、安装/卸载、目录约定与最小代码模板 | `processes/README.md` |
+| 插件化架构、测试与自检说明 | `docs/arch-process-plugin.md` |
+| 宿主测试（自动发现、空目录、坏插件、重复 id） | `test/process-registry.test.mjs` |
+
 ### 1.6 系统块配置核对单(参考性,全新·2026 会话加)
 | 功能 | 文件 |
 |---|---|

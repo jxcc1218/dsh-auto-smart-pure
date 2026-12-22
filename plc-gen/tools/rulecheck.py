@@ -357,7 +357,6 @@ STALE_DOC_PATHS = [
     'test/io-sheet-reader.test.mjs',
     'test/lad-budget-cli.test.mjs',
     'test/multicircuit-gen.test.mjs',
-    'test/process-registry.test.mjs',
     'test/scale-multicircuit.test.mjs',
     'test/signal-modules-plan.test.mjs',
     'test/symbol-table-text.test.mjs',

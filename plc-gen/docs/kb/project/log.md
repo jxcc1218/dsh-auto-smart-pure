@@ -1,6 +1,7 @@
 # 更新日志
 
 ## 2026-12-22
+* **Update**: 纯净项目保留可插拔工艺插件宿主：registry、契约、架构文档与宿主测试；排除中央供料与示例工艺骨架；构建 398/223 测试 —— [project/process-plugin-architecture](process-plugin-architecture.md)
 * **Update**: G70 更新：full 包移除、独立纯净项目构建，staging 测试残留按预期文件集合清理 —— [project/gotchas](gotchas.md)
 * **Update**: 移除 full 包，build-release 只生成独立纯净项目 dsh-auto-smart-pure；模板改为 repo/pure 两变体并清理测试残留 —— [project/process-plugin-architecture](process-plugin-architecture.md)
 * **Update**: 新增 G69：交付物命名改为 <名称>_符号表.xlsx 与 <名称>_README.md；README 写清 .smart 与 JSON 生成源定位（JSON 非 MicroWIN 导入件）；gen-smart 同步 README 主工程状态；多回路与发布模板同步 —— [project/gotchas](gotchas.md)

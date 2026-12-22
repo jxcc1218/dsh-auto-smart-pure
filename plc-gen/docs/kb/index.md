@@ -36,5 +36,5 @@ okf_version: "0.2"
 * [官方手册 PDF](../official/s7-200_SMART_system_manual_zh-CHS.pdf) - 一手资料原文(1130 页),查页工具 `python tools/kb.py page N`
 * [生成规范](../../generation-norms.md) - `.awl` 生成的唯一权威规范
 * [I/O 地址分配规则](../../io-addressing-rules.md) - 硬件地址规则(官方 + 主人纠正)
-* 工艺规范库 - 本包不含预置工艺规范；可在自己的项目 `docs/` 中按需沉淀
+* 工艺规范库 - 本项目不预置具体工艺规范；工艺知识可随你的插件放在 `processes/<工艺>/docs/`，或在自己的项目 `docs/` 中按需沉淀
 * [交付物定义](../../deliverables-definition.md) - 一个项目该交付什么

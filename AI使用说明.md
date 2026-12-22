@@ -1,7 +1,7 @@
 # AI 使用说明（通用 PLC 程序工具链）
 
-> **读者：AI / 自动化代理。** 本文件覆盖本项目**全部能力**：声明式生成、`.smart` 一键生成、STL↔LAD 与按需 HTML 审图、符号表/数据块/系统块核对单、`.smart` 平台层、知识库与技能卡、规则自检、测试与扩展方式。
-> 本项目不包含任何预置工艺规格或工艺样本生成器；具体工艺由使用者用自己的声明式 JSON spec 或脚本表达。
+> **读者：AI / 自动化代理。** 本文件覆盖本项目**全部能力**：声明式生成、`.smart` 一键生成、STL↔LAD 与按需 HTML 审图、符号表/数据块/系统块核对单、`.smart` 平台层、可插拔工艺插件、知识库与技能卡、规则自检、测试与扩展方式。
+> 本项目不附带任何具体或示例工艺插件、预置工艺规格或工艺样本生成器；具体工艺由使用者用自己的声明式 JSON spec、脚本或自己的插件表达。
 
 ---
 
@@ -22,9 +22,10 @@ plc-gen/
 ├── tools/                 命令行入口 + 维护/研究探针
 ├── lib/ core/ adapters/   核心库
 ├── platform/              .smart 容器平台层
+├── processes/             可插拔工艺插件层：宿主 registry.mjs 与契约说明（当前未安装插件）
 ├── examples/              声明式 spec / 符号 / 数据块示例
 ├── samples/               通用样例与测试夹具
-├── test/                  217 条自动化测试（node --test）
+├── test/                  223 条自动化测试（node --test）
 ├── docs/                  规范、文件地图、知识库、路线图、交接
 ├── AGENTS.md              规则总入口（15 条铁律）
 ├── PORTING.md             换机/换平台移植说明
@@ -34,7 +35,7 @@ plc-gen/
 
 包根同级的 `S7-200-SMART蒸馏技能/` 是 56 张能力卡 / 17 域；`dsh-plc-smart-0.1.1/` 是 `.smart` 官方引擎封装。**以下命令都在 `plc-gen/` 目录执行。**
 
-本项目聚焦通用声明式路线与核心工具；多回路批量生成、表格驱动与工艺专用交付器等，由使用者按 §5 复用核心库自行扩展。
+本项目聚焦通用声明式路线与核心工具，并提供可插拔工艺插件宿主；多回路批量生成、表格驱动与工艺专用交付器等，可由使用者按 §5 复用核心库或写成插件扩展。
 
 ---
 
@@ -57,7 +58,7 @@ plc-gen/
 ## 3. 验证门禁（改任何东西都要跑）
 
 ```bash
-node --test                          # 自动发现 test/*.test.mjs，当前 217 条，必须全绿
+node --test                          # 自动发现 test/*.test.mjs，当前 223 条，必须全绿
 python tools/rulecheck.py --skip R7  # 10 项断言；R7=工作区干净，仅在 Git 仓库内自查用
 python tools/kb.py validate          # 当前 39 概念 / 0 问题
 ```
@@ -153,15 +154,27 @@ node tools/plc-program.mjs examples/programs/pump_rotation.json -o samples/pump_
 5. **如实汇报边界**：未在 MicroWIN 实际导入编译时，只能写“生成/静态/模拟验证通过，未上机编译”，不得写成“已编译验证”。
 ---
 
-## 5. 扩展自己的工艺（不依赖插件系统）
+## 5. 扩展自己的工艺（声明式、脚本或可插拔插件）
 
-本项目没有插件注册表，也不需要；工艺扩展就是“写你自己的 spec 与脚本”，可复用核心库：
+工艺扩展有两条路：轻量需求直接写 spec；需要可安装/卸载、可带独立测试和文档的工艺包时做成插件。两种方式都可复用核心库，**不要把工艺常量塞进 `lib/` 核心**。
+
+### 5.1 直接写 spec 或脚本
 
 1. **单项目小规模**：直接写 `spec.json`（§4.2）→ `plc-program.mjs`。把项目 spec/输出放你自己的目录；要复用就做成脚本。
-2. **多回路/批量/表格驱动**：在自己的工程里写生成脚本，导入本项目 `lib/plc-builder.mjs`、`core/branch.mjs`（拆网/行预算）、`core/audit.mjs`（审计）、`adapters/smart200-awl.mjs`（输出），自己实现规格表 → 网络/地址规划；**不要把工艺常量塞进 `lib/` 核心**。
+2. **多回路/批量/表格驱动**：在自己的工程里写生成脚本，导入本项目 `lib/plc-builder.mjs`、`core/branch.mjs`（拆网/行预算）、`core/audit.mjs`（审计）、`adapters/smart200-awl.mjs`（输出），自己实现规格表 → 网络/地址规划。
 3. **地址规划必须自证**：你自写的规划器要内置越界/号段/跨族重叠审计，配套越界拒绝测试（参考 R2 的要求）；不得在生成器里各拼一套 `byte.bit`。
 4. **配规则与样本**：项目内保留规格源（唯一规模参数处）、IO/符号/数据块来源、测试样本与人工验收记录；工艺知识写入你自己的 `docs/`，不要覆盖核心 KB。
 5. **必须进测试**：不等长回路、边界规模、越界拒绝、重复线圈、行预算/支路数都要覆盖。
+
+### 5.2 可插拔工艺插件（`processes/`）
+
+宿主 `processes/registry.mjs` 启动时扫描 `processes/<目录>/index.mjs` 自动注册，**安装=复制插件目录，卸载=删除目录**，不改宿主、不改引擎。宿主说明与最小代码模板见 `processes/README.md`，分层与契约见 `docs/arch-process-plugin.md`。
+
+1. **先看契约**：`index.mjs` 至少导出 `meta`（唯一 `id`、`blocks[]`）、`listBlocks()`、`generateBlock(plan, blockId, opts)`；块生成返回 S7-200 SMART STL 行数组。`processes/README.md` 有可直接照抄的最小形态。
+2. **看已安装插件**：在 `plc-gen/` 下执行 `node processes/registry.mjs`；未安装时输出 `[]`，不会报错。
+3. **插件目录建议**：`processes/<工艺>/index.mjs`（入口），其余 `blocks/`、`lib/`、`tools/`、`docs/`、`samples/`、`test/` 自行组织；插件可 `import` 本体的 `core/`、`lib/`、`platform/`、`tools/`，本体不反向依赖插件。
+4. **测试与自检**：插件测试放在 `processes/<工艺>/test/`，`node --test` 自动发现并在独立进程运行；改代码后仍跑全量 `node --test`、`python tools/rulecheck.py --skip R7`、`python tools/kb.py validate`。
+5. **只在需要时做插件**：单项目小需求优先 §4 的声明式 spec；插件适合需要反复复用、可分享或可卸载的工艺能力。本项目不附带具体或示例插件，按契约自行编写即可。
 
 ---
 
@@ -178,6 +191,7 @@ node tools/plc-program.mjs examples/programs/pump_rotation.json -o samples/pump_
 | `awl2html.mjs` | `.awl` → 单文件 HTML 梯形图（**可选兜底：仅存在无法生成的程序块且使用者明确选择时使用**；不是默认交付物） | `<file.awl> [--out x.html]` |
 | `symbols-xlsx.mjs` | 独立符号 JSON → 多表 `.xlsx` | `<symbols.json> [-o out.xlsx] [--inspect]` |
 | `data-block.mjs` | 数据块 JSON → ASCII 文本（GBK/CRLF） | `<db.json> [-o out.txt] [--inspect]` |
+| `../processes/registry.mjs`（插件宿主） | 列出已安装工艺插件；启动时自动扫描 `processes/*/index.mjs` | `node processes/registry.mjs` |
 | `apply-comments.mjs` | 按规则 JSON 注入 POU/网络注释 | `<in.awl> --rules <规则.json> [-o out.awl] [--inspect] [--replace]`；**规则文件由调用方显式提供 `--rules`**（不传时默认路径 `lib/comments-rules.json` 不存在会报错退出）<!-- rulecheck:allow R9 说明默认规则文件不存在 --> |
 | `sysblock.mjs` | `.smart` 系统块只读字段查看/核对/按需改写 | `show <in.smart>` / `check <in.smart>` / `set <in.smart> --out <out.smart> [--retentive "VB0–VB4561"] [--retentive-slot N] [--retentive-offset N] [--cpu SR60]` |
 | `inspect-smart.mjs` | 打印 `.smart` 容器头信息 + 解包 + 可读摘要 | `<file.smart>` |
@@ -328,7 +342,7 @@ python tools/kb.py log <概念id> "说明"               # 记日志（改 KB �
 
 ### 10.5 测试与规则
 
-- 全套 `node --test` 自动发现 `test/*.test.mjs`；当前 217 条，加测试后更新 `AGENTS.md` §2 数字（R4 会核）。
+- 全套 `node --test` 自动发现 `test/*.test.mjs` 与 `processes/*/test/*.test.mjs`；当前 223 条，加测试后更新 `AGENTS.md` §2 数字（R4 会核）。
 - 规则自检 `rulecheck.py` 在本项目 10 项（R2 无规划器则跳过并 ✓）；判据边界见 `AGENTS.md` §2b，改判据先造反例验失败路径。
 - 新知识先落 `docs/kb/project/gotchas.md` 等 KB 概念并 `kb.py log`，再同步本文件/技能（如有）。
 
@@ -338,7 +352,8 @@ python tools/kb.py log <概念id> "说明"               # 记日志（改 KB �
 
 ```bash
 cd <包>/plc-gen
-node --test                                  # 先确认 217 条全绿
+node --test                                  # 先确认 223 条全绿
+node processes/registry.mjs                  # 查看已安装工艺插件（未安装时输出 []）
 node tools/plc-program.mjs examples/programs/motor_control.json --inspect
 node tools/plc-program.mjs examples/programs/pump_rotation.json -o samples/pump_rotation.awl
 # 可选兜底（默认不交付；仅当存在无法生成的程序块且使用者明确选择时）
@@ -365,7 +380,8 @@ node tools/plc-program.mjs examples/programs/pump_rotation.json -o samples/pump_
 | STL↔LAD 判据/拆网规则 | `.dsh/skills/smart200-plc/SKILL.md`（尤其 §6.1）；非 DSH 平台直接读该原文 |
 | 生成路线/分级 | `docs/roadmap.md` |
 | 换机/换平台 | `PORTING.md`；本项目不写入本机专用路径（原机 `D:\DSH\...` 一律理解为本项目所在目录） |
+| 工艺插件宿主/契约 | `processes/README.md`、`processes/registry.mjs`；架构见 `docs/arch-process-plugin.md` |
 | 历史交接 | `HANDOFF.md`、`docs/交接-STL反推与HTML梯形图-2026-12-16.md`（可能提及已不随包提供的工艺样例，以本文件与 README 为准） |
 | DSH 平台插件 | `plugins/plcg1.host.mjs` + `docs/dsh-plugin-packaging.md`；仅 DSH 平台需要，其他平台忽略 |
 
-**一句话**：用声明式 spec 在 MicroWIN 里产出可导入、可逐块验收的梯形图；地址/线圈/行预算/编码与系统块边界按 `AGENTS.md` 与 `docs/deliverables-definition.md` 自查；工艺扩展由你写 spec 与脚本，不依赖任何内置工艺。
+**一句话**：用声明式 spec 在 MicroWIN 里产出可导入、可逐块验收的梯形图；地址/线圈/行预算/编码与系统块边界按 `AGENTS.md` 与 `docs/deliverables-definition.md` 自查；工艺扩展可以用你写的 spec 与脚本，也可以按 `processes/README.md` 做成可插拔工艺插件。

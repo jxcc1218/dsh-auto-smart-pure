@@ -3,7 +3,7 @@
 把自然语言/结构化需求变成 **STEP 7-Micro/WIN SMART** 可导入并渲染成梯形图（LAD）的 `.awl` 程序；配合官方引擎封装可进一步生成 `.smart` 工程。
 
 
-本项目是独立发布的通用 PLC 程序工具链，提供与具体工艺无关的**通用声明式路线**、核心算法库、规则与知识库；任何工艺都可以用你自己的 JSON spec 或脚本表达，不需要改核心代码。本项目不内置具体工艺规格或工艺样本生成器。
+本项目是独立发布的通用 PLC 程序工具链，提供与具体工艺无关的**通用声明式路线**、核心算法库、规则与知识库，并采用 **通用本体 + 可插拔工艺插件** 结构：内置插件宿主 `plc-gen/processes/registry.mjs` 与契约说明。任何工艺都可以用你自己的 JSON spec、脚本或插件表达，不需要改核心代码；本项目不附带任何具体或示例工艺插件、预置规格或工艺样本生成器。
 
 ## 这个项目能做什么
 
@@ -13,7 +13,7 @@
 - **符号表与数据块**：声明式符号 JSON → 多列表 `.xlsx`；数据块 JSON → ASCII 文本（GBK/CRLF）。
 - **`.smart` 平台能力**：引擎构建/导出封装、SH3 容器只读检查、CPU 型号改写、保持范围读写、I/O 符号表、系统块只读解析等（详见 `plc-gen/platform/` 与边界说明）。
 - **规则自检与知识库**：`tools/rulecheck.py` 10 项断言；56 张 S7-200 SMART 官方技能卡；`docs/kb/` 知识库与实测坑记录。
-- **完整测试网**：`node --test` 自动发现 217 条测试，覆盖指令表、STL↔LAD、SVG、编码、声明式生成、`.smart` 生成/读写与错误路径。
+- **完整测试网**：`node --test` 自动发现 223 条测试，覆盖指令表、STL↔LAD、SVG、编码、声明式生成、`.smart` 生成/读写与错误路径。
 
 
 ## 仓库结构
@@ -21,6 +21,7 @@
 | 路径 | 说明 |
 |---|---|
 | `plc-gen/` | 主项目：通用本体（`core/`、`lib/`、`platform/`、`tools/`）、样本、测试与项目文档 |
+| `plc-gen/processes/` | 可插拔工艺插件层：宿主 `registry.mjs` 与契约说明；安装插件只需复制目录 |
 | `S7-200-SMART蒸馏技能/` | 56 张能力卡 / 17 个能力域；`plc-gen/tools/kb-200smart.mjs` 的运行时依赖 |
 | `dsh-plc-smart-0.1.1/` | 引擎封装插件：调用本机 STEP 7-Micro/WIN SMART 引擎生成/导出 `.smart`（MIT；生成 `.smart` 的依赖） |
 | `文件夹地图.md` | 整个项目的定位与目录规范 |
@@ -37,10 +38,11 @@ dsh-auto-smart-pure/
 ├── S7-200-SMART蒸馏技能/      56 张能力卡 / 17 个能力域（官方手册摘要，带页锚点）
 ├── dsh-plc-smart-0.1.1/       `.smart` 官方引擎封装（smart-engine.exe 等）
 └── plc-gen/                   核心代码、工具、测试、文档
+    ├── processes/             可插拔工艺插件层（宿主与契约；安装你的工艺插件）
     ├── tools/                 命令行入口与维护工具
     ├── lib/ core/ adapters/   中性模型、构造器、指令表、STL↔LAD、SVG、编码、XLSX、平台读写
     ├── examples/              声明式 spec、符号与数据块示例
-    ├── test/                  217 条自动化测试
+    ├── test/                  223 条自动化测试
     ├── docs/                  规范、交付定义、文件地图、知识库、路线图
     └── samples/               通用样例与 `.smart` 测试夹具
 ```
@@ -56,7 +58,7 @@ dsh-auto-smart-pure/
 
 ```bash
 cd plc-gen
-node --test                            # 自动发现 test/（当前 217 条）
+node --test                            # 自动发现 test/ 与 processes/*/test/（当前 223 条）
 python tools/rulecheck.py --skip R7    # 铁律自检（10 项）
 python tools/kb.py validate            # 知识库校验（当前 39 概念）
 
@@ -69,9 +71,20 @@ node tools/gen-smart.mjs examples/programs/pump_rotation.json -o samples/pump_ro
 # 可选兜底（默认不交付；仅当存在无法生成的程序块且使用者明确选择时）
 # node tools/awl2html.mjs samples/pump_rotation.awl --out samples/pump_rotation.html
 
+# 查看已安装工艺插件（当前未安装，安装后列出）
+node processes/registry.mjs
+
 ```
 
 > 生成产物请使用项目内相对路径；`samples/` 下以下划线开头的输出默认被 `.gitignore` 忽略，用完可删。
+
+
+## 工艺插件（可插拔）
+
+- 宿主 `processes/registry.mjs` 启动时扫描 `processes/<目录>/index.mjs` 自动注册；安装=复制插件目录，卸载=删除目录，不改宿主。
+- 查看已安装工艺：`node processes/registry.mjs`。
+- 接口契约、目录约定与最小代码模板见 `plc-gen/processes/README.md` 与 `plc-gen/docs/arch-process-plugin.md`。
+- 本项目不附带任何具体或示例工艺插件；按契约加入你的插件目录即可。
 
 
 ## 技能卡库
@@ -94,6 +107,8 @@ node tools/kb-200smart.mjs show cards/c024-memory-addressing-pointer-io-plan.md
 ## 项目文档
 
 - `plc-gen/AGENTS.md`：项目规则总入口（15 条铁律、固定动作、禁止清单）
+- `plc-gen/processes/README.md`：工艺插件契约、安装/移除与已安装查看
+- `plc-gen/docs/arch-process-plugin.md`：本体与插件分层架构
 - `plc-gen/HANDOFF.md`：续接与任务板
 - `plc-gen/PORTING.md`：换机器/换 AI 平台移植说明
 - `plc-gen/docs/`：规范、交付定义、知识库、路线图

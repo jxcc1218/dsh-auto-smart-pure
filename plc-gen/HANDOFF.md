@@ -174,11 +174,10 @@ node processes/中央供料/tools/gen-smart.mjs --spec 中央供料
      先在已真机验证的 200 SMART 引擎上重构,再把分层复用到博途。
   2. **【三层架构落地(阶段1–6)】**:`processes/`(工艺,可插拔)+ `core/`(内核,工艺无关)
      + `platform/`(适配,平台相关)。新增 CLI:`--process <工艺名>` / `--list-processes`。
-  3. **【加工艺 = 3 步】** 复制 `processes/_示例工艺/` → 改 meta 与 blocks → `registry.mjs` 登记一行。
-     **引擎/CLI/测试都不用改。**
+  3. **【加工艺 = 2 步（2026-12-22 更新）】** 按 `processes/README.md` 契约创建 `processes/<工艺>/index.mjs` → 实现 `meta`/`listBlocks()`/`generateBlock()`；宿主 `registry.mjs` 自动发现，**不需要手工登记**（源码仓库的 `_示例工艺/` 可作起点；纯净项目不含示例骨架）。**引擎/CLI/测试都不用改。**
   4. **【重构零风险的证明】**:6 个阶段全程 **产物逐字节不变**
      (`awl=f2e663b62088c291`、`数据块=54492529afae8f99`)+ 测试 **150→155 全绿**。
-  5. **【新增测试】** `processes/中央供料/test/process-registry.test.mjs`(5 例:接口契约/未知工艺报错/示例工艺可独立生成)。
+  5. **【新增测试】** `test/process-registry.test.mjs`（6 例：接口契约、未知工艺报错、示例工艺可独立生成等；纯净项目无示例工艺时相关分支跳过）。
   6. **【文档】** `docs/arch-process-plugin.md` 已更新为"已完成"+ 加工艺/换平台操作步骤。
   7. **【移植包已同步】** `PLC项目/_移植包-to-TIA/` 增 `01-制度规则/参考-三层架构.md`,
      并在说明里标注:`core/` 可移但须复核(**其 LAD 限制是 MicroWIN 经验,非通用真理**)。
