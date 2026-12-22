@@ -1,0 +1,759 @@
+{
+  "title": "多泵轮休与故障投切",
+  "description": "4台水泵两两组合轮换运行、30分钟定时轮休、故障自动隔离、声光报警、一键启停。组合号VW100(1..6)选定当前双泵组合;M1.0..M1.5=组合1..6选通;M2.0..M2.3=泵故障自锁。",
+  "blocks": [
+    {
+      "type": "OB",
+      "name": "主程序",
+      "number": "1",
+      "networks": [
+        {
+          "comment": "一键启动 I0.0:自锁总运行 M0.0",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "I0.0"
+            },
+            {
+              "kind": "set",
+              "addr": "M0.0",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "一键停止 I0.1:复位总运行 M0.0",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "I0.1"
+            },
+            {
+              "kind": "reset",
+              "addr": "M0.0",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "停机态复位全部泵输出与故障自锁",
+          "rungs": [
+            {
+              "kind": "insn",
+              "mnemonic": "LDN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 0,
+                    "bit": 0,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "reset",
+              "addr": "Q0.2",
+              "n": 4
+            },
+            {
+              "kind": "reset",
+              "addr": "M2.0",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "comment": "停机态把组合号 VW100 预置为 1",
+          "rungs": [
+            {
+              "kind": "insn",
+              "mnemonic": "LDN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 0,
+                    "bit": 0,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "box",
+              "mnemonic": "MOV_W",
+              "operands": [
+                1,
+                "VW100"
+              ]
+            }
+          ]
+        },
+        {
+          "comment": "30分钟轮休定时 T37(运行中计时,100ms基础 PT=18000)",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "box",
+              "mnemonic": "TON",
+              "operands": [
+                "T37",
+                18000
+              ]
+            }
+          ]
+        },
+        {
+          "comment": "定时到点 T37:置位轮换脉冲 M3.0(随后在推进网复位)",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "T37"
+            },
+            {
+              "kind": "set",
+              "addr": "M3.0",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "组合号加一并复位定时器与轮换脉冲(1..6轮换;T37重触发)",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M3.0"
+            },
+            {
+              "kind": "box",
+              "mnemonic": "INC_W",
+              "operands": [
+                "VW100"
+              ]
+            },
+            {
+              "kind": "reset",
+              "addr": "M3.0",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "T37 到点后复位自身使能,开始下一轮 30 分钟计时",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "T37"
+            },
+            {
+              "kind": "reset",
+              "addr": "T37",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "组合号超过 6 回卷为 1",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW>=",
+              "operands": [
+                "VW100",
+                7
+              ]
+            },
+            {
+              "kind": "box",
+              "mnemonic": "MOV_W",
+              "operands": [
+                1,
+                "VW100"
+              ]
+            }
+          ]
+        },
+        {
+          "comment": "组合1选通(P1+P2):组合号=1 且 总运行(成员标志,故障由泵输出自隔离)",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                1
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.0"
+            }
+          ]
+        },
+        {
+          "comment": "组合2选通(P1+P3):组合号=2 且 总运行",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                2
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.1"
+            }
+          ]
+        },
+        {
+          "comment": "组合3选通(P1+P4):组合号=3 且 总运行",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                3
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.2"
+            }
+          ]
+        },
+        {
+          "comment": "组合4选通(P2+P3):组合号=4 且 总运行",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                4
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.3"
+            }
+          ]
+        },
+        {
+          "comment": "组合5选通(P2+P4):组合号=5 且 总运行",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                5
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.4"
+            }
+          ]
+        },
+        {
+          "comment": "组合6选通(P3+P4):组合号=6 且 总运行",
+          "rungs": [
+            {
+              "kind": "box",
+              "mnemonic": "LDW=",
+              "operands": [
+                "VW100",
+                6
+              ]
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "coil",
+              "addr": "M1.5"
+            }
+          ]
+        },
+        {
+          "comment": "泵1输出 Q0.2 = (组合1或2或3选通) 且 总运行 且 非故障1",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M1.0"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.1"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.2"
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "insn",
+              "mnemonic": "AN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 2,
+                    "bit": 0,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.2"
+            }
+          ]
+        },
+        {
+          "comment": "泵2输出 Q0.3 = (组合1或4或5选通) 且 总运行 且 非故障2",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M1.0"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.3"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.4"
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "insn",
+              "mnemonic": "AN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 2,
+                    "bit": 1,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.3"
+            }
+          ]
+        },
+        {
+          "comment": "泵3输出 Q0.4 = (组合2或4或6选通) 且 总运行 且 非故障3",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M1.1"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.3"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.5"
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "insn",
+              "mnemonic": "AN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 2,
+                    "bit": 2,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.4"
+            }
+          ]
+        },
+        {
+          "comment": "泵4输出 Q0.5 = (组合3或5或6选通) 且 总运行 且 非故障4",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M1.2"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.4"
+            },
+            {
+              "kind": "or",
+              "addr": "M1.5"
+            },
+            {
+              "kind": "and",
+              "addr": "M0.0"
+            },
+            {
+              "kind": "insn",
+              "mnemonic": "AN",
+              "operands": [
+                {
+                  "kind": "point",
+                  "point": {
+                    "area": "m",
+                    "offset": 2,
+                    "bit": 3,
+                    "type": "bool"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.5"
+            }
+          ]
+        },
+        {
+          "comment": "泵故障检测与自锁 P1(运行且I0.2故障=1 -> 置M2.0)",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "Q0.2"
+            },
+            {
+              "kind": "and",
+              "addr": "I0.2"
+            },
+            {
+              "kind": "set",
+              "addr": "M2.0",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "泵故障自锁 P2(I0.3) -> M2.1",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "Q0.3"
+            },
+            {
+              "kind": "and",
+              "addr": "I0.3"
+            },
+            {
+              "kind": "set",
+              "addr": "M2.1",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "泵故障自锁 P3(I0.4) -> M2.2",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "Q0.4"
+            },
+            {
+              "kind": "and",
+              "addr": "I0.4"
+            },
+            {
+              "kind": "set",
+              "addr": "M2.2",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "泵故障自锁 P4(I0.5) -> M2.3",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "Q0.5"
+            },
+            {
+              "kind": "and",
+              "addr": "I0.5"
+            },
+            {
+              "kind": "set",
+              "addr": "M2.3",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "comment": "任一台泵故障 -> 声报警 Q0.0",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M2.0"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.1"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.2"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.3"
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.0"
+            }
+          ]
+        },
+        {
+          "comment": "任一台泵故障 -> 光报警 Q0.1",
+          "rungs": [
+            {
+              "kind": "contact",
+              "addr": "M2.0"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.1"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.2"
+            },
+            {
+              "kind": "or",
+              "addr": "M2.3"
+            },
+            {
+              "kind": "coil",
+              "addr": "Q0.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "symbols": {
+    "title": "4泵轮休与故障投切_符号表",
+    "tables": [
+      {
+        "name": "输入输出符号",
+        "rows": [
+          [
+            "总启动",
+            "I0.0",
+            "一键启动按钮"
+          ],
+          [
+            "总停止",
+            "I0.1",
+            "常闭停止按钮"
+          ],
+          [
+            "泵1故障",
+            "I0.2",
+            "泵1 热继电器/故障输入"
+          ],
+          [
+            "泵2故障",
+            "I0.3",
+            "泵2 热继电器/故障输入"
+          ],
+          [
+            "泵3故障",
+            "I0.4",
+            "泵3 热继电器/故障输入"
+          ],
+          [
+            "泵4故障",
+            "I0.5",
+            "泵4 热继电器/故障输入"
+          ],
+          [
+            "报警声",
+            "Q0.0",
+            "蜂鸣器输出"
+          ],
+          [
+            "报警灯",
+            "Q0.1",
+            "报警指示灯输出"
+          ],
+          [
+            "泵1",
+            "Q0.2",
+            "1# 泵运行输出"
+          ],
+          [
+            "泵2",
+            "Q0.3",
+            "2# 泵运行输出"
+          ],
+          [
+            "泵3",
+            "Q0.4",
+            "3# 泵运行输出"
+          ],
+          [
+            "泵4",
+            "Q0.5",
+            "4# 泵运行输出"
+          ]
+        ]
+      },
+      {
+        "name": "内部中间位",
+        "rows": [
+          [
+            "总运行",
+            "M0.0",
+            "系统总运行自锁位"
+          ],
+          [
+            "组合1",
+            "M1.0",
+            "组合编码 1(泵1+泵2)"
+          ],
+          [
+            "组合2",
+            "M1.1",
+            "组合编码 2(泵1+泵3)"
+          ],
+          [
+            "组合3",
+            "M1.2",
+            "组合编码 3(泵1+泵4)"
+          ],
+          [
+            "组合4",
+            "M1.3",
+            "组合编码 4(泵2+泵3)"
+          ],
+          [
+            "组合5",
+            "M1.4",
+            "组合编码 5(泵2+泵4)"
+          ],
+          [
+            "组合6",
+            "M1.5",
+            "组合编码 6(泵3+泵4)"
+          ],
+          [
+            "故障1",
+            "M2.0",
+            "泵1 故障自锁位"
+          ],
+          [
+            "故障2",
+            "M2.1",
+            "泵2 故障自锁位"
+          ],
+          [
+            "故障3",
+            "M2.2",
+            "泵3 故障自锁位"
+          ],
+          [
+            "故障4",
+            "M2.3",
+            "泵4 故障自锁位"
+          ]
+        ]
+      },
+      {
+        "name": "数据寄存器",
+        "rows": [
+          [
+            "组合号",
+            "VW100",
+            "当前轮换组合编码 1..6"
+          ],
+          [
+            "健康数",
+            "VW110",
+            "健康泵数量(运行统计)"
+          ],
+          [
+            "累计1",
+            "VW112",
+            "泵1 累计运行时长"
+          ],
+          [
+            "累计2",
+            "VW114",
+            "泵2 累计运行时长"
+          ],
+          [
+            "累计3",
+            "VW116",
+            "泵3 累计运行时长"
+          ],
+          [
+            "累计4",
+            "VW118",
+            "泵4 累计运行时长"
+          ]
+        ]
+      }
+    ]
+  }
+}

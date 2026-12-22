@@ -1,0 +1,22 @@
+ORGANIZATION_BLOCK 程序块:OB1
+TITLE=Box_Instr_Test
+// target: TON timer, CTU counter, MOVW, compare  (ASCII-only for now)
+BEGIN
+Network 1 
+LD     I0.0
+TON    T37, +100
+LD     T37
+=      Q0.0
+Network 2 
+LD     I0.1
+LD     I0.2
+CTU    C0, +5
+LD     C0
+=      Q0.1
+Network 3 
+LD     I0.3
+MOVW   +1234, VW100
+Network 4 
+LDW>=  VW100, +100
+=      Q0.2
+END_ORGANIZATION_BLOCK

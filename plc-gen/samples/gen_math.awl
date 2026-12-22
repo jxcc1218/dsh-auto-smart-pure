@@ -1,0 +1,18 @@
+ORGANIZATION_BLOCK ³ÌÐò¿é:OB1
+TITLE=
+BEGIN
+// VW100 ¼Ó 200 ´æ VW300
+Network 1 
+LD      I0.0
+MOVW    +200, VW300
++I      VW100, VW300
+// VW300 ³Ë 2 ´æ VW400
+Network 2 
+LD      I0.1
+MOVW    +2, VW400
+*I      VW300, VW400
+// VW400 >= 500 Ôò Q0.0
+Network 3 
+LDW>=   VW400, +500
+=       Q0.0
+END_ORGANIZATION_BLOCK

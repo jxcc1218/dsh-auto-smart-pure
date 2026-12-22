@@ -1,0 +1,11 @@
+{
+  "name": "plc-gen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PLC 程序自动生成引擎：中性表示层 + 可插拔后端适配器（S7-200 SMART / TIA Openness）。",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

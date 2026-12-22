@@ -1,0 +1,21 @@
+# 更新日志
+
+## 2026-09-10
+* **Update**: 填充完成:含 STL 操作数顺序关键规则(-I 为 OUT-IN1) —— [manual/instructions/9.8-math](9.8-math.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.19-profinet](9.19-profinet.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.15-string](9.15-string.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.10-interrupt](9.10-interrupt.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.9-pid](9.9-pid.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.7-pulse](9.7-pulse.md)
+* **Update**: 填充完成(本项目未使用,精简提炼核心指令与要点) —— [manual/instructions/9.3-communication](9.3-communication.md)
+* **Update**: 填充完成:读手册原页+操作数+栈序/禁忌+项目用法核对,status 改为 stable —— [manual/instructions/9.5-convert](9.5-convert.md)
+* **Update**: 填充完成:读手册原页+操作数+栈序/禁忌+项目用法核对,status 改为 stable —— [manual/instructions/9.6-counter](9.6-counter.md)
+* **Update**: 填充完成:读手册原页+操作数+栈序/禁忌+项目用法核对,status 改为 stable —— [manual/instructions/9.2-clock](9.2-clock.md)
+* **Update**: 填充完成:读手册原页+操作数+栈序/禁忌+项目用法核对,status 改为 stable —— [manual/instructions/9.18-subroutine](9.18-subroutine.md)
+* **Update**: 填充完成:读手册原页+操作数表+项目用法核对,status 改为 stable —— [manual/instructions/9.4-compare](9.4-compare.md)
+* **Update**: 填充完成:读手册原页+操作数表+项目用法核对,status 改为 stable —— [manual/instructions/9.14-shift](9.14-shift.md)
+* **Update**: 填充完成:读手册原页+操作数表+项目用法核对,status 改为 stable —— [manual/instructions/9.11-logic](9.11-logic.md)
+* **Update**: 填充完成:读手册原页+操作数表+项目用法核对,status 改为 stable —— [manual/instructions/9.12-move](9.12-move.md)
+* **Update**: 填充完成:FOR/JMP/SCR/END/STOP/WDR+S位跨POU核查(本项目未用SCR,无风险) —— [manual/instructions/9.13-program-control](9.13-program-control.md)
+* **Update**: 填充完成:分辨率由编号决定+100ms更新机制+PV+1规则+项目全部定时器核对 —— [manual/instructions/9.17-timer](9.17-timer.md)
+* **Update**: 填充完成:ATT/FIFO/LIFO/FILL/FND 完整操作数+项目用法核对(发现 ATT/FIFO 未登记字典) —— [manual/instructions/9.16-table](9.16-table.md)

@@ -1,0 +1,314 @@
+{
+ "schema": "cangjie-destinations/v1",
+ "book": "s7-200-smart",
+ "mode": "single",
+ "entry": "s7-200-smart",
+ "promotion_all": "router",
+ "note": "阶段 1.6 五判据逐簇评审：所有能力意图锚定 S7-200 SMART 与 Micro/WIN SMART 语境，脱离本手册不可独立复用 → 全部 served_by 来源路由入口，promoted_to 为空。",
+ "promoted_to": [],
+ "served_by": [
+  {
+   "capability_id": "C003",
+   "card": "cards/C003.md",
+   "cluster": "10 通信 > 10.4 以太网 > 10.4.4 分配 Internet 协议 (IP) 地址",
+   "records": 35,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C007",
+   "card": "cards/C007.md",
+   "cluster": "11 库 > 11.3 Modbus RTU 库 > 11.3.1 Modbus 通信概述",
+   "records": 26,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C009",
+   "card": "cards/C009.md",
+   "cluster": "11 库 > 11.5 开放式用户通信库",
+   "records": 22,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C058",
+   "card": "cards/C058.md",
+   "cluster": "D 特殊存储器 (SM) 和系统符号名称 (零散合并)",
+   "records": 22,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C004",
+   "card": "cards/C004.md",
+   "cluster": "10 通信 > 10.5 PROFIBUS",
+   "records": 17,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C015",
+   "card": "cards/C015.md",
+   "cluster": "13 PID 回路和整定 (零散合并)",
+   "records": 15,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C025",
+   "card": "cards/C025.md",
+   "cluster": "5 PLC 概念 > 5.3 保存和恢复数据 > 5.3.2 上传项目组件",
+   "records": 15,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C042",
+   "card": "cards/C042.md",
+   "cluster": "9 程序指令 > 9.3 通信 > 9.3.1 GET 和 PUT（以太网）",
+   "records": 14,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C005",
+   "card": "cards/C005.md",
+   "cluster": "10 通信 > 10.6 RS485 > 10.6.1 PPI 协议",
+   "records": 13,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C012",
+   "card": "cards/C012.md",
+   "cluster": "11 库 > 11.8 SINAMICS 库",
+   "records": 13,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C028",
+   "card": "cards/C028.md",
+   "cluster": "7 PLC 设备组态 > 7.1 组态 PLC 系统的运行 > 7.1.2 对通信进行组态",
+   "records": 13,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C011",
+   "card": "cards/C011.md",
+   "cluster": "11 库 > 11.7 USS 库 > 11.7.1 USS 通信概述",
+   "records": 12,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C057",
+   "card": "cards/C057.md",
+   "cluster": "C 错误代码 (零散合并)",
+   "records": 12,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C013",
+   "card": "cards/C013.md",
+   "cluster": "12 调试和故障排除 > 12.1 调试程序 (零散合并)",
+   "records": 11,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C018",
+   "card": "cards/C018.md",
+   "cluster": "14 开环运动控制 > 14.4 使用运动轴 > 14.4.2 组态运动轴",
+   "records": 11,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C048",
+   "card": "cards/C048.md",
+   "cluster": "9 程序指令 > 9.9 PID > 9.9.5 正作用或反作用回路",
+   "records": 10,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C008",
+   "card": "cards/C008.md",
+   "cluster": "11 库 > 11.4 Modbus TCP 库 > 11.4.1 Modbus TCP 库功能",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C021",
+   "card": "cards/C021.md",
+   "cluster": "3 入门指南 > 3.1 连接到 CPU (零散合并)",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C026",
+   "card": "cards/C026.md",
+   "cluster": "6 编程概念 (零散合并)",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C039",
+   "card": "cards/C039.md",
+   "cluster": "9 程序指令 > 9.18 子例程 > 9.18.1 CALL（子例程）和 RET（有条件返回）",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C045",
+   "card": "cards/C045.md",
+   "cluster": "9 程序指令 > 9.6 计数器 > 9.6.1 计数器指令",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C046",
+   "card": "cards/C046.md",
+   "cluster": "9 程序指令 > 9.7 脉冲输出 > 9.7.1 脉冲输出指令 (PLS)",
+   "records": 9,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C044",
+   "card": "cards/C044.md",
+   "cluster": "9 程序指令 > 9.5 转换 > 9.5.1 标准转换指令",
+   "records": 8,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C022",
+   "card": "cards/C022.md",
+   "cluster": "4 安装 (零散合并)",
+   "records": 7,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C024",
+   "card": "cards/C024.md",
+   "cluster": "5 PLC 概念 > 5.2 访问数据 (零散合并)",
+   "records": 7,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C001",
+   "card": "cards/C001.md",
+   "cluster": "1 产品概述 (零散合并)",
+   "records": 6,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C027",
+   "card": "cards/C027.md",
+   "cluster": "6 编程概念 > 6.3 创建用户程序 (零散合并)",
+   "records": 6,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C032",
+   "card": "cards/C032.md",
+   "cluster": "9 程序指令 > 9.10 中断 (零散合并)",
+   "records": 6,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C056",
+   "card": "cards/C056.md",
+   "cluster": "B 计算功率预算 (零散合并)",
+   "records": 6,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C006",
+   "card": "cards/C006.md",
+   "cluster": "11 库 > 11.2 Modbus 通信概述 (零散合并)",
+   "records": 5,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C053",
+   "card": "cards/C053.md",
+   "cluster": "A 技术规范 > A.5 热电偶模块和 RTD 扩展模块 (EM) (零散合并)",
+   "records": 5,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C034",
+   "card": "cards/C034.md",
+   "cluster": "9 程序指令 > 9.13 程序控制 (零散合并)",
+   "records": 4,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C047",
+   "card": "cards/C047.md",
+   "cluster": "9 程序指令 > 9.8 数学 (零散合并)",
+   "records": 4,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C020",
+   "card": "cards/C020.md",
+   "cluster": "2 安全性信息 > 2.6 STEP 7-Micro/WIN SMART 安全性 (零散合并)",
+   "records": 3,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C038",
+   "card": "cards/C038.md",
+   "cluster": "9 程序指令 > 9.17 定时器 (零散合并)",
+   "records": 3,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C043",
+   "card": "cards/C043.md",
+   "cluster": "9 程序指令 > 9.4 比较 (零散合并)",
+   "records": 3,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C052",
+   "card": "cards/C052.md",
+   "cluster": "A 技术规范 > A.4 模拟量输入和输出扩展模块 (EM) (零散合并)",
+   "records": 3,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C002",
+   "card": "cards/C002.md",
+   "cluster": "1 产品概述 > 1.2 新功能 (零散合并)",
+   "records": 2,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C030",
+   "card": "cards/C030.md",
+   "cluster": "8 Web 服务器 > 8.1 使用 Web 服务器向导组态 Web 服务器 (零散合并)",
+   "records": 2,
+   "importance": "high"
+  },
+  {
+   "capability_id": "C029",
+   "card": "cards/C029.md",
+   "cluster": "8 Web 服务器 (零散合并)",
+   "records": 4,
+   "importance": "medium"
+  },
+  {
+   "capability_id": "C035",
+   "card": "cards/C035.md",
+   "cluster": "9 程序指令 > 9.14 移位与循环移位 (零散合并)",
+   "records": 2,
+   "importance": "medium"
+  },
+  {
+   "capability_id": "C037",
+   "card": "cards/C037.md",
+   "cluster": "9 程序指令 > 9.16 表 (零散合并)",
+   "records": 1,
+   "importance": "medium"
+  }
+ ],
+ "index_entries": [],
+ "needs_review_not_compiled": [
+  "C010",
+  "C017",
+  "C036",
+  "C040",
+  "C041",
+  "C049"
+ ]
+}

@@ -1,0 +1,3612 @@
+ORGANIZATION_BLOCK 程序块:OB1
+TITLE=塞浦路斯
+// 风机6用1备
+// 风机1，1个截料，3个料斗
+// 风机2，1个截料，3个料斗
+// 风机3，1个截料，3个料斗
+// 风机4，3个截料，11个料斗
+// 风机5，3个截料，11个料斗
+// 风机6，3个截料，11个料斗
+// 料位计8个
+// 备用风机1台手动切换
+BEGIN
+Network 1 
+LD     SM0.0
+CALL   SBR7
+CALL   SBR9
+CALL   SBR13
+Network 2 
+LD     SM0.1
+CALL   SBR14
+Network 3 
+LD     SM0.0
+CALL   SBR1
+CALL   SBR0
+Network 4 
+// 1#
+LD     SM0.0
+LPS
+AD=    SD0, +0
+AW<>   VW2002, +0
+FIFO   VW2000, VW1998
+LRD
+AB=    VB1998, 1
+MOVB   VB1999, SB0
+LRD
+AB=    VB1998, 2
+MOVB   VB1999, SB1
+LRD
+MOVW   +0, VW1998
+LPP
+FILL   +0, VW2100, 11
+Network 5 
+// 2#
+LD     SM0.0
+LPS
+AD=    SD4, +0
+AW<>   VW2202, +0
+FIFO   VW2200, VW2198
+LRD
+AB=    VB2198, 1
+MOVB   VB2199, SB4
+LRD
+AB=    VB2198, 2
+MOVB   VB2199, SB5
+LRD
+MOVW   +0, VW2198
+LPP
+FILL   +0, VW2300, 10
+Network 6 
+// 3#
+LD     SM0.0
+LPS
+AD=    SD8, +0
+AW<>   VW2402, +0
+FIFO   VW2400, VW2398
+LRD
+AB=    VB2398, 1
+MOVB   VB2399, SB8
+LRD
+AB=    VB2398, 2
+MOVB   VB2399, SB9
+LRD
+MOVW   +0, VW2398
+LPP
+FILL   +0, VW2500, 10
+Network 7 
+// 4#
+LD     SM0.0
+LPS
+AD=    SD12, +0
+AW<>   VW2602, +0
+FIFO   VW2600, VW2598
+LRD
+AB=    VB2598, 1
+MOVB   VB2599, SB12
+LRD
+AB=    VB2598, 2
+MOVB   VB2599, SB13
+LRD
+MOVW   +0, VW2598
+LPP
+FILL   +0, VW2700, 10
+Network 8 
+// 5#
+LD     SM0.0
+LPS
+AD=    SD16, +0
+AW<>   VW2802, +0
+FIFO   VW2800, VW2798
+LRD
+AB=    VB2798, 1
+MOVB   VB2799, SB16
+LRD
+AB=    VB2798, 2
+MOVB   VB2799, SB17
+LRD
+MOVW   +0, VW2798
+LPP
+FILL   +0, VW2900, 10
+Network 9 
+// 6#
+LD     SM0.0
+LPS
+AD=    SD20, +0
+AW<>   VW3002, +0
+FIFO   VW3000, VW2998
+LRD
+AB=    VB2998, 1
+MOVB   VB2999, SB20
+LRD
+AB=    VB2998, 2
+MOVB   VB2999, SB21
+LRD
+MOVW   +0, VW2998
+LPP
+FILL   +0, VW3100, 10
+Network 10 
+// 1#
+LD     SM0.0
+LPS
+A      S0.0
+AN     V10.0
+A      V110.4
+BMW    VW110, VW2100, 10
+LRD
+A      S0.1
+AN     V10.1
+A      V130.4
+BMW    VW130, VW2100, 10
+LPP
+A      S0.2
+AN     V10.2
+A      V150.4
+BMW    VW150, VW2100, 10
+Network 11 
+// 2#
+LD     SM0.0
+LPS
+A      S4.0
+AN     V10.3
+A      V170.4
+BMW    VW170, VW2300, 10
+LRD
+A      S4.1
+AN     V10.4
+A      V190.4
+BMW    VW190, VW2300, 10
+LPP
+A      S4.2
+AN     V10.5
+A      V210.4
+BMW    VW210, VW2300, 10
+Network 12 
+// 3#
+LD     SM0.0
+LPS
+A      S8.0
+AN     V10.6
+A      V230.4
+BMW    VW230, VW2500, 10
+LRD
+A      S8.1
+AN     V10.7
+A      V250.4
+BMW    VW250, VW2500, 10
+LPP
+A      S8.2
+AN     V11.0
+A      V270.4
+BMW    VW270, VW2500, 10
+Network 13 
+// 4#
+LD     SM0.0
+LPS
+A      S12.0
+AN     V11.1
+A      V290.4
+BMW    VW290, VW2700, 10
+LRD
+A      S12.1
+AN     V11.2
+A      V310.4
+BMW    VW310, VW2700, 10
+LRD
+A      S12.2
+AN     V11.3
+A      V330.4
+BMW    VW330, VW2700, 10
+LRD
+A      S12.3
+AN     V11.4
+A      V350.4
+BMW    VW350, VW2700, 10
+LRD
+A      S12.4
+AN     V11.5
+A      V370.4
+BMW    VW370, VW2700, 10
+LRD
+A      S12.5
+AN     V11.6
+A      V390.4
+BMW    VW390, VW2700, 10
+LRD
+A      S12.6
+AN     V11.7
+A      V410.4
+BMW    VW410, VW2700, 10
+LRD
+A      S12.7
+AN     V12.0
+A      V430.4
+BMW    VW430, VW2700, 10
+LRD
+A      S13.0
+AN     V12.1
+A      V450.4
+BMW    VW450, VW2700, 10
+LRD
+A      S13.1
+AN     V12.2
+A      V470.4
+BMW    VW470, VW2700, 10
+LPP
+A      S13.2
+AN     V12.3
+A      V490.4
+BMW    VW490, VW2700, 10
+Network 14 
+// 5#
+LD     SM0.0
+LPS
+A      S16.0
+AN     V12.4
+A      V510.4
+BMW    VW510, VW2900, 10
+LRD
+A      S16.1
+AN     V12.5
+A      V530.4
+BMW    VW530, VW2900, 10
+LRD
+A      S16.2
+AN     V12.6
+A      V550.4
+BMW    VW550, VW2900, 10
+LRD
+A      S16.3
+AN     V12.7
+A      V570.4
+BMW    VW570, VW2900, 10
+LRD
+A      S16.4
+AN     V13.0
+A      V590.4
+BMW    VW590, VW2900, 10
+LRD
+A      S16.5
+AN     V13.1
+A      V610.4
+BMW    VW610, VW2900, 10
+LRD
+A      S16.6
+AN     V13.2
+A      V630.4
+BMW    VW630, VW2900, 10
+LRD
+A      S16.7
+AN     V13.3
+A      V650.4
+BMW    VW650, VW2900, 10
+LRD
+A      S17.0
+AN     V13.4
+A      V670.4
+BMW    VW670, VW2900, 10
+LRD
+A      S17.1
+AN     V13.5
+A      V690.4
+BMW    VW690, VW2900, 10
+LPP
+A      S17.2
+AN     V13.6
+A      V710.4
+BMW    VW710, VW2900, 10
+Network 15 
+// 6#
+LD     SM0.0
+LPS
+A      S20.0
+AN     V13.7
+A      V730.4
+BMW    VW730, VW3100, 10
+LRD
+A      S20.1
+AN     V14.0
+A      V750.4
+BMW    VW750, VW3100, 10
+LRD
+A      S20.2
+AN     V14.1
+A      V770.4
+BMW    VW770, VW3100, 10
+LRD
+A      S20.3
+AN     V14.2
+A      V790.4
+BMW    VW790, VW3100, 10
+LRD
+A      S20.4
+AN     V14.3
+A      V810.4
+BMW    VW810, VW3100, 10
+LRD
+A      S20.5
+AN     V14.4
+A      V830.4
+BMW    VW830, VW3100, 10
+LRD
+A      S20.6
+AN     V14.5
+A      V850.4
+BMW    VW850, VW3100, 10
+LRD
+A      S20.7
+AN     V14.6
+A      V870.4
+BMW    VW870, VW3100, 10
+LRD
+A      S21.0
+AN     V14.7
+A      V890.4
+BMW    VW890, VW3100, 10
+LRD
+A      S21.1
+AN     V15.0
+A      V910.4
+BMW    VW910, VW3100, 10
+LPP
+A      S21.2
+AN     V15.1
+A      V930.4
+BMW    VW930, VW3100, 10
+Network 16 
+Network 17 
+LD     SM0.0
+CALL   SBR2
+CALL   SBR3
+CALL   SBR10
+CALL   SBR11
+CALL   SBR12
+CALL   SBR16
+CALL   SBR4
+CALL   SBR5
+END_ORGANIZATION_BLOCK
+SUBROUTINE_BLOCK INPUT_TABLE:SBR0
+TITLE=缺料料斗信息发送
+BEGIN
+Network 1 
+// 初始化
+LD     SM0.1
+R      T110, 90
+R      M2.0, 96
+Network 2 
+// 1-1
+LD     SM0.0
+LPS
+LD     I0.0
+O      M2.0
+ALD
+AN     S0.0
+TON    T110, +30
+LRD
+AW>=   T110, +100
+MOVW   +30, T110
+LPP
+A      T110
+AN     V10.0
+A      V110.4
+EU
+ATT    16#0101, VW2000
+S      M2.0, 1
+Network 3 
+// 1-2
+LD     SM0.0
+LPS
+LD     I0.1
+O      M2.1
+ALD
+AN     S0.1
+TON    T111, +30
+LRD
+AW>=   T111, +100
+MOVW   +30, T111
+LPP
+A      T111
+AN     V10.1
+A      V130.4
+EU
+ATT    16#0102, VW2000
+S      M2.1, 1
+Network 4 
+// 1-3
+LD     SM0.0
+LPS
+LD     I0.2
+O      M2.2
+ALD
+AN     S0.2
+TON    T112, +30
+LRD
+AW>=   T112, +100
+MOVW   +30, T112
+LPP
+A      T112
+AN     V10.2
+A      V150.4
+EU
+ATT    16#0104, VW2000
+S      M2.2, 1
+Network 5 
+Network 6 
+// 2-1
+LD     SM0.0
+LPS
+LD     I0.3
+O      M2.3
+ALD
+AN     S4.0
+TON    T113, +30
+LRD
+AW>=   T113, +100
+MOVW   +30, T113
+LPP
+A      T113
+AN     V10.3
+A      V170.4
+EU
+ATT    16#0101, VW2200
+S      M2.3, 1
+Network 7 
+// 2-2
+LD     SM0.0
+LPS
+LD     I0.4
+O      M2.4
+ALD
+AN     S4.1
+TON    T114, +30
+LRD
+AW>=   T114, +100
+MOVW   +30, T114
+LPP
+A      T114
+AN     V10.4
+A      V190.4
+EU
+ATT    16#0102, VW2200
+S      M2.4, 1
+Network 8 
+// 2-3
+LD     SM0.0
+LPS
+LD     I0.5
+O      M2.5
+ALD
+AN     S4.2
+TON    T115, +30
+LRD
+AW>=   T115, +100
+MOVW   +30, T115
+LPP
+A      T115
+AN     V10.5
+A      V210.4
+EU
+ATT    16#0104, VW2200
+S      M2.5, 1
+Network 9 
+Network 10 
+// 3-1
+LD     SM0.0
+LPS
+LD     I0.6
+O      M2.6
+ALD
+AN     S8.0
+TON    T116, +30
+LRD
+AW>=   T116, +100
+MOVW   +30, T116
+LPP
+A      T116
+AN     V10.6
+A      V230.4
+EU
+ATT    16#0101, VW2400
+S      M2.6, 1
+Network 11 
+// 3-2
+LD     SM0.0
+LPS
+LD     I0.7
+O      M2.7
+ALD
+AN     S8.1
+TON    T117, +30
+LRD
+AW>=   T117, +100
+MOVW   +30, T117
+LPP
+A      T117
+AN     V10.7
+A      V250.4
+EU
+ATT    16#0102, VW2400
+S      M2.7, 1
+Network 12 
+// 3-3
+LD     SM0.0
+LPS
+LD     I1.0
+O      M3.0
+ALD
+AN     S8.2
+TON    T118, +30
+LRD
+AW>=   T118, +100
+MOVW   +30, T118
+LPP
+A      T118
+AN     V11.0
+A      V270.4
+EU
+ATT    16#0104, VW2400
+S      M3.0, 1
+Network 13 
+Network 14 
+// 4-1
+LD     SM0.0
+LPS
+LD     I1.1
+O      M3.1
+ALD
+AN     S12.0
+TON    T119, +30
+LRD
+AW>=   T119, +100
+MOVW   +30, T119
+LPP
+A      T119
+AN     V11.1
+A      V290.4
+EU
+ATT    16#0101, VW2600
+S      M3.1, 1
+Network 15 
+// 4-2
+LD     SM0.0
+LPS
+LD     I1.2
+O      M3.2
+ALD
+AN     S12.1
+TON    T120, +30
+LRD
+AW>=   T120, +100
+MOVW   +30, T120
+LPP
+A      T120
+AN     V11.2
+A      V310.4
+EU
+ATT    16#0102, VW2600
+S      M3.2, 1
+Network 16 
+// 4-3
+LD     SM0.0
+LPS
+LD     I1.3
+O      M3.3
+ALD
+AN     S12.2
+TON    T121, +30
+LRD
+AW>=   T121, +100
+MOVW   +30, T121
+LPP
+A      T121
+AN     V11.3
+A      V330.4
+EU
+ATT    16#0104, VW2600
+S      M3.3, 1
+Network 17 
+// 4-4
+LD     SM0.0
+LPS
+LD     I1.4
+O      M3.4
+ALD
+AN     S12.3
+TON    T122, +30
+LRD
+AW>=   T122, +100
+MOVW   +30, T122
+LPP
+A      T122
+AN     V11.4
+A      V350.4
+EU
+ATT    16#0108, VW2600
+S      M3.4, 1
+Network 18 
+// 4-5
+LD     SM0.0
+LPS
+LD     I1.5
+O      M3.5
+ALD
+AN     S12.4
+TON    T123, +30
+LRD
+AW>=   T123, +100
+MOVW   +30, T123
+LPP
+A      T123
+AN     V11.5
+A      V370.4
+EU
+ATT    16#0110, VW2600
+S      M3.5, 1
+Network 19 
+// 4-6
+LD     SM0.0
+LPS
+LD     I1.6
+O      M3.6
+ALD
+AN     S12.5
+TON    T124, +30
+LRD
+AW>=   T124, +100
+MOVW   +30, T124
+LPP
+A      T124
+AN     V11.6
+A      V390.4
+EU
+ATT    16#0120, VW2600
+S      M3.6, 1
+Network 20 
+// 4-7
+LD     SM0.0
+LPS
+LD     I1.7
+O      M3.7
+ALD
+AN     S12.6
+TON    T125, +30
+LRD
+AW>=   T125, +100
+MOVW   +30, T125
+LPP
+A      T125
+AN     V11.7
+A      V410.4
+EU
+ATT    16#0140, VW2600
+S      M3.7, 1
+Network 21 
+// 4-8
+LD     SM0.0
+LPS
+LD     I2.0
+O      M4.0
+ALD
+AN     S12.7
+TON    T126, +30
+LRD
+AW>=   T126, +100
+MOVW   +30, T126
+LPP
+A      T126
+AN     V12.0
+A      V430.4
+EU
+ATT    16#0180, VW2600
+S      M4.0, 1
+Network 22 
+// 4-9
+LD     SM0.0
+LPS
+LD     I2.1
+O      M4.1
+ALD
+AN     S13.0
+TON    T127, +30
+LRD
+AW>=   T127, +100
+MOVW   +30, T127
+LPP
+A      T127
+AN     V12.1
+A      V450.4
+EU
+ATT    16#0201, VW2600
+S      M4.1, 1
+Network 23 
+// 4-10
+LD     SM0.0
+LPS
+LD     I2.2
+O      M4.2
+ALD
+AN     S13.1
+TON    T128, +30
+LRD
+AW>=   T128, +100
+MOVW   +30, T128
+LPP
+A      T128
+AN     V12.2
+A      V470.4
+EU
+ATT    16#0202, VW2600
+S      M4.2, 1
+Network 24 
+// 4-11
+LD     SM0.0
+LPS
+LD     I2.3
+O      M4.3
+ALD
+AN     S13.2
+TON    T129, +30
+LRD
+AW>=   T129, +100
+MOVW   +30, T129
+LPP
+A      T129
+AN     V12.3
+A      V490.4
+EU
+ATT    16#0204, VW2600
+S      M4.3, 1
+Network 25 
+Network 26 
+// 5-1
+LD     SM0.0
+LPS
+LD     I2.4
+O      M4.4
+ALD
+AN     S16.0
+TON    T130, +30
+LRD
+AW>=   T130, +100
+MOVW   +30, T130
+LPP
+A      T130
+AN     V12.4
+A      V510.4
+EU
+ATT    16#0101, VW2800
+S      M4.4, 1
+Network 27 
+// 5-2
+LD     SM0.0
+LPS
+LD     I2.5
+O      M4.5
+ALD
+AN     S16.1
+TON    T131, +30
+LRD
+AW>=   T131, +100
+MOVW   +30, T131
+LPP
+A      T131
+AN     V12.5
+A      V530.4
+EU
+ATT    16#0102, VW2800
+S      M4.5, 1
+Network 28 
+// 5-3
+LD     SM0.0
+LPS
+LD     I2.6
+O      M4.6
+ALD
+AN     S16.2
+TON    T132, +30
+LRD
+AW>=   T132, +100
+MOVW   +30, T132
+LPP
+A      T132
+AN     V12.6
+A      V550.4
+EU
+ATT    16#0104, VW2800
+S      M4.6, 1
+Network 29 
+// 5-4
+LD     SM0.0
+LPS
+LD     I2.7
+O      M4.7
+ALD
+AN     S16.3
+TON    T133, +30
+LRD
+AW>=   T133, +100
+MOVW   +30, T133
+LPP
+A      T133
+AN     V12.7
+A      V570.4
+EU
+ATT    16#0108, VW2800
+S      M4.7, 1
+Network 30 
+// 5-5
+LD     SM0.0
+LPS
+LD     I3.0
+O      M5.0
+ALD
+AN     S16.4
+TON    T134, +30
+LRD
+AW>=   T134, +100
+MOVW   +30, T134
+LPP
+A      T134
+AN     V13.0
+A      V590.4
+EU
+ATT    16#0110, VW2800
+S      M5.0, 1
+Network 31 
+// 5-6
+LD     SM0.0
+LPS
+LD     I3.1
+O      M5.1
+ALD
+AN     S16.5
+TON    T135, +30
+LRD
+AW>=   T135, +100
+MOVW   +30, T135
+LPP
+A      T135
+AN     V13.1
+A      V610.4
+EU
+ATT    16#0120, VW2800
+S      M5.1, 1
+Network 32 
+// 5-7
+LD     SM0.0
+LPS
+LD     I3.2
+O      M5.2
+ALD
+AN     S16.6
+TON    T136, +30
+LRD
+AW>=   T136, +100
+MOVW   +30, T136
+LPP
+A      T136
+AN     V13.2
+A      V630.4
+EU
+ATT    16#0140, VW2800
+S      M5.2, 1
+Network 33 
+// 5-8
+LD     SM0.0
+LPS
+LD     I3.3
+O      M5.3
+ALD
+AN     S16.7
+TON    T137, +30
+LRD
+AW>=   T137, +100
+MOVW   +30, T137
+LPP
+A      T137
+AN     V13.3
+A      V650.4
+EU
+ATT    16#0180, VW2800
+S      M5.3, 1
+Network 34 
+// 5-9
+LD     SM0.0
+LPS
+LD     I3.4
+O      M5.4
+ALD
+AN     S17.0
+TON    T138, +30
+LRD
+AW>=   T138, +100
+MOVW   +30, T138
+LPP
+A      T138
+AN     V13.4
+A      V670.4
+EU
+ATT    16#0201, VW2800
+S      M5.4, 1
+Network 35 
+// 5-10
+LD     SM0.0
+LPS
+LD     I3.5
+O      M5.5
+ALD
+AN     S17.1
+TON    T139, +30
+LRD
+AW>=   T139, +100
+MOVW   +30, T139
+LPP
+A      T139
+AN     V13.5
+A      V690.4
+EU
+ATT    16#0202, VW2800
+S      M5.5, 1
+Network 36 
+// 5-11
+LD     SM0.0
+LPS
+LD     I3.6
+O      M5.6
+ALD
+AN     S17.2
+TON    T140, +30
+LRD
+AW>=   T140, +100
+MOVW   +30, T140
+LPP
+A      T140
+AN     V13.6
+A      V710.4
+EU
+ATT    16#0204, VW2800
+S      M5.6, 1
+Network 37 
+Network 38 
+// 6-1
+LD     SM0.0
+LPS
+LD     I3.7
+O      M5.7
+ALD
+AN     S20.0
+TON    T141, +30
+LRD
+AW>=   T141, +100
+MOVW   +30, T141
+LPP
+A      T141
+AN     V13.7
+A      V730.4
+EU
+ATT    16#0101, VW3000
+S      M5.7, 1
+Network 39 
+// 6-2
+LD     SM0.0
+LPS
+LD     I4.0
+O      M6.0
+ALD
+AN     S20.1
+TON    T142, +30
+LRD
+AW>=   T142, +100
+MOVW   +30, T142
+LPP
+A      T142
+AN     V14.0
+A      V750.4
+EU
+ATT    16#0102, VW3000
+S      M6.0, 1
+Network 40 
+// 6-3
+LD     SM0.0
+LPS
+LD     I4.1
+O      M6.1
+ALD
+AN     S20.2
+TON    T143, +30
+LRD
+AW>=   T143, +100
+MOVW   +30, T143
+LPP
+A      T143
+AN     V14.1
+A      V770.4
+EU
+ATT    16#0104, VW3000
+S      M6.1, 1
+Network 41 
+// 6-4
+LD     SM0.0
+LPS
+LD     I4.2
+O      M6.2
+ALD
+AN     S20.3
+TON    T144, +30
+LRD
+AW>=   T144, +100
+MOVW   +30, T144
+LPP
+A      T144
+AN     V14.2
+A      V790.4
+EU
+ATT    16#0108, VW3000
+S      M6.2, 1
+Network 42 
+// 6-5
+LD     SM0.0
+LPS
+LD     I4.3
+O      M6.3
+ALD
+AN     S20.4
+TON    T145, +30
+LRD
+AW>=   T145, +100
+MOVW   +30, T145
+LPP
+A      T145
+AN     V14.3
+A      V810.4
+EU
+ATT    16#0110, VW3000
+S      M6.3, 1
+Network 43 
+// 6-6
+LD     SM0.0
+LPS
+LD     I8.0
+O      M6.4
+ALD
+AN     S20.5
+TON    T146, +30
+LRD
+AW>=   T146, +100
+MOVW   +30, T146
+LPP
+A      T146
+AN     V14.4
+A      V830.4
+EU
+ATT    16#0120, VW3000
+S      M6.4, 1
+Network 44 
+// 6-7
+LD     SM0.0
+LPS
+LD     I8.1
+O      M6.5
+ALD
+AN     S20.6
+TON    T147, +30
+LRD
+AW>=   T147, +100
+MOVW   +30, T147
+LPP
+A      T147
+AN     V14.5
+A      V850.4
+EU
+ATT    16#0140, VW3000
+S      M6.5, 1
+Network 45 
+// 6-8
+LD     SM0.0
+LPS
+LD     I8.2
+O      M6.6
+ALD
+AN     S20.7
+TON    T148, +30
+LRD
+AW>=   T148, +100
+MOVW   +30, T148
+LPP
+A      T148
+AN     V14.6
+A      V870.4
+EU
+ATT    16#0180, VW3000
+S      M6.6, 1
+Network 46 
+// 6-9
+LD     SM0.0
+LPS
+LD     I8.3
+O      M6.7
+ALD
+AN     S21.0
+TON    T149, +30
+LRD
+AW>=   T149, +100
+MOVW   +30, T149
+LPP
+A      T149
+AN     V14.7
+A      V890.4
+EU
+ATT    16#0201, VW3000
+S      M6.7, 1
+Network 47 
+// 6-10
+LD     SM0.0
+LPS
+LD     I8.4
+O      M7.0
+ALD
+AN     S21.1
+TON    T150, +30
+LRD
+AW>=   T150, +100
+MOVW   +30, T150
+LPP
+A      T150
+AN     V15.0
+A      V910.4
+EU
+ATT    16#0202, VW3000
+S      M7.0, 1
+Network 48 
+// 6-11
+LD     SM0.0
+LPS
+LD     I8.5
+O      M7.1
+ALD
+AN     S21.2
+TON    T151, +30
+LRD
+AW>=   T151, +100
+MOVW   +30, T151
+LPP
+A      T151
+AN     V15.1
+A      V930.4
+EU
+ATT    16#0204, VW3000
+S      M7.1, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK AUTO_RUN:SBR1
+TITLE=
+BEGIN
+Network 1 
+LD     SM0.1
+R      M20.0, 1
+Network 2 
+LD     M20.0
+EU
+S      V110.4, 1
+S      V130.4, 1
+S      V150.4, 1
+S      V170.4, 1
+S      V190.4, 1
+S      V210.4, 1
+S      V230.4, 1
+S      V250.4, 1
+S      V270.4, 1
+S      V290.4, 1
+S      V310.4, 1
+S      V330.4, 1
+S      V350.4, 1
+S      V370.4, 1
+S      V390.4, 1
+S      V410.4, 1
+S      V430.4, 1
+S      V450.4, 1
+S      V470.4, 1
+S      V490.4, 1
+S      V510.4, 1
+S      V530.4, 1
+S      V550.4, 1
+S      V570.4, 1
+S      V590.4, 1
+S      V610.4, 1
+S      V630.4, 1
+S      V650.4, 1
+S      V670.4, 1
+S      V690.4, 1
+S      V710.4, 1
+S      V730.4, 1
+S      V750.4, 1
+S      V770.4, 1
+S      V790.4, 1
+S      V810.4, 1
+S      V830.4, 1
+S      V850.4, 1
+S      V870.4, 1
+S      V890.4, 1
+Network 3 
+LD     M20.0
+ED
+R      V110.4, 1
+R      V130.4, 1
+R      V150.4, 1
+R      V170.4, 1
+R      V190.4, 1
+R      V210.4, 1
+R      V230.4, 1
+R      V250.4, 1
+R      V270.4, 1
+R      V290.4, 1
+R      V310.4, 1
+R      V330.4, 1
+R      V350.4, 1
+R      V370.4, 1
+R      V390.4, 1
+R      V410.4, 1
+R      V430.4, 1
+R      V450.4, 1
+R      V470.4, 1
+R      V490.4, 1
+R      V510.4, 1
+R      V530.4, 1
+R      V550.4, 1
+R      V570.4, 1
+R      V590.4, 1
+R      V610.4, 1
+R      V630.4, 1
+R      V650.4, 1
+R      V670.4, 1
+R      V690.4, 1
+R      V710.4, 1
+R      V730.4, 1
+R      V750.4, 1
+R      V770.4, 1
+R      V790.4, 1
+R      V810.4, 1
+R      V830.4, 1
+R      V850.4, 1
+R      V870.4, 1
+R      V890.4, 1
+
+R      V10.0, 64
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_0:SBR2
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD0, +0
+AN     V2100.4
+AN     T101
+LPS
+R      T37, 3
+R      C0, 1
+A      S0.0
+R      M2.0, 1
+LRD
+A      S0.1
+R      M2.1, 1
+LRD
+A      S0.2
+R      M2.2, 1
+LRD
+XORD   SD0, SD0
+LPP
+R      M14.0, 1
+Network 2 
+LDD<>  SD0, +0
+LD     V2100.4
+O      T101
+ALD
+LPS
+*I     +10, VW2102
+*I     +10, VW2104
+*I     +10, VW2106
+AENO
+MOVW   VW2102, VW2120
+-I     VW2106, VW2120
+LRD
+MOVW   VW3700, VW3702
+*I     +10, VW3702
+LRD
+MOVW   VW3600, VW3602
+AENO
+*I     +10, VW3602
+AENO
+MOVW   VW3602, VW2112
+AENO
++I     VW2102, VW2112
+AENO
+MOVW   VW3602, VW3604
+-I     +10, VW3604
+LRD
+MOVW   +20, VW2110
++I     VW2104, VW2110
+LPP
+TON    T37, VW2112
+Network 3 
+// 吸料时间
+LDW>   T37, +0
+AW<    T37, VW2102
+=      V2100.0
+Network 4 
+// 截料时间
+LDW>=  T37, +20
+AW<=   T37, VW2110
+=      V2100.1
+Network 5 
+LDW>   T37, VW2102
+AW<    T37, VW2112
+=      V2100.2
+Network 6 
+LDW>   T37, VW2120
+AW<    T37, VW2102
+=      V2100.3
+Network 7 
+LD     V2100.2
+TON    T38, +200
+Network 8 
+LDW=   T38, VW3604
+A      V2100.5
+S      M14.0, 1
+Network 9 
+LD     V2100.2
+AN     V2100.5
+TON    T39, VW3702
+Network 10 
+LD     M14.0
+LD     T39
+CTU    C0, VW2116
+Network 11 
+LDN    T39
+A      M14.0
+AN     C0
+R      T37, 3
+R      M14.0, 1
+Network 12 
+LD     V2100.2
+A      M14.0
+A      C0
+LPS
+R      T37, 3
+A      S0.0
+EU
+S      V10.0, 1
+R      M2.0, 1
+LRD
+A      S0.1
+EU
+S      V10.1, 1
+R      M2.1, 1
+LRD
+A      S0.2
+EU
+S      V10.2, 1
+R      M2.2, 1
+LPP
+XORD   SD0, SD0
+R      C0, 1
+R      M14.0, 1
+Network 13 
+Network 14 
+LD     T37
+AN     M14.0
+LPS
+R      T37, 3
+R      C0, 1
+A      S0.0
+R      M2.0, 1
+LRD
+A      S0.1
+R      M2.1, 1
+LRD
+A      S0.2
+R      M2.2, 1
+LRD
+XORD   SD0, SD0
+LPP
+R      M14.0, 1
+Network 15 
+Network 16 
+LD     V2100.0
+TON    T101, +33
+Network 17 
+LD     T101
+AN     V2100.4
+ED
+LPS
+R      T37, 3
+R      C0, 1
+A      S0.0
+R      M2.0, 1
+LRD
+A      S0.1
+R      M2.1, 1
+LRD
+A      S0.2
+R      M2.2, 1
+LRD
+XORD   SD0, SD0
+LPP
+R      M14.0, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_1:SBR3
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD4, +0
+AN     V2300.4
+AN     T102
+LPS
+R      T40, 3
+R      C1, 1
+A      S4.0
+R      M2.3, 1
+LRD
+A      S4.1
+R      M2.4, 1
+LRD
+A      S4.2
+R      M2.5, 1
+LRD
+XORD   SD4, SD4
+LPP
+R      M14.1, 1
+Network 2 
+LDD<>  SD4, +0
+LD     V2300.4
+O      T102
+ALD
+LPS
+*I     +10, VW2302
+*I     +10, VW2304
+*I     +10, VW2306
+AENO
+MOVW   VW2302, VW2320
+-I     VW2306, VW2320
+LRD
+MOVW   VW3710, VW3712
+*I     +10, VW3712
+LRD
+MOVW   VW3610, VW3612
+AENO
+*I     +10, VW3612
+AENO
+MOVW   VW3612, VW2312
+AENO
++I     VW2302, VW2312
+AENO
+MOVW   VW3612, VW3614
+-I     +10, VW3614
+LRD
+MOVW   +20, VW2310
++I     VW2304, VW2310
+LPP
+TON    T40, VW2312
+Network 3 
+LDW>   T40, +0
+AW<    T40, VW2302
+=      V2300.0
+Network 4 
+LDW>=  T40, +20
+AW<=   T40, VW2310
+=      V2300.1
+Network 5 
+LDW>   T40, VW2302
+AW<    T40, VW2312
+=      V2300.2
+Network 6 
+LDW>   T40, VW2320
+AW<    T40, VW2302
+=      V2300.3
+Network 7 
+LD     V2300.2
+TON    T41, +200
+Network 8 
+LDW=   T41, VW3614
+A      V2300.5
+S      M14.1, 1
+Network 9 
+LD     V2300.2
+AN     V2300.5
+TON    T42, VW3712
+Network 10 
+LD     M14.1
+LD     T42
+CTU    C1, VW2316
+Network 11 
+LDN    T42
+A      M14.1
+AN     C1
+R      T40, 3
+R      M14.1, 1
+Network 12 
+LD     V2300.2
+A      M14.1
+A      C1
+LPS
+R      T40, 3
+A      S4.0
+EU
+S      V10.3, 1
+R      M2.3, 1
+LRD
+A      S4.1
+EU
+S      V10.4, 1
+R      M2.4, 1
+LRD
+A      S4.2
+EU
+S      V10.5, 1
+R      M2.5, 1
+LPP
+XORD   SD4, SD4
+R      C1, 1
+R      M14.1, 1
+Network 13 
+Network 14 
+LD     T40
+AN     M14.1
+LPS
+R      T40, 3
+R      C1, 1
+A      S4.0
+R      M2.3, 1
+LRD
+A      S4.1
+R      M2.4, 1
+LRD
+A      S4.2
+R      M2.5, 1
+LRD
+XORD   SD4, SD4
+LPP
+R      M14.1, 1
+Network 15 
+Network 16 
+LD     V2300.0
+TON    T102, +33
+Network 17 
+LD     T102
+AN     V2300.4
+ED
+LPS
+R      T40, 3
+R      C1, 1
+A      S4.0
+R      M2.3, 1
+LRD
+A      S4.1
+R      M2.4, 1
+LRD
+A      S4.2
+R      M2.5, 1
+LRD
+XORD   SD4, SD4
+LPP
+R      M14.1, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK I_O:SBR4
+TITLE=
+BEGIN
+Network 1 
+// 1#
+// 3料斗
+LD     V2100.0
+LPS
+A      S0.0
+=      Q0.0
+LRD
+A      S0.1
+=      Q0.1
+LPP
+A      S0.2
+=      Q0.2
+Network 2 
+// 2#
+// 3料斗
+LD     V2300.0
+LPS
+A      S4.0
+=      Q0.3
+LRD
+A      S4.1
+=      Q0.4
+LPP
+A      S4.2
+=      Q0.5
+Network 3 
+// 3#
+// 3料斗
+LD     V2500.0
+LPS
+A      S8.0
+=      Q0.6
+LRD
+A      S8.1
+=      Q0.7
+LPP
+A      S8.2
+=      Q1.0
+Network 4 
+// 4#
+// 11料斗
+LD     V2700.0
+LPS
+A      S12.0
+=      Q1.1
+LRD
+A      S12.1
+=      Q1.2
+LRD
+A      S12.2
+=      Q1.3
+LRD
+A      S12.3
+=      Q1.4
+LRD
+A      S12.4
+=      Q1.5
+LRD
+A      S12.5
+=      Q1.6
+LRD
+A      S12.6
+=      Q1.7
+LRD
+A      S12.7
+=      Q2.0
+LRD
+A      S13.0
+=      Q2.1
+LRD
+A      S13.1
+=      Q2.2
+LPP
+A      S13.2
+=      Q2.3
+Network 5 
+// 5#
+// 11料斗
+LD     V2900.0
+LPS
+A      S16.0
+=      Q2.4
+LRD
+A      S16.1
+=      Q2.5
+LRD
+A      S16.2
+=      Q2.6
+LRD
+A      S16.3
+=      Q2.7
+LRD
+A      S16.4
+=      Q8.0
+LRD
+A      S16.5
+=      Q8.1
+LRD
+A      S16.6
+=      Q8.2
+LRD
+A      S16.7
+=      Q8.3
+LRD
+A      S17.0
+=      Q8.4
+LRD
+A      S17.1
+=      Q8.5
+LPP
+A      S17.2
+=      Q8.6
+Network 6 
+// 6#
+// 11料斗
+LD     V3100.0
+LPS
+A      S20.0
+=      Q8.7
+LRD
+A      S20.1
+=      Q9.0
+LRD
+A      S20.2
+=      Q9.1
+LRD
+A      S20.3
+=      Q9.2
+LRD
+A      S20.4
+=      Q9.3
+LRD
+A      S20.5
+=      Q9.4
+LRD
+A      S20.6
+=      Q9.5
+LRD
+A      S20.7
+=      Q9.6
+LRD
+A      S21.0
+=      Q9.7
+LRD
+A      S21.1
+=      Q12.0
+LPP
+A      S21.2
+=      Q12.1
+Network 7 
+// 1#
+// 1截料
+LD     V2100.1
+AW=    VW2108, +1
+LPS
+EU
+S      Q12.2, 1
+LPP
+ED
+R      Q12.2, 1
+Network 8 
+// 2#
+// 1截料
+LD     V2300.1
+AW=    VW2308, +1
+LPS
+EU
+S      Q12.3, 1
+LPP
+ED
+R      Q12.3, 1
+Network 9 
+// 3#
+// 1截料
+LD     V2500.1
+AW=    VW2508, +1
+LPS
+EU
+S      Q12.4, 1
+LPP
+ED
+R      Q12.4, 1
+Network 10 
+// 4#
+// 3截料
+LD     V2700.1
+LPS
+AW=    VW2708, +1
+LPS
+EU
+S      Q12.5, 1
+LPP
+ED
+R      Q12.5, 1
+LRD
+AW=    VW2708, +2
+LPS
+EU
+S      Q12.6, 1
+LPP
+ED
+R      Q12.6, 1
+LPP
+AW=    VW2708, +3
+LPS
+EU
+S      Q12.7, 1
+LPP
+ED
+R      Q12.7, 1
+Network 11 
+// 5#
+// 3截料
+LD     V2900.1
+LPS
+AW=    VW2908, +1
+LPS
+EU
+S      Q13.0, 1
+LPP
+ED
+R      Q13.0, 1
+LRD
+AW=    VW2908, +2
+LPS
+EU
+S      Q13.1, 1
+LPP
+ED
+R      Q13.1, 1
+LPP
+AW=    VW2908, +3
+LPS
+EU
+S      Q13.2, 1
+LPP
+ED
+R      Q13.2, 1
+Network 12 
+// 6#
+// 3截料
+LD     V3100.1
+LPS
+AW=    VW3108, +1
+LPS
+EU
+S      Q13.3, 1
+LPP
+ED
+R      Q13.3, 1
+LRD
+AW=    VW3108, +2
+LPS
+EU
+S      Q13.4, 1
+LPP
+ED
+R      Q13.4, 1
+LPP
+AW=    VW3108, +3
+LPS
+EU
+S      Q13.5, 1
+LPP
+ED
+R      Q13.5, 1
+Network 13 
+// 1#破真空
+LD     V2100.0
+=      Q16.0
+Network 14 
+// 2#破真空
+LD     V2300.0
+=      Q16.1
+Network 15 
+// 3#破真空
+LD     V2500.0
+=      Q16.2
+Network 16 
+// 4#破真空
+LD     V2700.0
+=      Q16.3
+Network 17 
+// 5#破真空
+LD     V2900.0
+=      Q16.4
+Network 18 
+// 6#破真空
+LD     V3100.0
+=      Q16.5
+Network 19 
+// 1#风机
+LD     SM0.0
+LPS
+MOVW   VW3800, VW3802
+*I     +10, VW3802
+A      Q16.0
+TOF    T200, VW3802
+LPP
+A      T200
+LPS
+AN     M18.0
+AN     V3.0
+=      Q20.0
+LPP
+A      M18.0
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 20 
+// 2#风机
+LD     SM0.0
+LPS
+MOVW   VW3810, VW3812
+*I     +10, VW3812
+A      Q16.1
+TOF    T201, VW3812
+LPP
+A      T201
+LPS
+AN     M18.1
+AN     V3.1
+=      Q20.1
+LPP
+A      M18.1
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 21 
+// 3#风机
+LD     SM0.0
+LPS
+MOVW   VW3820, VW3822
+*I     +10, VW3822
+A      Q16.2
+TOF    T202, VW3822
+LPP
+A      T202
+LPS
+AN     M18.2
+AN     V3.2
+=      Q20.2
+LPP
+A      M18.2
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 22 
+// 4#风机
+LD     SM0.0
+LPS
+MOVW   VW3830, VW3832
+*I     +10, VW3832
+A      Q16.3
+TOF    T203, VW3832
+LPP
+A      T203
+LPS
+AN     M18.3
+AN     V3.3
+=      Q20.3
+LPP
+A      M18.3
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 23 
+// 5#风机
+LD     SM0.0
+LPS
+MOVW   VW3840, VW3842
+*I     +10, VW3842
+A      Q16.4
+TOF    T204, VW3842
+LPP
+A      T204
+LPS
+AN     M18.4
+AN     V3.4
+=      Q20.4
+LPP
+A      M18.4
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 24 
+// 6#风机
+LD     SM0.0
+LPS
+MOVW   VW3850, VW3852
+*I     +10, VW3852
+A      Q16.5
+TOF    T205, VW3852
+LPP
+A      T205
+LPS
+AN     M18.5
+AN     V3.5
+=      Q20.5
+LPP
+A      M18.5
+AN     V3.6
+LPS
+EU
+S      Q20.6, 1
+LPP
+ED
+R      Q20.6, 1
+Network 25 
+// 1#除尘计数
+LD     V2100.0
+LD     T210
+CTU    C50, VW3900
+Network 26 
+// 2#除尘计数
+LD     V2300.0
+LD     T211
+CTU    C51, VW3910
+Network 27 
+// 3#除尘计数
+LD     V2500.0
+LD     T212
+CTU    C52, VW3920
+Network 28 
+// 4#除尘计数
+LD     V2700.0
+LD     T213
+CTU    C53, VW3930
+Network 29 
+// 5#除尘计数
+LD     V2900.0
+LD     T214
+CTU    C54, VW3940
+Network 30 
+// 6#除尘计数
+LD     V3100.0
+LD     T215
+CTU    C55, VW3950
+Network 31 
+// 1#除尘
+LD     C50
+MOVW   VW2102, VW3902
++I     +20, VW3902
+TON    T210, VW3902
+AW>=   T210, VW2102
+=      Q16.6
+Network 32 
+// 2#除尘
+LD     C51
+MOVW   VW2302, VW3912
++I     +20, VW3912
+TON    T211, VW3912
+AW>=   T211, VW2302
+=      Q16.7
+Network 33 
+// 3#除尘
+LD     C52
+MOVW   VW2502, VW3922
++I     +20, VW3922
+TON    T212, VW3922
+AW>=   T212, VW2502
+=      Q17.0
+Network 34 
+// 4#除尘
+LD     C53
+MOVW   VW2702, VW3932
++I     +20, VW3932
+TON    T213, VW3932
+AW>=   T213, VW2702
+=      Q17.1
+Network 35 
+// 5#除尘
+LD     C54
+MOVW   VW2902, VW3942
++I     +20, VW3942
+TON    T214, VW3942
+AW>=   T214, VW2902
+=      Q17.2
+Network 36 
+// 6#除尘
+LD     C55
+MOVW   VW3102, VW3952
++I     +20, VW3952
+TON    T215, VW3952
+AW>=   T215, VW3102
+=      Q17.3
+Network 37 
+Network 38 
+LD     SM0.0
+LPS
+A      I0.0
+=      V110.5
+LRD
+A      I0.1
+=      V130.5
+LRD
+A      I0.2
+=      V150.5
+LRD
+A      I0.3
+=      V170.5
+LRD
+A      I0.4
+=      V190.5
+LRD
+A      I0.5
+=      V210.5
+LRD
+A      I0.6
+=      V230.5
+LRD
+A      I0.7
+=      V250.5
+
+
+LRD
+A      I1.0
+=      V270.5
+LRD
+A      I1.1
+=      V290.5
+LRD
+A      I1.2
+=      V310.5
+LRD
+A      I1.3
+=      V330.5
+LRD
+A      I1.4
+=      V350.5
+LRD
+A      I1.5
+=      V370.5
+LRD
+A      I1.6
+=      V390.5
+LRD
+A      I1.7
+=      V410.5
+
+
+LRD
+A      I2.0
+=      V430.5
+LRD
+A      I2.1
+=      V450.5
+LRD
+A      I2.2
+=      V470.5
+LRD
+A      I2.3
+=      V490.5
+LRD
+A      I2.4
+=      V510.5
+LRD
+A      I2.5
+=      V530.5
+LRD
+A      I2.6
+=      V550.5
+LRD
+A      I2.7
+=      V570.5
+
+
+LRD
+A      I3.0
+=      V590.5
+LRD
+A      I3.1
+=      V610.5
+LRD
+A      I3.2
+=      V630.5
+LRD
+A      I3.3
+=      V650.5
+LRD
+A      I3.4
+=      V670.5
+LRD
+A      I3.5
+=      V690.5
+LRD
+A      I3.6
+=      V710.5
+LPP
+A      I3.7
+=      V730.5
+
+
+
+Network 39 
+LD     SM0.0
+LPS
+A      I4.0
+=      V750.5
+LRD
+A      I4.1
+=      V770.5
+LRD
+A      I4.2
+=      V790.5
+LRD
+A      I4.3
+=      V810.5
+LRD
+A      I8.0
+=      V830.5
+LRD
+A      I8.1
+=      V850.5
+LRD
+A      I8.2
+=      V870.5
+LRD
+A      I8.3
+=      V890.5
+LRD
+A      I8.4
+=      V910.5
+LPP
+A      I8.5
+=      V930.5
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK ALM:SBR5
+TITLE=
+BEGIN
+Network 1 
+// 风机1过载
+LD     I9.1
+=      V3.0
+Network 2 
+// 风机2过载
+LD     I9.2
+=      V3.1
+Network 3 
+// 风机3过载
+LD     I9.3
+=      V3.2
+Network 4 
+// 风机4过载
+LD     I9.4
+=      V3.3
+Network 5 
+// 风机5过载
+LD     I9.5
+=      V3.4
+Network 6 
+// 风机6过载
+LD     I9.6
+=      V3.5
+Network 7 
+// 备用风机过载
+LD     I9.7
+=      V3.6
+Network 8 
+// 料位计报警
+// 前4个高料位报警，后4个低料位报警
+LD     SM0.0
+LPS
+A      I12.0
+=      V4.0
+LRD
+A      I12.1
+=      V4.1
+LRD
+A      I12.2
+=      V4.2
+LRD
+A      I12.3
+=      V4.3
+LRD
+A      I12.4
+=      V4.4
+LRD
+A      I12.5
+=      V4.5
+LRD
+A      I12.6
+=      V4.6
+LPP
+A      I12.7
+=      V4.7
+Network 9 
+Network 10 
+// 报警指示
+LD     V3.0
+O      V3.1
+O      V3.2
+O      V3.3
+O      V3.4
+O      V3.5
+O      V3.6
+OB<>   VB4, 0
+=      Q21.2
+Network 11 
+// 缺料指示
+LDD<>  VD10, +0
+OD<>   VD14, +0
+=      Q21.1
+Network 12 
+// 蜂鸣器
+LD     Q21.1
+O      Q21.2
+A      SM0.5
+=      Q21.3
+Network 13 
+// 吸料指示
+LDB<>  QB0, 0
+OB<>   QB1, 0
+OB<>   QB2, 0
+OB<>   QB8, 0
+OB<>   QB9, 0
+O      Q12.0
+O      Q12.1
+=      Q21.0
+Network 14 
+LD     SM0.0
+MOVW   VW1800, VW1802
+*I     +10, VW1802
+A      M22.1
+AN     T61
+TON    T61, VW1802
+Network 15 
+LD     M22.0
+O      T61
+R      V10.0, 192
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK I_BCD:SBR6
+TITLE=
+VAR_INPUT
+IN:WORD;
+END_VAR
+VAR_OUTPUT
+OUT1:BYTE;
+END_VAR
+BEGIN
+Network 1 
+LD     SM0.0
+MOVW   LW0, AC1
+IBCD   AC1
+ITB    AC1, LB2
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK write_RTC:SBR7
+TITLE=
+BEGIN
+Network 1 
+LD     SM0.0
+MOVW   VW1900, LW10
+-I     +2000, LW10
+CALL   SBR6, LW10, VB1920
+CALL   SBR6, VW1902, VB1921
+CALL   SBR6, VW1904, VB1922
+CALL   SBR6, VW1906, VB1923
+CALL   SBR6, VW1908, VB1924
+CALL   SBR6, VW1910, VB1925
+CALL   SBR6, 0, VB1926
+CALL   SBR6, 1, VB1927
+Network 2 
+LD     M0.0
+TODW   VB1920
+R      M0.0, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK BCD_I:SBR8
+TITLE=
+VAR_INPUT
+IN:BYTE;
+END_VAR
+VAR_OUTPUT
+OUT2:WORD;
+END_VAR
+BEGIN
+Network 1 
+LD     SM0.0
+BTI    LB0, AC0
+BCDI   AC0
+MOVW   AC0, LW1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK read_RTC:SBR9
+TITLE=
+BEGIN
+Network 1 
+LD     SM0.0
+TODR   VB1930
+CALL   SBR8, VB1937, VW1912
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_2:SBR10
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD8, +0
+AN     V2500.4
+AN     T103
+LPS
+R      T43, 3
+R      C2, 1
+A      S8.0
+R      M2.6, 1
+LRD
+A      S8.1
+R      M2.7, 1
+LRD
+A      S8.2
+R      M3.0, 1
+LRD
+XORD   SD8, SD8
+LPP
+R      M14.2, 1
+Network 2 
+LDD<>  SD8, +0
+LD     V2500.4
+O      T103
+ALD
+LPS
+*I     +10, VW2502
+*I     +10, VW2504
+*I     +10, VW2506
+AENO
+MOVW   VW2502, VW2520
+-I     VW2506, VW2520
+LRD
+MOVW   VW3720, VW3722
+*I     +10, VW3722
+LRD
+MOVW   VW3620, VW3622
+AENO
+*I     +10, VW3622
+AENO
+MOVW   VW3622, VW2512
+AENO
++I     VW2502, VW2512
+AENO
+MOVW   VW3622, VW3624
+-I     +10, VW3624
+LRD
+MOVW   +20, VW2510
++I     VW2504, VW2510
+LPP
+TON    T43, VW2512
+Network 3 
+LDW>   T43, +0
+AW<    T43, VW2502
+=      V2500.0
+Network 4 
+LDW>=  T43, +20
+AW<=   T43, VW2510
+=      V2500.1
+Network 5 
+LDW>   T43, VW2502
+AW<    T43, VW2512
+=      V2500.2
+Network 6 
+LDW>   T43, VW2520
+AW<    T43, VW2502
+=      V2500.3
+Network 7 
+LD     V2500.2
+TON    T44, +200
+Network 8 
+LDW=   T44, VW3624
+A      V2500.5
+S      M14.2, 1
+Network 9 
+LD     V2500.2
+AN     V2500.5
+TON    T45, VW3722
+Network 10 
+LD     M14.2
+LD     T45
+CTU    C2, VW2516
+Network 11 
+LDN    T45
+A      M14.2
+AN     C2
+R      T43, 3
+R      M14.2, 1
+Network 12 
+LD     V2500.2
+A      M14.2
+A      C2
+LPS
+R      T43, 3
+A      S8.0
+EU
+S      V10.6, 1
+R      M2.6, 1
+LRD
+A      S8.1
+EU
+S      V10.7, 1
+R      M2.7, 1
+LRD
+A      S8.2
+EU
+S      V11.0, 1
+R      M3.0, 1
+LPP
+XORD   SD8, SD8
+R      C2, 1
+R      M14.2, 1
+Network 13 
+Network 14 
+LD     T43
+AN     M14.2
+LPS
+R      T43, 3
+R      C2, 1
+A      S8.0
+R      M2.6, 1
+LRD
+A      S8.1
+R      M2.7, 1
+LRD
+A      S8.2
+R      M3.0, 1
+LRD
+XORD   SD8, SD8
+LPP
+R      M14.2, 1
+Network 15 
+Network 16 
+LD     V2500.0
+TON    T103, +33
+Network 17 
+LD     T103
+AN     V2500.4
+ED
+LPS
+R      T43, 3
+R      C2, 1
+A      S8.0
+R      M2.6, 1
+LRD
+A      S8.1
+R      M2.7, 1
+LRD
+A      S8.2
+R      M3.0, 1
+LRD
+XORD   SD8, SD8
+LPP
+R      M14.2, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_3:SBR11
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD12, +0
+AN     V2700.4
+AN     T104
+LPS
+R      T46, 3
+R      C3, 1
+A      S12.0
+R      M3.1, 1
+LRD
+A      S12.1
+R      M3.2, 1
+LRD
+A      S12.2
+R      M3.3, 1
+LRD
+A      S12.3
+R      M3.4, 1
+LRD
+A      S12.4
+R      M3.5, 1
+LRD
+A      S12.5
+R      M3.6, 1
+LRD
+A      S12.6
+R      M3.7, 1
+LRD
+A      S12.7
+R      M4.0, 1
+LRD
+A      S13.0
+R      M4.1, 1
+LRD
+A      S13.1
+R      M4.2, 1
+LRD
+A      S13.2
+R      M4.3, 1
+LRD
+XORD   SD12, SD12
+LPP
+R      M14.3, 1
+Network 2 
+LDD<>  SD12, 0
+LD     V2700.4
+O      T104
+ALD
+LPS
+*I     +10, VW2702
+*I     +10, VW2704
+*I     +10, VW2706
+AENO
+MOVW   VW2702, VW2720
+-I     VW2706, VW2720
+LRD
+MOVW   VW3730, VW3732
+
+*I     +10, VW3732
+LRD
+MOVW   VW3630, VW3632
+AENO
+*I     +10, VW3632
+AENO
+MOVW   VW3632, VW2712
+AENO
++I     VW2702, VW2712
+AENO
+MOVW   VW3632, VW3634
+-I     +10, VW3634
+LRD
+MOVW   +20, VW2710
++I     VW2704, VW2710
+LPP
+TON    T46, VW2712
+Network 3 
+// 吸料时间
+LDW>   T46, +0
+AW<    T46, VW2702
+=      V2700.0
+
+Network 4 
+// 截料时间
+LDW>=  T46, +20
+AW<=   T46, VW2710
+=      V2700.1
+Network 5 
+// 过渡时间
+LDW>   T46, VW2702
+AW<    T46, VW2712
+=      V2700.2
+Network 6 
+// 补风时间
+LDW>   T46, VW2720
+AW<    T46, VW2702
+=      V2700.3
+Network 7 
+// 
+// 
+LD     V2700.2
+TON    T47, 200
+Network 8 
+LDW=   T47, VW3634
+A      V2700.5
+S      M14.3, 1
+Network 9 
+LD     V2700.2
+AN     V2700.5
+TON    T48, VW3732
+Network 10 
+LD     M14.3
+LD     T48
+CTU    C3, VW2716
+
+Network 11 
+//  
+LDN    T48
+A      M14.3
+AN     C3
+R      T46, 3
+R      M14.3, 1
+Network 12 
+LD     V2700.2
+A      M14.3
+A      C3
+LPS
+R      T46, 3
+
+//60
+A      S12.0
+EU
+S      V11.1, 1
+R      M3.1, 1
+//61
+LRD
+A      S12.1
+EU
+S      V11.2, 1
+R      M3.2, 1
+//62
+LRD
+A      S12.2
+EU
+S      V11.3, 1
+R      M3.3, 1
+//63
+LRD
+A      S12.3
+EU
+S      V11.4, 1
+R      M3.4, 1
+
+
+LRD
+A      S12.4
+
+
+EU
+
+S      V11.5, 1
+R      M3.5, 1
+LRD
+A      S12.5
+EU
+S      V11.6, 1
+R      M3.6, 1
+LRD
+A      S12.6
+EU
+S      V11.7, 1
+R      M3.7, 1
+LRD
+A      S12.7
+EU
+S      V12.0, 1
+R      M4.0, 1
+LRD
+A      S13.0
+EU
+S      V12.1, 1
+R      M4.1, 1
+LRD
+A      S13.1
+EU
+S      V12.2, 1
+R      M4.2, 1
+LRD
+A      S13.2
+EU
+S      V12.3, 1
+R      M4.3, 1
+LPP
+XORD   SD12, SD12
+R      C3, 1
+R      M14.3, 1
+Network 13 
+Network 14 
+LD     T46
+AN     M14.3
+LPS
+R      T46, 3
+R      C3, 1
+
+//60
+A      S12.0
+R      M3.1, 1
+//61
+LRD
+A      S12.1
+R      M3.2, 1
+//62
+LRD
+A      S12.2
+R      M3.3, 1
+//63
+LRD
+A      S12.3
+R      M3.4, 1
+
+LRD
+A      S12.4
+R      M3.5, 1
+LRD
+A      S12.5
+R      M3.6, 1
+LRD
+A      S12.6
+R      M3.7, 1
+LRD
+A      S12.7
+R      M4.0, 1
+LRD
+A      S13.0
+R      M4.1, 1
+LRD
+A      S13.1
+R      M4.2, 1
+LRD
+A      S13.2
+R      M4.3, 1
+LRD
+XORD   SD12, SD12
+LPP
+R      M14.3, 1
+Network 15 
+Network 16 
+LD     V2700.0
+TON    T104, 33
+Network 17 
+LD     T104
+AN     V2700.4
+ED
+LPS
+R      T46, 3
+R      C3, 1
+
+//60
+A      S12.0
+R      M3.1, 1
+//61
+LRD
+A      S12.1
+R      M3.2, 1
+//62
+LRD
+A      S12.2
+R      M3.3, 1
+//63
+LRD
+A      S12.3
+R      M3.4, 1
+
+
+LRD
+A      S12.4
+R      M3.5, 1
+LRD
+A      S12.5
+R      M3.6, 1
+LRD
+A      S12.6
+R      M3.7, 1
+LRD
+A      S12.7
+R      M4.0, 1
+LRD
+A      S13.0
+R      M4.1, 1
+LRD
+A      S13.1
+R      M4.2, 1
+LRD
+A      S13.2
+R      M4.3, 1
+LRD
+XORD   SD12, SD12
+LPP
+R      M14.3, 1
+Network 18 
+// 程序段注释
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_4:SBR12
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD16, +0
+AN     V2900.4
+AN     T105
+LPS
+R      T49, 3
+R      C4, 1
+
+//64
+A      S16.0
+R      M4.4, 1
+//65
+LRD
+A      S16.1
+R      M4.5, 1
+LRD
+//66
+A      S16.2
+R      M4.6, 1
+LRD
+//67
+A      S16.3
+R      M4.7, 1
+
+LRD
+A      S16.4
+R      M5.0, 1
+LRD
+A      S16.5
+R      M5.1, 1
+LRD
+A      S16.6
+R      M5.2, 1
+LRD
+A      S16.7
+R      M5.3, 1
+LRD
+A      S17.0
+R      M5.4, 1
+LRD
+A      S17.1
+R      M5.5, 1
+LRD
+A      S17.2
+R      M5.6, 1
+LRD
+XORD   SD16, SD16
+LPP
+R      M14.4, 1
+Network 2 
+LDD<>  SD16, +0
+LD     V2900.4
+O      T105
+ALD
+LPS
+*I     +10, VW2902
+*I     +10, VW2904
+*I     +10, VW2906
+AENO
+MOVW   VW2902, VW2920
+-I     VW2906, VW2920
+LRD
+MOVW   VW3740, VW3742
+
+*I     +10, VW3742
+LRD
+MOVW   VW3640, VW3642
+AENO
+*I     +10, VW3642
+AENO
+MOVW   VW3642, VW2912
+AENO
++I     VW2902, VW2912
+AENO
+MOVW   VW3642, VW3644
+-I     +10, VW3644
+LRD
+MOVW   +20, VW2910
++I     VW2904, VW2910
+LPP
+TON    T49, VW2912
+Network 3 
+// 吸料时间
+LDW>   T49, +0
+AW<    T49, VW2902
+=      V2900.0
+
+Network 4 
+// 截料时间
+LDW>=  T49, +20
+AW<=   T49, VW2910
+=      V2900.1
+Network 5 
+// 过渡时间
+LDW>   T49, VW2902
+AW<    T49, VW2912
+=      V2900.2
+Network 6 
+// 补风时间
+LDW>   T49, VW2920
+AW<    T49, VW2902
+=      V2900.3
+Network 7 
+// 
+// 
+LD     V2900.2
+TON    T50, 200
+Network 8 
+LDW=   T50, VW3644
+A      V2900.5
+S      M14.4, 1
+Network 9 
+LD     V2900.2
+AN     V2900.5
+TON    T51, VW3742
+Network 10 
+LD     M14.4
+LD     T51
+CTU    C4, VW2916
+
+Network 11 
+//  
+LDN    T51
+A      M14.4
+AN     C4
+R      T49, 3
+R      M14.4, 1
+Network 12 
+LD     V2900.2
+A      M14.4
+A      C4
+LPS
+R      T49, 3
+//64
+A      S16.0
+EU
+S      V12.4, 1
+R      M4.4, 1
+LRD
+//65
+A      S16.1
+EU
+S      V12.5, 1
+R      M4.5, 1
+LRD
+//66
+A      S16.2
+EU
+S      V12.6, 1
+R      M4.6, 1
+LRD
+//67
+A      S16.3
+EU
+S      V12.7, 1
+R      M4.7, 1
+LRD
+
+
+A      S16.4
+EU
+S      V13.0, 1
+R      M5.0, 1
+
+LRD
+A      S16.5
+EU
+S      V13.1, 1
+R      M5.1, 1
+LRD
+A      S16.6
+EU
+S      V13.2, 1
+R      M5.2, 1
+LRD
+A      S16.7
+EU
+S      V13.3, 1
+R      M5.3, 1
+LRD
+A      S17.0
+EU
+S      V13.4, 1
+R      M5.4, 1
+LRD
+A      S17.1
+EU
+S      V13.5, 1
+R      M5.5, 1
+LRD
+A      S17.2
+EU
+S      V13.6, 1
+R      M5.6, 1
+LPP
+XORD   SD16, SD16
+R      C4, 1
+R      M14.4, 1
+Network 13 
+
+
+Network 14 
+LD     T49
+AN     M14.4
+LPS
+R      T49, 3
+R      C4, 1
+
+//64
+A      S16.0
+R      M4.4, 1
+//65
+LRD
+A      S16.1
+R      M4.5, 1
+LRD
+//66
+A      S16.2
+R      M4.6, 1
+LRD
+//67
+A      S16.3
+R      M4.7, 1
+
+LRD
+A      S16.4
+R      M5.0, 1
+LRD
+A      S16.5
+R      M5.1, 1
+LRD
+A      S16.6
+R      M5.2, 1
+LRD
+A      S16.7
+R      M5.3, 1
+LRD
+A      S17.0
+R      M5.4, 1
+LRD
+A      S17.1
+R      M5.5, 1
+LRD
+A      S17.2
+R      M5.6, 1
+LRD
+XORD   SD16, SD16
+LPP
+R      M14.4, 1
+Network 15 
+Network 16 
+LD     V2900.0
+TON    T105, 33
+Network 17 
+LD     T105
+AN     V2900.4
+ED
+LPS
+R      T49, 3
+R      C4, 1
+
+//64
+A      S16.0
+R      M4.4, 1
+//65
+LRD
+A      S16.1
+R      M4.5, 1
+LRD
+//66
+A      S16.2
+R      M4.6, 1
+LRD
+//67
+A      S16.3
+R      M4.7, 1
+
+
+LRD
+A      S16.4
+R      M5.0, 1
+LRD
+A      S16.5
+R      M5.1, 1
+LRD
+A      S16.6
+R      M5.2, 1
+LRD
+A      S16.7
+R      M5.3, 1
+LRD
+A      S17.0
+R      M5.4, 1
+LRD
+A      S17.1
+R      M5.5, 1
+LRD
+A      S17.2
+R      M5.6, 1
+LRD
+XORD   SD16, SD16
+LPP
+R      M14.4, 1
+Network 18 
+// 程序段注释
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK MES:SBR13
+TITLE=
+BEGIN
+Network 1 
+// 服务器配置
+LD     SM0.0
+=      L60.0
+LD     SM0.0
+=      L63.7
+LD     L60.0
+CALL   SBR15, L63.7, VW10000, 256, 56, 5200, &VB0, V10002.0, VB10004
+Network 2 
+// 获取IP地址
+LD     SM0.0
+GIP    VD10100, VD10104, VD10108
+Network 3 
+// 端口号，IP地址
+// 初始化
+LD     SM0.1
+LPS
+MOVW   502, VW10000
+MOVB   192, VB10112
+AENO
+MOVB   168, VB10113
+AENO
+MOVB   2, VB10114
+AENO
+MOVB   6, VB10115
+LPP
+MOVB   255, VB10116
+AENO
+MOVB   255, VB10117
+AENO
+MOVB   255, VB10118
+AENO
+MOVB   0, VB10119
+Network 4 
+// 设置IP地址
+LD     M0.1
+EU
+O      SM0.1
+SIP    VD10112, VD10116, VD10120
+AENO
+R      M0.1, 1
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK 初始化:SBR14
+TITLE=
+BEGIN
+Network 1 
+LD     SM0.0
+R      S0.0, 192
+R      V10.0, 192
+Network 2 
+// 1#
+LD     SM0.0
+FILL   +0, VW2000, 50
+MOVW   +100, VW2000
+MOVW   +0, VW1998
+Network 3 
+// 2#
+LD     SM0.0
+FILL   +0, VW2200, 50
+MOVW   +100, VW2200
+MOVW   +0, VW2198
+Network 4 
+// 3#
+LD     SM0.0
+FILL   +0, VW2400, 50
+MOVW   +100, VW2400
+MOVW   +0, VW2398
+Network 5 
+// 4#
+LD     SM0.0
+FILL   +0, VW2600, 50
+MOVW   +100, VW2600
+MOVW   +0, VW2598
+Network 6 
+// 5#
+LD     SM0.0
+FILL   +0, VW2800, 50
+MOVW   +100, VW2800
+MOVW   +0, VW2798
+Network 7 
+// 6#
+LD     SM0.0
+FILL   +0, VW3000, 50
+MOVW   +100, VW3000
+MOVW   +0, VW2998
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK MBUS_SERVER:SBR15
+TITLE=
+VAR_INPUT
+Connect:BOOL;
+IP_Port:WORD;
+MaxIQ:WORD;
+MaxAI:WORD;
+MaxHold:WORD;
+HoldStart:DWORD;
+END_VAR
+VAR_OUTPUT
+Done:BOOL;
+Error:BYTE;
+END_VAR
+VAR
+temp_byte:BYTE;
+temp_word:WORD;
+temp_dword:DWORD;
+byte_count:WORD;
+len_trecv:WORD;
+len_msg:WORD;
+byteCount_msg:WORD;
+temp_in:DWORD;
+temp_out:DWORD;
+temp_maxAddress:WORD;
+quantity_data:WORD;
+byte_offset:DWORD;
+modbus_exception_code:BYTE;
+pMax_Hold:DWORD;
+pHold_Start:DWORD;
+pSend_Length:DWORD;
+END_VAR
+BEGIN
+Network 1 // 此 POU 针对编辑和查看设置了密码保护.
+
+END_SUBROUTINE_BLOCK
+SUBROUTINE_BLOCK CUR_5:SBR16
+TITLE=
+BEGIN
+Network 1 
+LDD<>  SD20, +0
+AN     V3100.4
+AN     T106
+LPS
+R      T52, 3
+R      C5, 1
+
+//64
+A      S20.0
+R      M5.7, 1
+//65
+LRD
+A      S20.1
+R      M6.0, 1
+LRD
+//66
+A      S20.2
+R      M6.1, 1
+LRD
+//67
+A      S20.3
+R      M6.2, 1
+
+LRD
+A      S20.4
+R      M6.3, 1
+LRD
+A      S20.5
+R      M6.4, 1
+LRD
+A      S20.6
+R      M6.5, 1
+LRD
+A      S20.7
+R      M6.6, 1
+LRD
+A      S21.0
+R      M6.7, 1
+LRD
+A      S21.1
+R      M7.0, 1
+LRD
+A      S21.2
+R      M7.1, 1
+LRD
+XORD   SD20, SD20
+LPP
+R      M14.5, 1
+Network 2 
+LDD<>  SD20, +0
+LD     V3100.4
+O      T106
+ALD
+LPS
+*I     +10, VW3102
+*I     +10, VW3104
+*I     +10, VW3106
+AENO
+MOVW   VW3102, VW3120
+-I     VW3106, VW3120
+LRD
+MOVW   VW3750, VW3752
+
+*I     +10, VW3752
+LRD
+MOVW   VW3650, VW3652
+AENO
+*I     +10, VW3652
+AENO
+MOVW   VW3652, VW3112
+AENO
++I     VW3102, VW3112
+AENO
+MOVW   VW3652, VW3654
+-I     +10, VW3654
+LRD
+MOVW   +20, VW3110
++I     VW3104, VW3110
+LPP
+TON    T52, VW3112
+Network 3 
+// 吸料时间
+LDW>   T52, +0
+AW<    T52, VW3102
+=      V3100.0
+
+Network 4 
+// 截料时间
+LDW>=  T52, +20
+AW<=   T52, VW3110
+=      V3100.1
+Network 5 
+// 过渡时间
+LDW>   T52, VW3102
+AW<    T52, VW3112
+=      V3100.2
+Network 6 
+// 补风时间
+LDW>   T52, VW3120
+AW<    T52, VW3102
+=      V3100.3
+Network 7 
+// 
+// 
+LD     V3100.2
+TON    T53, 200
+Network 8 
+LDW=   T53, VW3654
+A      V3100.5
+S      M14.5, 1
+Network 9 
+LD     V3100.2
+AN     V3100.5
+TON    T54, VW3752
+Network 10 
+LD     M14.5
+LD     T54
+CTU    C5, VW3116
+
+Network 11 
+//  
+LDN    T54
+A      M14.5
+AN     C5
+R      T52, 3
+R      M14.5, 1
+Network 12 
+LD     V3100.2
+A      M14.5
+A      C5
+LPS
+R      T52, 3
+//64
+A      S20.0
+EU
+S      V13.7, 1
+R      M5.7, 1
+LRD
+//65
+A      S20.1
+EU
+S      V14.0, 1
+R      M6.0, 1
+LRD
+//66
+A      S20.2
+EU
+S      V14.1, 1
+R      M6.1, 1
+LRD
+//67
+A      S20.3
+EU
+S      V14.2, 1
+R      M6.2, 1
+LRD
+
+
+A      S20.4
+EU
+S      V14.3, 1
+R      M6.3, 1
+
+LRD
+A      S20.5
+EU
+S      V14.4, 1
+R      M6.4, 1
+LRD
+A      S20.6
+EU
+S      V14.5, 1
+R      M6.5, 1
+LRD
+A      S20.7
+EU
+S      V14.6, 1
+R      M6.6, 1
+LRD
+A      S21.0
+EU
+S      V14.7, 1
+R      M6.7, 1
+LRD
+A      S21.1
+EU
+S      V15.0, 1
+R      M7.0, 1
+LRD
+A      S21.2
+EU
+S      V15.1, 1
+R      M7.1, 1
+LPP
+XORD   SD20, SD20
+R      C5, 1
+R      M14.5, 1
+Network 13 
+
+
+Network 14 
+LD     T52
+AN     M14.5
+LPS
+R      T52, 3
+R      C5, 1
+
+//64
+A      S20.0
+R      M5.7, 1
+//65
+LRD
+A      S20.1
+R      M6.0, 1
+LRD
+//66
+A      S20.2
+R      M6.1, 1
+LRD
+//67
+A      S20.3
+R      M6.2, 1
+
+LRD
+A      S20.4
+R      M6.3, 1
+LRD
+A      S20.5
+R      M6.4, 1
+LRD
+A      S20.6
+R      M6.5, 1
+LRD
+A      S20.7
+R      M6.6, 1
+LRD
+A      S21.0
+R      M6.7, 1
+LRD
+A      S21.1
+R      M7.0, 1
+LRD
+A      S21.2
+R      M7.1, 1
+LRD
+XORD   SD20, SD20
+LPP
+R      M14.5, 1
+Network 15 
+Network 16 
+LD     V3100.0
+TON    T106, 33
+Network 17 
+LD     T106
+AN     V3100.4
+ED
+LPS
+R      T52, 3
+R      C5, 1
+
+//64
+A      S20.0
+R      M5.7, 1
+//65
+LRD
+A      S20.1
+R      M6.0, 1
+LRD
+//66
+A      S20.2
+R      M6.1, 1
+LRD
+//67
+A      S20.3
+R      M6.2, 1
+
+
+LRD
+A      S20.4
+R      M6.3, 1
+LRD
+A      S20.5
+R      M6.4, 1
+LRD
+A      S20.6
+R      M6.5, 1
+LRD
+A      S20.7
+R      M6.6, 1
+LRD
+A      S21.0
+R      M6.7, 1
+LRD
+A      S21.1
+R      M7.0, 1
+LRD
+A      S21.2
+R      M7.1, 1
+LRD
+XORD   SD20, SD20
+LPP
+R      M14.5, 1
+Network 18 
+// 程序段注释
+END_SUBROUTINE_BLOCK
+INTERRUPT_BLOCK INT_0:INT0
+TITLE=Interrupt routine comments
+BEGIN
+Network 1 
+// Network Comment
+END_INTERRUPT_BLOCK

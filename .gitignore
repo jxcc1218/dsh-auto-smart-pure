@@ -1,0 +1,17 @@
+# 本机验证、归档与备份（不随仓库发布）
+/_verify/
+/_archive/
+/_backup/
+%SystemDrive%/
+/plc-gen/_p/
+/plc-gen/_archive/
+
+# 系统与编辑器临时文件
+~$*
+*.tmp
+*.temp
+Thumbs.db
+desktop.ini
+.DS_Store
+__pycache__/
+*.pyc

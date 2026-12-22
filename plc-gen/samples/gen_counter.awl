@@ -1,0 +1,18 @@
+ORGANIZATION_BLOCK Main:OB1
+TITLE=
+BEGIN
+Network 1 
+LD      I0.0
+LD      I0.1
+CTU     C0, +5
+Network 2 
+LD      C0
+=       Q0.0
+Network 3 
+LD      I0.2
+LD      I0.3
+CTD     C1, +3
+Network 4 
+LD      C1
+=       Q0.1
+END_ORGANIZATION_BLOCK

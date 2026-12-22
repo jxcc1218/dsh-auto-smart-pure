@@ -1,0 +1,28 @@
+{
+  "title": "逻辑与或异或取反_块传送_样例",
+  "description": "复刻主人 MicroWIN 实测样例,验证 WAND_W/WOR_W/WXOR_W/INV_W/BLKMOV_W 的 STL 渲染(主线式:IN1 前级预送 OUT,盒只写 IN2,OUT;BMW N 裸数字)。MicroWIN 实测对照 STL:ANDW VW2, VW4 / ORW VW12, VW14 / XORW VW22, VW24 / INVW VW32 / BMW VW40, VW100, 10。",
+  "blocks": [
+    {
+      "type": "OB",
+      "name": "主程序",
+      "number": "1",
+      "networks": [
+        {
+          "comment": "一组逻辑运算盒共用 SM0.0 使能,同网并列(对应 MicroWIN 原 smart:一个 Network 内 LD SM0.0 一次,盒自上而下各自消耗 RLO=EN)",
+          "rungs": [
+            { "kind": "alwaysOn" },
+            { "kind": "box", "mnemonic": "MOVW", "operands": ["VW0", "VW4"] },
+            { "kind": "box", "mnemonic": "WAND_W", "operands": ["VW2", "VW4"] },
+            { "kind": "box", "mnemonic": "MOVW", "operands": ["VW10", "VW14"] },
+            { "kind": "box", "mnemonic": "WOR_W", "operands": ["VW12", "VW14"] },
+            { "kind": "box", "mnemonic": "MOVW", "operands": ["VW20", "VW24"] },
+            { "kind": "box", "mnemonic": "WXOR_W", "operands": ["VW22", "VW24"] },
+            { "kind": "box", "mnemonic": "MOVW", "operands": ["VW30", "VW32"] },
+            { "kind": "box", "mnemonic": "INV_W", "operands": ["VW32"] },
+            { "kind": "box", "mnemonic": "BLKMOV_W", "operands": ["VW40", "VW100", 10] }
+          ]
+        }
+      ]
+    }
+  ]
+}

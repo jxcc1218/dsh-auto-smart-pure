@@ -1,0 +1,10 @@
+{
+  "remaps": [
+    { "mappings": [
+        { "from": "VW100", "to": "VW300" },
+        { "from": "VW200", "to": "VW400" }
+      ],
+      "regionStart": 3100, "regionEnd": 4000
+    }
+  ]
+}

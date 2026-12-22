@@ -1,0 +1,44 @@
+{
+  "name": "dsh-plc-smart",
+  "displayName": "DSH PLC Smart",
+  "description": "让 AI 直接生成与修改 S7-200 SMART 工程文件（.smart）：STL 文本 → 官方引擎编译 → 带 LAD 梯形图、数据块与符号表的可打开工程；也可反向导出已有工程。",
+  "version": "0.1.1",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "engine",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "plc",
+    "siemens",
+    "s7-200-smart",
+    "stl",
+    "awl"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {},
+  "peerDependencies": {}
+}

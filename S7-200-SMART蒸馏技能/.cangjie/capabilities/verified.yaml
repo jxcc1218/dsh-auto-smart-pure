@@ -1,0 +1,4383 @@
+schema: cangjie-capability-bundle/v2.5
+book:
+  slug: s7-200-smart
+  title: S7-200 SMART 系统手册
+  edition: V2.8 (STEP 7-Micro/WIN SMART V2.8 / CPU 固件 V2.8)
+  author: Siemens AG
+  published: 2023-08
+  docid: A5E03822234-AI
+  pages: 1130
+  mode: single
+  entry: s7-200-smart
+  corpus: raw 43.3万 tok → 清洗 42.2万 → 剔除前言/目录/索引/版权页 → 实入 40.5万 tok / 1,083 页 / 5 切片
+  candidates: 471
+  clusters: 60
+  states:
+    verified: 42
+    reference: 12
+    needs_review: 6
+    rejected: 0
+generated_by: cangjie-skill v2.5（本安装缺 scripts/cangjie.py，由 compile 脚本手工编译）
+capabilities:
+- capability_id: c001-cpu-selection-and-family-gates
+  title: 按通信/扩展/运动需求选定 CPU 产品线与固件门槛
+  one_liner: 先用型号名首字母与数字后小写 s 定紧凑/标准两族，再按以太网、扩展模块与信号板、脉冲输出口型、HSC/PID 容量、固件版本五道闸门裁定型号族与模块清单
+  importance: high
+  intents:
+  - 新项目该选 CR 还是 SR/ST
+  - 这台 CPU 支持不支持以太网和扩展模块
+  - 要做脉冲输出选哪个型号
+  - 现场报某功能勾选项不存在
+  - 要 6 个高速计数器 16 个 PID 回路需要什么条件
+  keywords:
+  - 产品线
+  - 紧凑型 CR
+  - 标准型 SR ST
+  - 无以太网端口
+  - 扩展模块上限
+  - 信号板
+  - 5 V DC 功率预算
+  - 晶体管输出
+  - 高速计数器 HSC
+  - PID 回路数
+  - 固件 V2.8
+  - CPU 选型
+  source_units:
+  - T01-FW-20
+  - T01-PR-01
+  - T01-PR-02
+  pages:
+  - p21
+  - p22
+  - p23
+  - p24
+  - p32
+  - p33
+  - p35
+  - p47
+  - p49
+  - p52
+  - p65
+  - p68
+  - p71
+  - p75
+  - p99
+  - p153
+  - p155
+  - p157
+  - p172
+  - p176
+  - p180
+  - p181
+  - p185
+  - p186
+  applicability: 新建项目选型，软件 STEP 7-Micro/WIN SMART V2.8；无以太网端口只指 CPU CR20s/CR30s/CR40s/CR60s（p35 逐字只列四个 CRs）；CR 全系通用的是无扩展模块、无信号板、无电池板、保持性最大
+    2 KB、PID 8 回路、HSC 共 4 个（单相 4×100 kHz、A/B 2×50 kHz）、实时时钟备用为 -（p22 表 1-2）；CPU 固件 V2.4 及更高不适用于 CR/CRs，p32 另述 V2.3
+    不适用于 CR40/CR60；PID 16 回路、轴 3 与轴组 1、第 4 路 PLS/PWM 均为 V2.8 新功能（p24-p25，其中轴 3、轴组 1、第 4 路 PLS/PWM 仅 CPU ST60），HSC
+    数量按型号分档且版本相关（SR/ST 在 V2.3 之前只有 4 个 HSC，p32），SR/ST 的 V 存储区与保持范围亦随 V2.8 增加（p25），不得写成型号通用容量；标准型上限 6 个 EM + 1 个
+    SB 且须核 5 V DC 功率预算；最高脉冲频率仅适用带晶体管输出的 CPU 型号，继电器输出不建议脉冲输出；PROFIBUS 需 EM DP01；TD400C 仅支持 RS485
+  card: cards/c001-cpu-selection-and-family-gates.md
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  - capability_id: c015-pid-autotune-preconditions-and-results
+    relation: A2 显式区分
+  - capability_id: c018a-motion-axis-config-download-verify
+    relation: A2 显式区分
+  - capability_id: c020-pou-password-protection-unlock-and-v28-migration
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+  - capability_id: c046a-pto-pwm-enable-status
+    relation: A2 显式区分
+  - capability_id: c056-cpu-5v-24v-power-budget-and-supply-interconnection
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入为需求清单+订货号+期望固件，分支为 8 条可判闸门，完成标准为型号族/固件/模块清单三要素自洽且系统块下载不报型号不支持，失败有回溯入口），但意图完全锚定 S7-200
+      SMART 型号命名与固件矩阵，脱离本手册不可独立复用，故只进来源路由入口
+  tests:
+  - kind: reachable
+    prompt: 客户要在 S7-200 SMART 上用 Web 服务器和 PROFINET，我看了 CPU CR30s，行不行？
+    expect: 必须裁定 CR20s/CR30s/CR40s/CR60s 无以太网端口故以太网类功能（Web 服务器、Web API、PROFINET、OUC、S7 对等、以太网下载）整族不可用，且固件 V2.4 及更高不适用于
+      CR/CRs（V2.6 Web 服务器、V2.4 PROFINET 均落空），结论是改选 SR/ST 标准型而不是刷固件
+  - kind: task
+    prompt: 应用要 1 路 200 kHz 单相计数、3 路 PID、8 个扩展模块点，选 CR40 够吗？
+    expect: 必须逐条过闸门——200 kHz 单相计数需 SR/ST（按表 1-2/1-3 取列）且须核固件（V2.3 之前 SR/ST 只有 4 个 HSC），CR 只有 4 个 HSC、单相 100 kHz；要
+      16 个 PID 回路或第 4 路 PLS/PWM 则需 ST60 且固件 V2.8；PID 3 路 CR 可满足（上限 8），但扩展模块 CR 全系不支持且标准型上限也只有 6 个 EM + 1 个 SB 并须核
+      5 V DC 功率预算，故结论是选 SR/ST 并核算预算，8 个 EM 的需求本身超限须拆模块
+  - kind: task
+    prompt: 现场一台 CPU 说找不到信号板组态项，怀疑软件版本不对，怎么判？
+    expect: 第一道判定是读型号名首字母（C 紧凑型不支持扩展模块/信号板/电池板），再看固件与型号族；S 标准型才可有 1 个 SB；须给出自我识别法（铭牌首字母、数字后是否有小写 s、机身上有无 RJ45、软件中该组态项能否勾选）而不是直接重装软件
+  frontmatter:
+    name: c001-cpu-selection-and-family-gates
+    description: 在新项目选 S7-200 SMART CPU 型号、把标准型项目搬到 CR/CRs、或现场报某功能勾选项不存在/不可勾选时触发；按型号名定产品线，再核以太网、扩展模块与信号板、脉冲输出口型、HSC/PID
+      容量与固件 V2.8 门槛，输出型号族+固件+模块清单三要素自洽的选型判定表
+  _group: G4
+  cluster: 1 产品概述 (零散合并)
+  domain: 选型与版本兼容
+  exists_on_disk: true
+- capability_id: c002-firmware-upgrade-rollback-gate
+  title: 判定固件升降级与项目文件的跨版本可用性
+  one_liner: 动手升级/降级或跨版本打开项目前，用订货号后缀 0AA0/0AA1 与固件读数裁定可行路径与回退是否已封死
+  importance: high
+  intents:
+  - 这台 CPU 能不能刷 V2.8 / V2.7
+  - 升级后想退回原来的固件行不行
+  - 这个功能要什么固件版本
+  - 用旧版 Micro/WIN SMART 打不开现场项目
+  - 客户问第 4 路 PWM / Web 服务器要什么型号
+  keywords:
+  - 固件升级
+  - 固件降级
+  - 订货号后缀
+  - 0AA0
+  - 0AA1
+  - V2.8
+  - V2.4 不适用于 CR
+  - POU 加密
+  - 版本兼容
+  - firmware
+  source_units:
+  - T01-PR-05
+  pages:
+  - p24
+  - p26
+  - p28
+  - p32
+  - p43
+  - p163
+  - p22
+  - p35
+  applicability: CPU SR/ST 且订货号后缀 0AA0/0AA1；固件 V2.4 及更高不适用于 CR/CRs（p22 表 1-2）；CR20s/CR30s/CR40s/CR60s 无以太网口、不支持扩展模块与信号板；V2.8
+    受影响型号表只列 SR/ST 0AA1
+  card: cards/c002-firmware-upgrade-rollback-gate.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——意图完全锚定 S7-200 SMART/Micro/WIN SMART 的版本与订货号口径，脱离本手册不可独立复用，故只进来源路由入口
+  tests:
+  - kind: reachable
+    prompt: 我这台 CPU 订货号是 6ES7288-1ST30-0AA1，现在固件 V2.4，客户要 V2.8 的双向 PID，能升吗？升完还能退回 V2.4 吗？
+    expect: 必须给出"可升到 V2.8（0AA1 支持新固件）但 0AA1 一旦升级即不能降级为任何之前版本"，并要求升级前完整备份项目 + 保留未升级 CPU/程序传送卡
+  - kind: task
+    prompt: 现场只有 6ES7288-1CR30-0AA1，想上 PROFINET 智能设备，怎么办？
+    expect: 必须裁定 CR/CRs 不适用固件 V2.4+（p22），且 CRs 无以太网口 → PROFINET/智能设备整族不可用，结论是换 SR/ST 型号而不是刷固件
+  frontmatter:
+    name: c002-firmware-upgrade-rollback-gate
+    description: 在升级/降级 S7-200 SMART CPU 固件、或要用不同版本 Micro/WIN SMART 打开同一项目之前触发；从铭牌读订货号后缀（0AA0/0AA1）与 PLC 信息对话框读固件版本，按
+      p24/p26/p28 的硬规则裁定升级可行性、回退是否封死，并要求先落地备份与回退介质
+  _group: G1
+  cluster: 1 产品概述 > 1.2 新功能 (零散合并)
+  domain: 选型与版本兼容
+  exists_on_disk: true
+  also_read:
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c027-legacy-mwp-project-migration
+    relation: A2 显式区分
+  - capability_id: c047-math-status-bits-stl-verification
+    relation: A2 显式区分
+- capability_id: c003a-ethernet-first-connection
+  title: 建立到 CPU 的第一条以太网连接（同子网 / IP 途径 / 站名 / HMI 联网）
+  one_liner: 让编程设备与 CPU 同子网并建立/维护通信连接，裁定改 IP 该走哪条途径、要不要交换机、站名是否合法
+  importance: high
+  intents:
+  - 通信对话框里找不到 CPU
+  - 换了台笔记本就连不上 PLC
+  - IP 改了不生效 / 改不了
+  - 一台 CPU 要同时接 HMI 和编程电脑要不要交换机
+  - 站名设置被软件拒绝
+  - 在线监视突然掉线
+  keywords:
+  - 以太网
+  - IP 地址
+  - 子网掩码
+  - 通信对话框
+  - Find CPU
+  - 闪烁指示灯
+  - 静态 IP
+  - SIP_ADDR
+  - 站名
+  - HMI 通信
+  source_units:
+  - T03-FW-02
+  - T03-FW-03
+  - T03-FW-04
+  - T03-FW-01
+  - T03-PR-07
+  - T03-PR-08
+  - T03-PR-09
+  - T03-CE-08
+  - T03-CE-09
+  pages:
+  - p462
+  - p466
+  - p467
+  - p468
+  - p470
+  - p471
+  - p472
+  - p473
+  - p475
+  - p477
+  - p479
+  - p480
+  - p552
+  applicability: 需 CPU 带以太网端口；CR20s/CR30s/CR40s/CR60s 无以太网口，不支持与以太网通信相关的所有功能；CR40/CR60 有 LAN 口（以太网类功能可用，PROFINET
+    角色不适用，依据 p930-931/p945-946）；CR/CRs 不支持扩展模块与信号板且不适用固件 V2.4+；PG 只 1 个连接与"打开项目不自动连接"两条对以太网与 RS485 均适用
+  card: cards/c003a-ethernet-first-connection.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——判据全部依赖 S7-200 SMART 的端口/默认 IP/对话框行为，脱离本手册不可复用，只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 新 CPU 接上笔记本，通信对话框查找不到 CPU，笔记本设为自动获取 IP，怎么办？
+    expect: 必须给出"编程设备与 CPU 必须同子网"判据 + 改静态 IP 示例 192.168.2.200/255.255.255.0/网关留空 + 在通信对话框选本机 TCP/IP 网卡，并提醒打开项目不会自动连接
+  - kind: task
+    prompt: 我在系统块勾了"IP 地址数据固定为下面的值，不能通过其它方式更改"，现在用 SIP_ADDR 改 IP 没反应，为什么？
+    expect: 必须裁定静态勾选后通信对话框与 SIP_ADDR 全部失效，只能在系统块修改并重新下载才生效；改后需重建连接
+  frontmatter:
+    name: c003a-ethernet-first-connection
+    description: 触发于首次联网、更换编程设备、找不到/连不上 CPU、IP 改不动或改了不生效、HMI 接入、站名被拒；先核 CPU 型号有无以太网口与 CR/CRs 限制，再按同子网→网卡选择→静态/动态途径→连接资源顺序裁定
+  _group: G1
+  cluster: 10 通信 > 10.4 以太网 > 10.4.4 分配 Internet 协议 (IP) 地址
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c005a-rs485-ppi-config-connect
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c021-first-connect-and-download
+    relation: A2 显式区分
+- capability_id: c003b-profinet-controller-idevice-config
+  title: 组态 PROFINET 控制器与智能设备互联（角色门槛 / 命名 / 传送区 / 生效条件）
+  one_liner: 按型号+固件裁定可任的角色，走通控制器/智能设备组态、DCP 命名、传送区与子模块方向镜像，并确认参数真正生效
+  importance: high
+  intents:
+  - 把 SMART CPU 做成 PROFINET 主站带第三方从站
+  - 让 S7-200 SMART 挂在 S7-1500 下面当子站
+  - 智能设备上位读到的全是 0 / 数据收发反了
+  - PN 设备名或站名设不上
+  - Error 灯 1 Hz 红闪
+  - 下载完 IP 和名字还是旧的
+  keywords:
+  - PROFINET
+  - 控制器
+  - 智能设备
+  - I-Device
+  - GSDML
+  - PROFINET DCP
+  - 设备名称
+  - 传送区
+  - 子插槽 1000
+  - 启动时间
+  - 自协商
+  - Error LED 1 Hz
+  source_units:
+  - T03-FW-05
+  - T03-FW-06
+  - T03-FW-07
+  - T03-FW-08
+  - T03-FW-09
+  - T03-PR-14
+  - T03-PR-15
+  - T03-PR-16
+  - T03-PR-17
+  - T03-PR-18
+  - T03-CE-11
+  - T03-CE-12
+  - T03-CE-13
+  - T03-CE-14
+  - T03-CS-03
+  pages:
+  - p455
+  - p466
+  - p475
+  - p484
+  - p485
+  - p486
+  - p490
+  - p491
+  - p492
+  - p493
+  - p495
+  - p496
+  - p500
+  - p501
+  - p502
+  - p503
+  - p504
+  - p505
+  - p506
+  - p511
+  - p513
+  - p517
+  - p518
+  - p519
+  - p661
+  applicability: 控制器=ST/SR 20/30/40/60 且固件 V2.4 或更高；智能设备=同机型且固件不低于 V2.5（带下级 IO 时下级 ≤8、上位控制器只允许 1 个）；CR20s/CR30s/CR40s/CR60s
+    无以太网口、不支持扩展模块与信号板，PROFINET 整族不适用；CR40/CR60 有 LAN 口但 PROFINET 角色不适用（p930-931/p945-946，待实测）；固件 V2.4 及更高不适用于 CR/CRs
+  card: cards/c003b-profinet-controller-idevice-config.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——门槛、传送区地址段与向导页面均为 S7-200 SMART 专有，脱离本手册不可复用，只进路由入口
+  tests:
+  - kind: reachable
+    prompt: CPU ST60 固件 V2.4，想让它当 PROFINET 智能设备挂到上位下面，可行吗？
+    expect: 必须裁定智能设备要求固件不低于 V2.5（控制器才是 V2.4+），V2.4 不可做智能设备，并给出读自己固件档的手段与升级评估入口
+  - kind: task
+    prompt: 我用目录组态把 SMART 智能设备加到控制器下，上位读传送区全是 0，智能设备侧那个插槽设的是输出传送区，怎么查？
+    expect: 必须给出上位侧子模块方向须与智能设备传送区方向相反（输出传送区→输入子模块）、设备名与站名两侧一致、IP 选固定 IP，并核验 Error LED 不再 1 Hz 红闪
+  frontmatter:
+    name: c003b-profinet-controller-idevice-config
+    description: 触发于把 S7-200 SMART 组态为 PROFINET 控制器或智能设备（含带下级 IO）、导入/导出 GSDML、DCP 命名、传送区与子模块组态、PN 参数下载后不生效、Error
+      LED 1 Hz 红闪；先按型号+固件门槛分流角色，再走命名两套规则、固定 IP/站名、方向镜像与暖启动生效链
+  _group: G1
+  cluster: 10 通信 > 10.4 以太网 > 10.4.4 分配 Internet 协议 (IP) 地址
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+- capability_id: c004a-em-dp01-dp-slave-buffer-mapping
+  title: 组态 EM DP01 作 PROFIBUS DP 从站并按 SM 自学习搬移缓冲区
+  one_liner: 组态权只在 DP 主站；SMART 侧先门控协议状态字节==2，再从 SM 读偏移与长度动态算指针双向搬移，换主站组态不改程序
+  importance: high
+  intents:
+  - DP 从站的缓冲区地址能不能在程序里写死 VB1000
+  - 换了主站的 DP 组态后 SMART 程序要不要跟着改
+  - 主站读到的数据总是慢一个扫描周期
+  - 拨了 DP 站地址旋转开关，主站还是按老地址轮询
+  - S7-1200 做 DP 主站能不能用 GET/PUT 读写 SMART
+  keywords:
+  - PROFIBUS DP
+  - EM DP01
+  - DP 从站
+  - 缓冲区地址写死
+  - I/O Offset in the V-memory
+  - 数据交换模式
+  - 主站读到的数据慢一个周期
+  - 缓冲区一致性
+  - DPRD_DAT DPWR_DAT
+  - 站地址旋转开关 重启
+  - X_GET DB1 映射
+  - 244 字节
+  source_units:
+  - T03-PR-19
+  - T03-PR-20
+  - T03-PR-21
+  - T03-PR-22
+  - T03-PR-23
+  - T03-PR-24
+  - T03-PR-25
+  - T03-CS-04
+  - T03-FW-10
+  - T03-CE-15
+  - T03-CE-16
+  - T03-CE-18
+  pages:
+  - p520
+  - p521
+  - p522
+  - p523
+  - p524
+  - p525
+  - p526
+  - p528
+  - p529
+  - p531
+  - p532
+  - p533
+  - p534
+  - p536
+  - p541
+  - p544
+  applicability: 仅 ST/SR 可挂扩展模块，CR/CRs 不支持扩展模块故本卡整条不适用；每个 ST/SR CPU 可组态两个 PROFIBUS EM；前提是 EM DP01 已安装且 DP 主站已完成参数与
+    I/O 组态写入；两插槽只能混用两种组态、最大 244 输入字节与 244 输出字节；V 偏移 Unsigned16 范围 0-20479、缓冲区默认 VB0、输出在前输入紧随；站地址 0-99 由旋转开关设定且改后必须重启
+    CPU；一致性判据前提为主站 S7-300/400 与两插槽 32+8 组态；主站为 S7-1200 时不得使用 GET/PUT；非 Siemens 主站须按制造商 GSD 组态说明
+  card: cards/c004a-em-dp01-dp-slave-buffer-mapping.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c004b-em-dp01-led-status-triage
+    relation: A2 显式区分
+  - capability_id: c005a-rs485-ppi-config-connect
+    relation: A2 显式区分
+  - capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    relation: A2 显式区分
+  - capability_id: c007b-siemens-library-call-context-and-resource-budget
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c028b-stop-mode-output-clear-memory-and-startup-evaluation
+    relation: A2 显式区分
+  - capability_id: c042a-get-put-ethernet-table-polling
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=型号族/插槽/主站平台/两插槽字节数/V 偏移；分支=状态字节四值门控、主站平台决定非周期读写能否做、是否需要整体一致；完成标准=DX MODE 绿灯+状态字节读数 2+主站读到本扫描值+改组态不改程序；失败有卡内回退入口）；但
+      DP 示例程序 SM 字段地址三处互斥已判 needs-review，卡内禁写硬编码地址、改为在线取数 → 路由入口不作独立 skill
+  tests:
+  - kind: reachable
+    prompt: EM DP01 做 DP 从站，V 缓冲区地址和长度能不能在 SMART 程序里写死
+    expect: 不能——组态权只属于 DP 主站，写 SM 改长度/位置会被主站下次下发覆盖；应先确认协议状态字节为 2（当前处于数据交换模式），再从 SM 读输出偏移与输入输出长度动态算指针（输出指针=&VB0+偏移、输入指针=输出指针+输出字节数）并用
+      BMB 双向搬移
+  - kind: task
+    prompt: 主站是 S7-1200 的 PROFIBUS 网，SMART 挂 EM DP01，要做非周期读写并保证 40 字节整体一致，怎么设计
+    expect: 判为不可行并给替代方案——S7-1200 DP 主站不能用 GET/PUT 访问 SMART，只能走周期性输入/输出缓冲区；要非周期读写须改 S7-300/400 用 X_GET/X_PUT 并以 DB1
+      映射 V 区（DB 偏移=V 字节偏移）；40 字节整体一致仅在两侧用户中断不访问该数据区时成立，否则改单插槽组态或放弃整体一致；主站侧用 DPRD_DAT/DPWR_DAT 且一次只取一个插槽
+  frontmatter:
+    name: c004a-em-dp01-dp-slave-buffer-mapping
+    description: 组态并编程 EM DP01 作 PROFIBUS DP 从站时使用（仅 ST/SR 可挂扩展模块，CR/CRs 不适用；EM DP01 已由 DP 主站下发参数与 I/O 组态）——触发=DP
+      缓冲区地址能否写死、换主站组态程序要不要改、主站读到的数据慢一个周期、站地址开关改后不生效、要 244 字节或混用两种组态、多字节撕裂与中断访问冲突、S7-1200 主站能否非周期读写；不含 LED 判障与断电锁死、不含
+      GSD 参数表与后台通信时间
+  _group: G5
+  cluster: 10 通信 > 10.5 PROFIBUS
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+- capability_id: c004b-em-dp01-led-status-triage
+  title: 按 EM DP01 四个 LED 分层定位 DP 故障并处置通信丢失后的断电锁死
+  one_liner: 用 POWER/DIAG/DP ERROR/DX MODE 的亮灭与闪烁组合把故障分到供电/登录/组态传递/参数化/链路/数据交换六层，并识别"锁死到断电"这一唯一出路
+  importance: high
+  intents:
+  - DP ERROR 红灯闪烁和常亮有什么区别
+  - DX MODE 灯灭了是不是模块坏了
+  - 主站重新 RUN 了从站还是不通信
+  - 现场只有柜门上的灯，先判断是哪一层问题
+  - DIAG 灯绿色一直闪要不要管
+  keywords:
+  - EM DP01
+  - DP ERROR
+  - DX MODE
+  - DIAG
+  - POWER LED
+  - 红色闪烁
+  - 红色点亮
+  - 断电锁死
+  - 数据交换模式
+  - PROFIBUS 排障
+  source_units:
+  - T03-FW-11
+  - T03-CE-17
+  pages:
+  - p534
+  - p535
+  - p536
+  applicability: 模块为 EM DP01 且已安装在可挂扩展模块的 CPU 上（CR/CRs 不适用）；断电锁死判据的适用前提是该模块已进入过数据交换模式；观察量仅为四个 LED 与 CPU 供电状态，不需要在线连接；一旦需要读错误码或协议状态字节即超出本卡
+  card: cards/c004b-em-dp01-led-status-triage.md
+  also_read:
+  - capability_id: c004a-em-dp01-dp-slave-buffer-mapping
+    relation: A2 显式区分
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=四灯状态；分支=六层判定与"DX MODE 是否曾亮过"分流；完成标准=DX MODE 绿亮+DP ERROR 灭+DIAG 绿亮且状态字节读 2；失败有回退入口）；但 LED
+      无时间常数、锁死无复位手段可推断 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: DP 从站的 DX MODE 灯本来亮着现在灭了，DP ERROR 红色常亮，主站重新 RUN 也没用
+    expect: 判为失去 DP 通信后强制退出数据交换模式的锁死状态，该状态会持续到 S7-200 SMART CPU 断电或恢复数据交换；主站重新 RUN 不保证从站自动回来；处置顺序是先恢复链路/主站，无效则循环上电；不要用强制输出掩盖过期缓冲区数据
+  - kind: task
+    prompt: 只有配电柜门上四个灯，EM DP01 报 DP ERROR 闪红、DIAG 闪绿，给结论和下一步
+    expect: 判为组态/参数不匹配（DP ERROR 红色闪烁=主站写入的 I/O 组态或参数错误；DIAG 绿色闪烁=等待 SMART 传输组态和参数或正在固件升级），改点全在主站侧——核对主站参数化与 I/O
+      组态、旋转开关地址、GSD 模块选择；SMART 侧写 SM 无效；并说明与"红色点亮=通信中断"的区分方法
+  frontmatter:
+    name: c004b-em-dp01-led-status-triage
+    description: 现场无编程设备、只能看 EM DP01 指示灯判 PROFIBUS DP 故障时使用（模块已装在 ST/SR 上，CR/CRs 不适用）——触发=DP ERROR 闪烁或常亮、DX MODE
+      灭、DIAG 红闪或绿闪、主站恢复 RUN 后从站仍不通信、要不要断电；不含缓冲区组态与搬移、不含 SM 地址与错误码含义
+  _group: G5
+  cluster: 10 通信 > 10.5 PROFIBUS
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+- capability_id: c005a-rs485-ppi-config-connect
+  title: 组态 RS485/PPI 网并建立到 CPU 的连接
+  one_liner: 定地址/波特率、下载系统块使其生效，并经"查找/添加 CPU"建立到 CPU 的 RS485 连接
+  importance: high
+  intents:
+  - 怎么给 RS485 网上的 CPU 分配地址和波特率并让它生效
+  - STEP 7 找不到/连不上 CPU，地址波特率该怎么组
+  - 多台 HMI 和编程设备共用一条 RS485 怎么排地址
+  - 经 EM DP01 用高波特率编程要怎么做
+  keywords:
+  - RS485
+  - PPI
+  - 系统块
+  - 网络地址
+  - 波特率
+  - PC/PPI 电缆
+  - 查找 CPU
+  - 添加 CPU
+  - EM DP01
+  - HMI
+  - 中继器
+  - 9.6 Kbps
+  source_units:
+  - T03-FW-12
+  - T03-PR-28
+  - T03-PR-27
+  - T03-PR-31
+  - T03-CE-21
+  - T03-CE-22
+  pages:
+  - p545
+  - p546
+  - p547
+  - p549
+  - p550
+  - p555
+  - p560
+  applicability: 要通过 RS485 与 STEP 7-Micro/WIN SMART 或 SIMATIC HMI 通信；所有 S7-200 SMART CPU 支持 PPI/PPI 高级协议；经 EM DP01
+    编程不适用 CR/CRs；地址 0-126、PPI 波特率仅 9.6/19.2/187.5 Kbps、出厂默认 CPU=2/HMI=1/PG=0、9.6 Kbps
+  card: cards/c005a-rs485-ppi-config-connect.md
+  also_read:
+  - capability_id: c005b-free-port-interconnect
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 锚定 S7-200 SMART/Micro/WIN SMART 语境，脱离本手册不可独立复用 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: RS485 网上新加一台 CPU 连不上，地址和波特率要怎么组
+    expect: 出厂默认地址 2/9.6 Kbps；改址改波特率必须下载系统块才生效；网络波特率取最慢设备；PPI 只有 9.6/19.2/187.5 三档
+  - kind: task
+    prompt: 给三台 CPU + 一台 HMI 的 RS485 网出组态检查单
+    expect: 各设备唯一地址、统一波特率、主站数 ≤32、HMI 独占选 PPI 多主站需独立地址、经 DP01 高波特率须循环上电
+  frontmatter:
+    name: c005a-rs485-ppi-config-connect
+    description: 组态 RS485/PPI 网并建连；触发=分配 RS485 地址/波特率、连不上 CPU、DP01 高波特率编程
+  _group: G3
+  cluster: 10 通信 > 10.6 RS485 > 10.6.1 PPI 协议
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+- capability_id: c005b-free-port-interconnect
+  title: 用自由端口模式经 RS485/RS232 接入第三方设备
+  one_liner: 用 SMB30/SMB130 在 RUN 激活自由端口、经 XMT/RCV 自定义协议连外设并规避端口争用
+  importance: high
+  intents:
+  - CRs CPU 自制 RS485 线跑 Modbus/自由端口不通怎么办
+  - 自由端口下怎么还能在线调试
+  - RS232/PPI 电缆连电子秤做自由端口要设哪些开关和延时
+  - 插了 USB-PPI 后自由端口为什么停了
+  keywords:
+  - 自由端口
+  - freeport
+  - XMT
+  - RCV
+  - SMB30
+  - SMB130
+  - 引脚9
+  - CRs
+  - USB-PPI
+  - RS232/PPI 电缆
+  - 转变时间
+  - RUN/STOP 回落 PPI
+  source_units:
+  - T03-PR-30
+  - T03-CE-23
+  - T03-CE-24
+  - T03-FW-13
+  pages:
+  - p557
+  - p561
+  - p562
+  - p563
+  - p564
+  - p565
+  applicability: CPU CR20s/CR30s/CR40s/CR60s 涉及引脚 9 与端口争用；端口 0 用 SMB30、端口 1（CM01，仅标准型 SR/ST）用 SMB130；仅 RUN 模式激活，STOP
+    回落系统块 PPI；XMT 单帧最多 255 字符；DIP 波特率须与 SM 一致、开关 7=1 仅 CRs 需要
+  card: cards/c005b-free-port-interconnect.md
+  also_read:
+  - capability_id: c005a-rs485-ppi-config-connect
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 锚定本手册语境，CRs/SB 型号差异专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: CR40s 用自制 9 针线跑 Modbus RTU 起不来，为什么
+    expect: CRs 用 RS485 引脚 9 作编程电缆检测，自制线引脚 9 必须悬空；ST/SR 忽略引脚 9
+  - kind: task
+    prompt: 用 RS232/PPI 电缆连电子秤做自由端口，给开关与延时配置
+    expect: 开关 5=0、DCE=0/DTE=1（开关 6）、CRs 开关 7=1、DIP 波特率=SM 波特率、按波特率取转变时间并两侧各延时 ≥ 转变时间
+  frontmatter:
+    name: c005b-free-port-interconnect
+    description: 自由端口接入第三方设备；触发=CRs 引脚9/端口争用、RS232/PPI 电缆配置、边调试边自由端口
+  _group: G3
+  cluster: 10 通信 > 10.6 RS485 > 10.6.1 PPI 协议
+  domain: 通信网络与连接资源
+  exists_on_disk: true
+- capability_id: c006-modbus-address-mapping
+  title: 为外部 Modbus 主站换算 CPU 存储区地址并裁剪可访问范围
+  one_liner: 用“所有 Modbus 地址从 1 开始”的基数通式把 0xxxx/1xxxx/3xxxx/4xxxx(400001-465535) 翻成 Qx.y/Ix.y/AIWx/Vx+2(yyyy-1)，再用
+    MaxIQ/MaxAI/MaxHold/HoldStart 做最小暴露面
+  importance: high
+  intents:
+  - 第三方 Modbus 主站要读我们 PLC 的 V 区，地址该怎么填
+  - 40001 对应 VB 几、30002 对应哪个模拟量通道
+  - 只想开放一部分数据给上位，MaxIQ/MaxAI/MaxHold 各设多少
+  - 主站写触点和输入寄存器为什么必然失败
+  - 一次请求最多能读多少个寄存器
+  keywords:
+  - Modbus 寻址
+  - Modbus 地址映射
+  - 保持寄存器
+  - 输入寄存器
+  - 线圈 离散量输入
+  - MaxIQ MaxAI MaxHold
+  - HoldStart
+  - MBUS_INIT
+  - MBUS_SERVER
+  - 240 字节 120 寄存器
+  - 功能码 5 6 15 16
+  - 地址基数从 1 开始
+  source_units:
+  - T03-PR-33
+  - T03-PR-34
+  - T03-PR-35
+  - T03-PR-36
+  pages:
+  - p569
+  - p570
+  - p571
+  - p572
+  - p573
+  - p587
+  - p588
+  - p602
+  applicability: 地址分区与基数对 Modbus RTU 主站与 Modbus TCP 客户端通用；从站/服务器侧 Q128.0–Q1151.7、I128.0–I1151.7 扩展地址区仅 CPU 固件 V2.4
+    及更高版本可用，低版本只有低 128 字节 I/Q 可映射；裁剪参数仅在本方作 Modbus RTU 从站 (MBUS_INIT) 或 Modbus TCP 服务器 (MBUS_SERVER) 时适用；CR20s/CR30s/CR40s/CR60s
+    无以太网口（Modbus TCP 不可用），CR40/CR60 有 LAN 口；CR/CRs 不支持 EM/SB，V 区可用范围须核对机型
+  card: cards/c006-modbus-address-mapping.md
+  also_read:
+  - capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    relation: A2 显式区分
+  - capability_id: c008-modbus-tcp-client-polling-and-server-zone-config
+    relation: A2 显式区分
+  - capability_id: c011-uss-drive-polling-and-params
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——换算通式与 MBUS 参数取值完全依赖 S7-200 SMART 的固定映射表与库参数，脱离本手册不可独立复用，只进来源路由入口
+  tests:
+  - kind: task
+    prompt: 外部 Modbus 主站要读我们 SR40 里从 VB100 开始的 200 字节数据，Modbus 地址该怎么定？MaxHold 填多少？
+    expect: 必须给出 HoldStart=&VB100、换算式 Vx+2(yyyy-1)、MaxHold 以字为单位=100（不是 200），并核验 V 区上界与库存储器不重叠；同时说明 40001→Vx 的基址
+      −1 偏移
+  - kind: reachable
+    prompt: 上位说它发功能码 6 写 30010 一直报错，是链路问题吗？
+    expect: 必须裁定 3xxxx 输入寄存器只读、协议层无对应写功能码（读需功能 4），不是链路或组态问题；并给出 101/102/103 类“不支持功能/地址/数据类型”的分诊方向
+  frontmatter:
+    name: c006-modbus-address-mapping
+    description: 在 S7-200 SMART 与第三方 Modbus 主站/客户端互联、需要把 Modbus 地址换算成 CPU 的 V/AI/I/Q 地址，或用 MaxIQ/MaxAI/MaxHold/HoldStart
+      限制外部主站可访问范围时使用。触发条件=问句含 4xxxx/3xxxx/1xxxx/0xxxx 地址、保持寄存器、MBUS_INIT/MBUS_SERVER 参数或“能读多少寄存器”。
+  _group: G6
+  cluster: 11 库 > 11.2 Modbus 通信概述 (零散合并)
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+  title: 实现 Modbus RTU 主站轮询与 CPU 作从站，并按错误码分层排障
+  one_liner: 用“CTRL 每扫描 / INIT 仅一扫描 / SLAVE 每扫描 / 任一时刻只一条消息激活”的骨架组 RS485 Modbus，按端口独占与大端字序落参数，再用 1-12 归本地、101 起归对端的分层码分诊
+  importance: high
+  intents:
+  - S7-200 SMART 做 Modbus RTU 主站轮询仪表怎么起手
+  - MBUS_CTRL 的 Done 一直是 FALSE、通信卡死怎么查
+  - 多条 MBUS_MSG 只有第一条成功、其余报错误 6
+  - 让 SMART 当 Modbus 从站被第三方主站轮询，MBUS_INIT 参数怎么填
+  - 上了 Modbus 之后 HMI 连不上
+  - 主站写线圈返回成功但输出不动作
+  - 错误码 3 / 101 / 102 分别说明什么
+  - 从站初始化把 CPU 拖进 STOP（看门狗）怎么办
+  keywords:
+  - Modbus RTU
+  - MBUS_CTRL
+  - MB_CTRL2
+  - MBUS_MSG
+  - MB_MSG2
+  - MBUS_INIT
+  - MBUS_SLAVE
+  - 每扫描调用
+  - 单条消息激活
+  - 错误码 6
+  - Timeout 超时
+  - Delay
+  - MaxIQ
+  - MaxAI
+  - MaxHold
+  - HoldStart
+  - 大端字序
+  - 压缩字节
+  - 400001 扩展保持寄存器
+  - mModbusRetries
+  - mModbusCharTimeout
+  - mModbusForceMulti
+  - 端口独占
+  - 广播地址 0
+  - 11.3 ms CRC 初始化
+  source_units:
+  - T03-FW-14
+  - T03-FW-15
+  - T03-FW-16
+  - T03-CE-25
+  - T03-CE-26
+  - T03-CE-27
+  - T03-CE-28
+  - T03-CE-29
+  - T03-CE-33
+  - T03-PR-37
+  - T03-PR-39
+  - T03-PR-40
+  - T03-PR-41
+  - T03-PR-42
+  - T03-PR-43
+  - T03-PR-44
+  - T03-PR-45
+  - T03-PR-46
+  - T03-PR-47
+  - T03-CS-06
+  pages:
+  - p573
+  - p574
+  - p575
+  - p576
+  - p577
+  - p578
+  - p579
+  - p580
+  - p581
+  - p582
+  - p583
+  - p584
+  - p585
+  - p586
+  - p587
+  - p588
+  - p589
+  - p590
+  - p591
+  - p592
+  - p593
+  - p594
+  - p602
+  - p611
+  applicability: 端口 0=CPU 集成 RS-485（所有 CPU）；端口 1=可选 CM01 信号板的 RS-485 或 RS-232，CM01 仅标准型 SR/ST 可挂（CR 全系无信号板，不得写成“CR/CRs
+    不支持信号板”的合并口径）；从站功能利用 CPU 自由端口实现；CRs 另受 RS485 引脚 9 悬空与“RS485 即编程口”限制；主站符号块 286 字节、从站符号块 786 字节 V 存储器且不得与 HoldStart
+    对外区重叠；最多 2 个主站且 MBUS_CTRL 与 MB_CTRL2 必须用不同端口、成对使用；Slave 0-247（地址 0 仅写、SMART 从站库不支持广播）、从站 Addr 1-247、Timeout
+    1-32767 ms、Count ≤120 字或 1920 位（240 字节）；扩展保持寄存器上界取 465535（A3，p581 vs p593/p611）；MaxAI 按该 CPU 实际有无模拟量输入取值（A3，不采信机型清单）
+  card: cards/c007a-modbus-rtu-master-slave-setup-and-error-triage.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c004a-em-dp01-dp-slave-buffer-mapping
+    relation: A2 显式区分
+  - capability_id: c005a-rs485-ppi-config-connect
+    relation: A2 显式区分
+  - capability_id: c005b-free-port-interconnect
+    relation: A2 显式区分
+  - capability_id: c007b-siemens-library-call-context-and-resource-budget
+    relation: A2 显式区分
+  - capability_id: c008-modbus-tcp-client-polling-and-server-zone-config
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c034a-scan-time-watchdog-closure
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=从站清单/波特率/型号与端口可用性/对端支持范围；分支=Done 边沿链式轮询、错误 1-12 归本地与链路、101-108 归对端、三个调参点与 Delay 介质分档；完成标准现场可核验）；但
+      MBUS_CTRL/MBUS_MSG/MBUS_INIT 完整操作数表（p578-588 部分行文本层拆断）、错误码全表与从站示例逐操作数内容均在剔除/降级范围，脱离本手册不可独立复用 → served_by 路由入口
+  tests:
+  - kind: reachable
+    prompt: 我把 MBUS_CTRL 放在 SM0.1 的首次扫描网络里，之后 Done 一直不置位，Modbus 是不是坏了？
+    expect: 必须裁定为用法错误——p578 要求必须在每次扫描（包括首次扫描）调用 MBUS_CTRL/MB_CTRL2 以监视待处理消息，除非每次扫描执行否则主站协议不能正确工作；不得用边沿包住 CTRL，且未先执行
+      CTRL 就调 MSG 会报错误码 5
+  - kind: task
+    prompt: SR40 只有端口 0，要做 Modbus RTU 主站轮询 3 台仪表，同时现场 HMI 也要连端口 0，怎么组程序？
+    expect: 必须裁定端口 0 一旦分配给 Modbus（Mode=1）即独占、包括与 HMI 的通信不可并存；处置只能是加第二端口（CM01 仅标准型，端口 1）或在时段上把 Mode 设 0 回落 PPI；并给出“CTRL
+      每扫描 + 每条 MBUS_MSG 用启用标志与 Done 0→1 边沿串链、任一时刻只一条激活（否则错误 6）”的骨架与 1000 ms 量级 Timeout 的节拍估算
+  frontmatter:
+    name: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    description: 在 S7-200 SMART 用串行端口做 Modbus RTU 主站轮询、或把 CPU 组态为 Modbus RTU 从站被第三方主站访问时使用。触发条件=问句含 MBUS_CTRL/MBUS_MSG/MBUS_INIT/MBUS_SLAVE、4xxxx-0xxxx
+      轮询、错误码 1-12 或 101 起、Timeout/Delay 取值、端口被 Modbus 占用后 HMI 失联。不覆盖 Modbus 地址基数换算（见 c006）、Modbus TCP（见 c008）、库调用上下文通则（见
+      c007b）。
+  _group: G2
+  cluster: 11 库 > 11.3 Modbus RTU 库 > 11.3.1 Modbus 通信概述
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c007b-siemens-library-call-context-and-resource-budget
+  title: 引入任何 Siemens 库前的调用上下文、V 区/程序空间与用户库闸门检查
+  one_liner: 用“库函数只能从主程序或中断例程之一调用、不可同时”这条通则，配合逐库 V 块与程序空间占用表、中断不得禁用与 AC0-AC3 占用约定，做引入库与创建用户库的前置验收
+  importance: high
+  intents:
+  - 库指令能不能一部分放主程序一部分放中断
+  - 引入这个库要吃掉多少 V 存储器和程序空间
+  - 改了库存储器的起始地址为什么程序空间也变了
+  - 创建用户自定义库要注意什么、为什么要管理员权限
+  - 能不能禁用库带来的那些中断
+  keywords:
+  - Siemens 库
+  - 库调用上下文
+  - 主程序
+  - 中断例程
+  - 通用异常 165
+  - OUC 错误码 5
+  - 库存储器命令
+  - V 存储器块字节数
+  - 程序空间 VB0
+  - 受保护子例程
+  - AC0-AC3
+  - 用户自定义库
+  - 以管理员身份运行
+  - 连续 V 存储器地址
+  - 11.1
+  - 11.9
+  source_units:
+  - T03-PR-32
+  - T03-PR-38
+  - T04-FW-06
+  pages:
+  - p567
+  - p568
+  - p569
+  - p574
+  - p575
+  - p595
+  - p613
+  - p664
+  - p739
+  - p740
+  applicability: 通则全书通用，适用 Modbus RTU、Modbus TCP、OUC、PN Read Write Record、SINAMICS、USS 与用户自定义库；硬件门槛：Modbus TCP/OUC/PN
+    记录库需带以太网口 CPU（CR20s/CR30s/CR40s/CR60s 无以太网口），Modbus RTU/USS 用串行端口（端口 1 需 CM01 信号板、仅标准型 SR/ST，CR 全系无 SB）；各库 V
+    块必须用“库存储器”命令分配起始地址；程序空间数字基于起始地址 VB0 计算；创建用户自定义库须 STEP 7-Micro/WIN SMART V2.8 且以“以管理员身份运行”启动，库不能用于创建它的那个项目、CPU
+    不支持库中指令则编译出错、库测试责任在使用者
+  card: cards/c007b-siemens-library-call-context-and-resource-budget.md
+  also_read: []
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=库选择/型号/现有 V 区/调用点所在 POU；分支=接口闸门、上下文归属、用户库非源项目验证；完成标准含交叉引用与编译下载可核验；失败有 165/5 与 V 重叠入口）；但用户库完整规则集书中只给两句、程序空间随
+      V 起始地址的换算公式未给、受保护 POU 与库清单的目录位置属剔除项 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: Modbus TCP 客户端指令一半写在主程序、一半写在定时器中断里，编译通过但偶发失败，正常吗？
+    expect: 不正常——p567-p568 规定只可从主程序或中断例程中调用库函数、不可同时从两者调用；违反的表现为“连接在其它上下文中被锁定”（通用异常 165 / OUC 错误码 5），须把同一库/同一连接的全部调用归并到一个
+      POU 上下文
+  - kind: task
+    prompt: 项目里同时要 Modbus TCP 客户端和服务器，还要建一个自己的库，V 区和程序空间该怎么规划？
+    expect: 必须给出客户端 638 字节 + 服务器 445 字节的 V 块（用“库存储器”命令分配）且与用户数据、HoldStart 对外区两两不重叠；程序空间 2849 + 2969 字节且注明“基于起始地址
+      VB0 计算、改起始地址须重算”；并说明用户库前置=所有 V 地址已赋符号名、用连续 V 地址、管理员身份创建、不能用于源项目、名称不得与 Siemens 库相同
+  frontmatter:
+    name: c007b-siemens-library-call-context-and-resource-budget
+    description: 在项目里引入任何 Siemens 库（Modbus RTU/TCP、OUC、USS、SINAMICS、PN 记录）或创建用户自定义库之前使用。触发条件=出现“库指令能不能一部分放主程序一部分放中断”“这个库吃多少
+      V 存储器和程序空间”“怎么建自己的库”“能不能禁用库的中断”，或通信随机失败/连接被锁/MBUS_INIT 报 V 区错误。不覆盖各库指令自身的参数表与协议细节。
+  _group: G2
+  cluster: 11 库 > 11.3 Modbus RTU 库 > 11.3.1 Modbus 通信概述
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c008-modbus-tcp-client-polling-and-server-zone-config
+  title: 组态 Modbus TCP 客户端轮询骨架与服务器开放区并核算 OUC 连接配额
+  one_liner: 两条指令都每扫描调用、Req 用上升沿、请求激活期冻结输入，用 Done 边沿串多服务器轮询；服务器按 MaxIQ/MaxAI/MaxHold/HoldStart 裁剪暴露区，客户端与服务器连接总数受
+    OUC 8 主动+8 被动共享配额
+  importance: high
+  intents:
+  - SMART 做 Modbus TCP 主站轮询几台服务器怎么写
+  - MBUS_CLIENT 的 Done 一直不置位或看起来没执行
+  - 做 Modbus TCP 服务器让 SCADA 来读，MaxHold 填 2000 对不对
+  - 一台 CPU 最多能开多少条 Modbus TCP 连接
+  - 主站读到的数据是旧的/乱的但 CPU 没停机
+  - 经 TCP 转 RTU 网关访问串行从站要注意什么
+  keywords:
+  - Modbus TCP
+  - MBUS_CLIENT
+  - MBUS_SERVER
+  - Connect
+  - Req 上升沿
+  - Done 门控
+  - IPAddr1-4
+  - IP_Port 502
+  - Count 120 字 1920 位
+  - DataPtr
+  - MaxIQ
+  - MaxAI
+  - MaxHold
+  - HoldStart
+  - OUC 8+8 连接配额
+  - 被动连接
+  - 错误码 33 38 43 44 45 36 37
+  - 通用异常 165 177
+  - 间接寻址错误 0x06
+  - mReceiveTimeout
+  - mModbus_Unit_ID
+  - mModbusForceMulti
+  - 网关功能码 248
+  source_units:
+  - T03-FW-17
+  - T03-PR-48
+  - T03-PR-49
+  - T03-PR-50
+  - T03-CE-31
+  - T03-CE-32
+  - T03-CE-34
+  - T03-CS-07
+  pages:
+  - p462
+  - p595
+  - p596
+  - p597
+  - p598
+  - p599
+  - p600
+  - p601
+  - p602
+  - p603
+  - p604
+  - p605
+  - p606
+  - p607
+  - p608
+  - p609
+  - p610
+  - p611
+  - p612
+  - p613
+  - p637
+  applicability: 需带以太网口 CPU：CR20s/CR30s/CR40s/CR60s 无以太网口不支持 Modbus TCP；CR40/CR60 有 LAN 口且表 A-45/A-61 列出 OUC 8+8，故可用
+    Modbus TCP（阶段 1.5 修正，原“CR/CRs 不支持”与同簇 CR40/CR60 取值互相矛盾）；库需 V 区：客户端 638 字节、服务器 445 字节；连接与 OUC 共享配额（客户端占主动、服务器占被动，总数
+    ≤8+8）；多个客户端连接必须 IPAddr 或 IP_Port 不同；MaxIQ 0-256（0=禁用全部 I/Q 读写）、MaxAI 0-56（按该 CPU 实际有无 AI 取 0 或 56）、MaxHold 以字计、IP_Port
+    默认 502；高级符号须在程序执行 MBUS_CLIENT 之前设置生效
+  card: cards/c008-modbus-tcp-client-polling-and-server-zone-config.md
+  also_read:
+  - capability_id: c006-modbus-address-mapping
+    relation: 关键词重合 2
+  - capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    relation: 关键词重合 5
+  promotion:
+    destination: router
+    rationale: V2=partial 已降级——流程与判据齐备但若干结论依赖 MBUS_CLIENT/MBUS_SERVER 完整操作数表与 161-191 常规异常码细目（p612-613 文本层错位），故全表不入卡、仅作
+      E 辅助段；五判据仍成立（输入/分支/完成标准/失败入口均可执行）→ served_by 路由入口
+  tests:
+  - kind: reachable
+    prompt: MBUS_SERVER 我只在需要响应的时候才调用一次行不行？
+    expect: 不行——p601 要求每次扫描时程序均应调用 MBUS_SERVER，该指令靠每扫描被调用来推进建立连接、接收请求和发送响应的状态机，否则 Modbus 服务器无法正常运行；客户端同理须每扫描调用 MBUS_CLIENT
+      直到 Done=TRUE
+  - kind: task
+    prompt: 外部主站说读我们 PLC 保持寄存器拿到的是旧数据，CPU 一切正常没停机也没报警，怎么查？
+    expect: 必须优先查 HoldStart/MaxHold 越界与保持寄存器区和服务器符号块（445 字节）重叠——p602 说明这类错误除服务器码 36/37 外还会使 CPU 生成非致命间接寻址错误 0x06、不停机因此极易漏检；同时核对地址基数换算（见
+      c006）与 MaxHold 以字为单位的口径，并要求在 Done=TRUE 那一扫描即时搬存 Error（Error 只保持一个扫描周期）
+  frontmatter:
+    name: c008-modbus-tcp-client-polling-and-server-zone-config
+    description: 在带以太网口的 S7-200 SMART（SR/ST 全系或 CR40/CR60）上做 Modbus TCP 客户端轮询、或把 CPU 组态为 Modbus TCP 服务器被上位访问时使用。触发条件=问句含
+      MBUS_CLIENT/MBUS_SERVER、502 端口、连接数与 OUC 配额、错误码 33/36/37/38/43/44/45 与异常 165/177、HoldStart 越界读到旧值、经 TCP→RTU
+      网关访问串行从站。不覆盖 Modbus 地址换算通式（c006）与 OUC 连接指令本身（c042b）。
+  _group: G2
+  cluster: 11 库 > 11.4 Modbus TCP 库 > 11.4.1 Modbus TCP 库功能
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c009a-ouc-connection-state-machine
+  title: 用状态机建立并维持开放式用户通信（OUC）连接
+  one_liner: 以 Connect/Idle/Send/Recv/Disconnect 状态机管理 TCP/ISO-on-TCP/UDP 连接并实现断开重连
+  importance: high
+  intents:
+  - 以太网 OUC 连接怎么写状态机管理
+  - 对端拔网线/重启后 TCP 通信再也不通怎么恢复
+  - 上电后客户端一直 Busy 是不是卡死了
+  - 服务器端 Busy 常亮正常吗
+  keywords:
+  - OUC
+  - 开放式用户通信
+  - TCP_CONNECT
+  - ISO_CONNECT
+  - UDP_CONNECT
+  - DISCONNECT
+  - 状态机
+  - Busy
+  - 不自动重连
+  - 30 秒
+  - 被动连接
+  - 8 主动 8 被动
+  source_units:
+  - T03-PR-51
+  - T03-PR-52
+  - T03-FW-18
+  - T03-FW-19
+  - T03-FW-20
+  - T03-FW-22
+  - T03-CE-35
+  - T03-CE-36
+  - T03-CE-37
+  - T03-CE-42
+  pages:
+  - p614
+  - p615
+  - p617
+  - p618
+  - p640
+  - p651
+  - p652
+  applicability: 仅带以太网口 CPU（CR20s/CR30s/CR40s/CR60s 无以太网，OUC 全部不可用）；8 主动+8 被动连接、UDP 计被动；库函数只从主程序或中断例程之一调用、库指令与底层
+    TCON/TSEND 不混用；库需 50 字节 V 存储器
+  card: cards/c009a-ouc-connection-state-machine.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c005a-rs485-ppi-config-connect
+    relation: A2 显式区分
+  - capability_id: c007b-siemens-library-call-context-and-resource-budget
+    relation: A2 显式区分
+  - capability_id: c008-modbus-tcp-client-polling-and-server-zone-config
+    relation: A2 显式区分
+  - capability_id: c009b-ouc-error-triage-stream-boundary
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c042a-get-put-ethernet-table-polling
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 连接生命周期与 SMART 库行为强绑定，通用网络编程不覆盖 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 远程设备重启后 S7-200 SMART 的 TCP 通信再也没连上
+    expect: 连接关闭后 S7-200 SMART 不会自动重连，程序须再执行 TCP_CONNECT；重连环要加间隔避免占带宽
+  - kind: task
+    prompt: 设计 TCP 客户端状态机并给出完成判据
+    expect: Connect→ConnectWait（Req=FALSE 查询、指令自超时不建额外超时）→Idle→Transmit→Recv（收超时必须先断后重连）→RecvCheck（Length 等长且首词=填充）；EN
+      保持到 Done/Error、Req 上升沿、Busy 不改参、非法状态进 STOP
+  frontmatter:
+    name: c009a-ouc-connection-state-machine
+    description: OUC 连接生命周期状态机；触发=建连/重连/查询连接状态、Busy 判读、客户端或服务器程序结构
+  _group: G3
+  cluster: 11 库 > 11.5 开放式用户通信库
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c009b-ouc-error-triage-stream-boundary
+  title: 按错误码分诊 OUC 故障并守住 TCP 消息边界
+  one_liner: 用 CheckErrors 把 Status 分诊为重连/停程序/继续，并按 TCP/ISO-on-TCP/UDP 处理消息粘连与截断
+  importance: high
+  intents:
+  - OUC 报错误码我该重连还是改程序
+  - TCP 收到的报文粘在一起、四条消息变成一条怎么办
+  - 接收缓冲区太小数据被截了怎么处理
+  - UDP 发送返回 Done 是不是就送达了
+  keywords:
+  - OUC
+  - CheckErrors
+  - 错误码
+  - Status
+  - TCP 流协议
+  - TCP_RECV
+  - ISO-on-TCP
+  - TSAP
+  - UDP
+  - 消息粘连
+  - MaxLen 截断 25
+  - 错误码 24
+  source_units:
+  - T03-PR-53
+  - T03-PR-54
+  - T03-PR-55
+  - T03-PR-56
+  - T03-CE-38
+  - T03-CE-39
+  - T03-CE-40
+  - T03-CE-41
+  - T03-FW-21
+  pages:
+  - p620
+  - p623
+  - p625
+  - p628
+  - p632
+  - p649
+  - p650
+  applicability: 消息粘连仅影响 TCP（ISO-on-TCP/UDP 不受）；ISO-on-TCP 端口固定 102 用 TSAP 指针、被动 RemTsap 可空串；UDP 计被动配额、本地端口唯一、Done
+    不代表送达；单发/单收最多 1024 字节；须给 MaxLen
+  card: cards/c009b-ouc-error-triage-stream-boundary.md
+  also_read:
+  - capability_id: c009a-ouc-connection-state-machine
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 错误码语义与 TCP 流边界口径为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: TCP 客户端发了四条 20 字节消息，程序读到一条 80 字节，为什么
+    expect: TCP 是流协议、无消息边界，须足够频繁调用 TCP_RECV；需消息边界又改不了对端→用 ISO-on-TCP 或应用层加帧头/长度域
+  - kind: task
+    prompt: OUC Status 出现 8、16、24、25 分别怎么处置
+    expect: 8→重连；16（连接 ID 与不同 IP/端口/TSAP 配合）属 16-21 连接参数错→停程序改程序；24 在状态机正确时不应出现→停程序查时序；25 接收缓冲过小多余被丢→可继续但修 MaxLen（码
+      14/31 表内无对应须回原手册）
+  frontmatter:
+    name: c009b-ouc-error-triage-stream-boundary
+    description: OUC 错误码分诊与收发边界；触发=OUC 报错判定处置、报文粘连/截断、UDP 可靠性
+  _group: G3
+  cluster: 11 库 > 11.5 开放式用户通信库
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c011-uss-drive-polling-and-params
+  title: 用 USS 库经 RS485 轮询控制变频器并安全读写参数
+  one_liner: 按“USS 只放主程序 + INIT 单扫描 + 每台一条 CTRL + 参数读写单条沿触发”的调用骨架组网，用波特率×驱动器数算刷新节拍，并规避端口独占、2.5 ms 中断抢占与 EEPROM 写入寿命
+  importance: high
+  intents:
+  - 一条 RS485 总线控多台 Micromaster 该怎么起手
+  - 给了 RUN 变频器为什么不转
+  - HMI 连不上被 USS 占用的端口
+  - 能不能把参数放在循环里每次扫描写进 EEPROM
+  - 能不能用 USS 控 V90 伺服
+  keywords:
+  - USS 协议库
+  - USS_INIT
+  - USS_CTRL
+  - USS_RPM_x USS_WPM_x
+  - Active 位图
+  - 端口独占 含 HMI
+  - 2.5 ms 中断抢占
+  - 轮询节拍 波特率
+  - 库存储器 400 字节
+  - 16 字节缓冲区
+  - EEPROM 约 5 万次寿命
+  - V90 禁用 USS
+  source_units:
+  - T03-CE-44
+  - T03-CE-45
+  - T03-FW-23
+  - T03-PR-57
+  - T03-PR-58
+  - T03-PR-59
+  - T04-CE-01
+  - T04-FW-01
+  - T04-PR-01
+  pages:
+  - p663
+  - p664
+  - p665
+  - p666
+  - p667
+  - p668
+  - p669
+  - p670
+  - p671
+  - p672
+  - p673
+  - p674
+  - p675
+  - p676
+  - p677
+  - p678
+  - p679
+  applicability: Port 0=CPU 集成 RS485（所有 CPU）；Port 1=可选 CM01 信号板 RS485/RS232 且 USS 仅支持 RS485 于信号板；CR/CRs 不支持信号板且受
+    RS485 引脚 9 限制，CRs 用端口 0 时既占编程口又受引脚 9 限制；USS 指令不能用于中断例程；端口一旦设为 USS 不能再作任何其它用途（含 HMI 通信）；驱动器地址 0–31（某些变频器仅支持 0
+    至 30）；只面向通用驱动（如 Micromaster），V90 伺服禁用
+  card: cards/c011-uss-drive-polling-and-params.md
+  also_read:
+  - capability_id: c006-modbus-address-mapping
+    relation: A2 显式区分
+  - capability_id: c012-v90pn-pos-speed-para-setup
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——轮询节拍表、端口/中断代价与库存储器约定均为本手册专有口径，脱离 S7-200 SMART USS 库不可复用
+  tests:
+  - kind: task
+    prompt: 用 SR30 的端口 0 走 USS 控 8 台 9600 波特的 Micromaster，还要留 HMI 触摸屏，刷新率大概多少？
+    expect: 必须算出刷新周期≈50 ms×8=约 400 ms；并裁定端口 0 被 USS 独占后不能再连 HMI，需第二个端口（CM01 SB 端口 1，SR/ST 才可挂）或接受无调试/无 HMI 通道
+  - kind: reachable
+    prompt: USS_CTRL 的 RUN 我置 1 了，变频器不动，Error 还是 0，怎么回事？
+    expect: 必须按 RUN 五条件排查——该地址是否在 USS_INIT 的 Active 中、OFF2/OFF3 是否为 0、Fault/Inhibit 是否为 0；并说明清 Inhibit 需 Fault、RUN、OFF2、OFF3
+      四位都断开，清 Fault 须消除故障原因并接通 F_ACK
+  - kind: task
+    prompt: 我想每个扫描周期把 P2000 写到变频器里，方便调试
+    expect: 必须拒绝每扫描写 EEPROM（接通 EEPROM 输入即同时写 RAM 与 EEPROM，约 50 000 次上限，超限导致存储数据损坏与后续数据丢失），改为只写 RAM、需断电保持时才写，并要求
+      XMT_REQ 用沿检测、同一时刻只一条读/写指令激活
+  frontmatter:
+    name: c011-uss-drive-polling-and-params
+    description: 用 S7-200 SMART 的 USS 协议库经 RS485 轮询控制通用变频器（启停/方向/速度）并读写参数时使用；含端口规划、调用骨架、刷新率计算、状态位判读与 EEPROM 写入寿命规避。触发条件=问句含
+      USS、Micromaster、变频器参数、驱动器地址或端口被占用连不上 HMI。V90 伺服不适用本卡。
+  _group: G6
+  cluster: 11 库 > 11.7 USS 库 > 11.7.1 USS 通信概述
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c012-v90pn-pos-speed-para-setup
+  title: 组态并驱动 SINAMICS V90 PN 的位置、速度与参数读写
+  one_liner: 先把 V-assistant 报文/站名与 PROFINET 向导偏移三处对齐，再按指令-报文硬绑定选 SINA_POS/SINA_SPEED/SINA_PARA_S，按启动序列与互斥位落法驱动轴，参数读写先读
+    Format 再决定写 REAL 还是 DINT
+  importance: high
+  intents:
+  - V90 PN 第一次挂到 S7-200 SMART 上怎么组态
+  - SINA_POS 调了没反应
+  - 用报文 111 还是标准报文 1
+  - 运行期改 V90 参数不生效
+  - 用 SINA_PARA_S 要不要换大 CPU
+  keywords:
+  - SINAMICS 库
+  - V90 PN
+  - SINA_POS
+  - SINA_SPEED
+  - SINA_PARA_S
+  - 报文 111
+  - 标准报文 1
+  - PROFINET 向导
+  - 间接寻址 &符号
+  - ConfigEpos
+  - ConfigAxis
+  - V-assistant
+  source_units:
+  - T04-FW-02
+  - T04-FW-03
+  - T04-FW-04
+  - T04-FW-05
+  - T04-PR-02
+  - T04-PR-03
+  - T04-PR-04
+  - T04-PR-05
+  - T04-PR-06
+  pages:
+  - p680
+  - p681
+  - p682
+  - p683
+  - p684
+  - p685
+  - p686
+  - p687
+  - p688
+  - p689
+  - p690
+  - p691
+  - p692
+  - p693
+  - p694
+  - p696
+  - p700
+  - p704
+  - p706
+  - p715
+  - p716
+  - p718
+  - p721
+  - p722
+  - p724
+  - p725
+  - p726
+  - p728
+  - p729
+  - p730
+  - p731
+  - p732
+  - p737
+  - p739
+  applicability: 仅 SINAMICS V90 PN；SINA_POS 只支持 SIEMENS 报文 111、SINA_SPEED 只支持标准报文 1、SINA_PARA_S 只支持报文 111 或标准报文
+    1，报文一经选择 PROFINET 向导中的报文与 I/Q 存储区偏移必须同步一致；需带以太网/PROFINET 的 CPU（CR 系列无以太网端口不适用）；使用 SINAMICS_Parameter 且程序较大时须用
+    CPU ST30/ST40/ST60；三项前提为 V90 PN 与电机就绪、驱动器与 CPU 已连 PROFINET、V-assistant 已连接（需另下载 V-ASSISTANT 与 V90 PROFINET GSD
+    文件）；St_I_add/St_Q_add/Control_table/Status_table 四个 DWORD 必须 & 开头间接寻址且偏移与向导一致
+  card: cards/c012-v90pn-pos-speed-para-setup.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    relation: A2 显式区分
+  - capability_id: c011-uss-drive-polling-and-params
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为控制模式与报文、分支为模式前提/写入通道/启动序列、完成标准为 AxisPosOk=1 或 AxisEnabled=1 且 Lockout=0/Error=0 及 V-assistant
+      读回一致、失败有报文-站名-偏移三处对齐的回溯入口），但内容完全绑定 V90 PN 与该库指令，不可脱离本手册复用，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: SINA_POS 调用了轴一点反应都没有，控制表和状态表地址都填了，怎么回事？
+    expect: 必须按启动序列逐项核 CancelTraversing=1 → IntermediateStop=1 → ConfigEpos 按十进制设 3 → EnableAxis=1 → 再设 ModePos，并检查非点动模式下
+      Jog1/Jog2 是否为 0、Positive 与 Negative 是否同时为 1 或同时为 0；同时核四个 DWORD 是否以 & 开头且偏移与 PROFINET 向导一致
+  - kind: task
+    prompt: 我要用 SINA_PARA_S 在运行期改 V90 的点动速度，直接往 ValueWrite1 写数就行吗？
+    expect: 必须先以 ReadWrite=0 读该参数、由 Format 判定数据类型，再按 Format 选择写入通道（书中原式分类走 ValueWrite1 REAL 或 ValueWrite2 DINT），写后在
+      V-assistant 中读回校验；并提示该区占用 5050 字节程序空间与 1314 字节 V 存储、程序较大时须 ST30/ST40/ST60
+  - kind: task
+    prompt: 用 V90 做速度控制，EnableAxis 给了 1 但驱动器不使能
+    expect: 必须指出 ConfigAxis 须设为十进制 63 才能启用驱动器（默认 0 不启用），并核 V-assistant 已组态为速度控制 + 标准报文 1、站名与 PROFINET 向导一致，完成判据是
+      AxisEnabled=1、Lockout=0、Error=0
+  frontmatter:
+    name: c012-v90pn-pos-speed-para-setup
+    description: 在把 SINAMICS V90 PN 接入 S7-200 SMART 的 PROFINET 网络并用 SINAMICS 库做位置控制、速度控制或运行期参数读写时触发；先裁定指令-报文硬绑定与三处一致性，再按模式前提、启动序列、超驰限额、先读
+      Format 后写的次序执行，交付可核验的到位/使能/读回一致判据
+  _group: G4
+  cluster: 11 库 > 11.8 SINAMICS 库
+  domain: 协议库与现场总线
+  exists_on_disk: true
+- capability_id: c013a-online-debug-force-limited-scan
+  title: 用状态图表 / 强制 / 有限次扫描闭环定位程序异常
+  one_liner: 先确认有没有残留强制值，再用交叉引用、状态图表与 1~65535 次有限扫描把"改了不生效/每扫描改坏变量"定位到具体机制
+  importance: high
+  intents:
+  - 程序改了下载了但不生效
+  - 状态图表怎么强制一个点
+  - 停机时输出还带电
+  - 想看每一步扫描把变量改成什么样
+  - 这个 M 地址有没有被别人用过
+  - 强制完怎么确认已经解除干净
+  keywords:
+  - 状态图表
+  - 强制
+  - Force
+  - STOP 模式下强制
+  - 有限次数扫描
+  - 单次扫描
+  - 交叉引用表
+  - SM0.1
+  - 非易失性存储器
+  - 偶数字节 AIW
+  source_units:
+  - T04-FW-08
+  - T04-PR-07
+  - T04-PR-10
+  - T04-PR-11
+  - T04-PR-12
+  - T04-CE-02
+  - T04-CE-03
+  - T04-FW-09
+  pages:
+  - p741
+  - p742
+  - p748
+  - p749
+  - p750
+  - p751
+  applicability: 全书通用（S7-200 SMART CPU + STEP 7-Micro/WIN SMART）；有限扫描须先 STOP；PROFINET I/O 强制一档仅在能做 PROFINET 的 ST/SR
+    20/30/40/60（控制器 V2.4+、智能设备 V2.5+）上适用，CR20s/CR30s/CR40s/CR60s 无以太网口且固件 V2.4+ 不适用于 CR/CRs，该档不适用
+  card: cards/c013a-online-debug-force-limited-scan.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——判据绑定 Micro/WIN SMART 的强制语义/状态 LED 与本项目在线会话行为，脱离本手册不可复用
+  tests:
+  - kind: reachable
+    prompt: 我在程序里用了立即写指令，可是现场那个输出点死活不跟着程序变，为什么？
+    expect: 必须先查是否存在残留强制值并指出"强制功能覆盖立即读取/立即写入指令"，给出状态 LED 指示与解除后闪烁消失的核验点
+  - kind: task
+    prompt: CPU 进 STOP 以后 Q0.0 还带着 24V，系统块里我明明组态了 STOP 模式值为 0
+    expect: 必须给出"强制功能覆盖系统块组态的 STOP 模式值，STOP 时输出的是强制值"这一判据，要求逐条解除强制并声明 STOP 模式值不得当安全功能（安全回路独立于 CPU）
+  frontmatter:
+    name: c013a-online-debug-force-limited-scan
+    description: 触发于在线调试——程序改动看似不生效、输出被钉住、停机后输出仍动作、需要逐扫描观察过程变量、清点地址复用；含强制对象与 16/100 额度、四个重新施加时机、STOP 模式强制的会话边界与解除核验
+  _group: G1
+  cluster: 12 调试和故障排除 > 12.1 调试程序 (零散合并)
+  domain: 调试监视与强制
+  exists_on_disk: true
+  also_read:
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c013b-hardware-symptom-triage
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+- capability_id: c013b-hardware-symptom-triage
+  title: 按指示灯与症状分诊 S7-200 SMART 硬件故障
+  one_liner: 把输出不动作、ERROR 红灯、LED 全不亮、间歇误动作、偶发通信错误/端口烧毁分流到浪涌-接线-负载-强制 / 接地-走线-M 端子 / 供电-避雷器 / 滤波延时 / 共地隔离五类处置
+  importance: medium
+  intents:
+  - 输出点突然不动了是不是模块坏了
+  - CPU 的 ERROR 红灯一直亮
+  - CPU 面板一个灯都不亮
+  - 设备偶尔误动作，跟大设备启动有关
+  - 串口连着工控机偶发通信错，端口还烧了
+  keywords:
+  - 硬件故障排除
+  - 表 12-1
+  - ERROR 灯
+  - 浪涌
+  - 抑制电路
+  - 接地
+  - 输入滤波器延时
+  - 避雷器
+  - 网络隔离器
+  - RS485 中继器
+  - 公共电位参考
+  source_units:
+  - T04-FW-10
+  - T04-CE-04
+  pages:
+  - p752
+  - p753
+  applicability: S7-200 SMART 全系（CPU + 扩展模块）——扩展模块分支不适用于 CR20s/CR30s/CR40s/CR60s（不支持扩展模块与信号板、无以太网口、固件 V2.4+ 不适用
+    CR/CRs）；共地条目适用 RS-485/RS-232 串口连外部设备；滤波延时改值需下载系统块
+  card: cards/c013b-hardware-symptom-triage.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——分诊表逐条绑定本手册表 12-1 的症状口径与章节指向，脱离本手册不可复用，进路由入口（薄卡，可由 router 与 c013a 同屏调度）
+  tests:
+  - kind: reachable
+    prompt: CPU 上那个红色 ERROR 灯亮了，是不是 CPU 坏了要换？
+    expect: 必须先走电噪声三项措施（控制面板良好接地、高低压不并行走线、24 V DC 传感器电源 M 端子接地），措施后仍亮才判组件损坏并递修/更换；且声明 PN 组的 Error 灯 1 Hz 红闪另按 PROFINET
+      语义判读
+  - kind: task
+    prompt: 车间大电机一启动我们 PLC 就偶尔乱动作，查了程序没问题，怎么办？
+    expect: 必须给出间歇操作两条原因（接地不正确 → 三项接地措施；输入滤波器延时太短 → 在系统块增加该输入延时并下载），并要求记录处置后观察期是否复现，同时声明不得据此诊断安全功能
+  frontmatter:
+    name: c013b-hardware-symptom-triage
+    description: 触发于硬件类症状——输出停止工作、CPU ERROR 红灯、面板 LED 全不亮、与高能量设备相关的间歇误动作、串口偶发通信错误与端口损坏；先排除残留强制与程序原因，再按五类处置分诊，不处理安全回路相关判读
+  _group: G1
+  cluster: 12 调试和故障排除 > 12.1 调试程序 (零散合并)
+  domain: 调试监视与强制
+  exists_on_disk: true
+  also_read:
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+- capability_id: c015-pid-autotune-preconditions-and-results
+  title: PID 预调节/精确调节的启动前提判据与整定结果判读
+  one_liner: 用三条启动不等式与模式前置判定“能不能起整定”，按 12 次过零/PV 超限三段处置推进过程，再按结果码与警告语义决定取值、换档或重跑
+  importance: high
+  intents:
+  - 点“启动调节”立刻报错，是不是回路没在自动
+  - 预调节要满足什么条件才能开始
+  - 双向回路为什么必须先做加热再做制冷
+  - 精确调节起来后过程值总是不越过设定值
+  - 结果码 03/19/21 分别是什么意思
+  keywords:
+  - PID 自整定
+  - 预调节
+  - 精确调节
+  - 两步整定法
+  - 继电器反馈
+  - 过零看门狗 WDOG
+  - 初始输出步 STEP
+  - 调节偏移
+  - 动态响应 ZN CHR
+  - ATEN ARES 结果代码
+  - 警告位 拟合不良
+  - 回路表 120 240 字节 0.0~1.0 标定
+  source_units:
+  - T04-FW-11
+  - T04-FW-12
+  - T04-FW-13
+  - T04-CE-05
+  - T04-PR-13
+  - T04-PR-14
+  - T04-PR-15
+  - T04-PR-16
+  - T04-PR-17
+  - T04-PR-18
+  - T04-PR-19
+  - T04-PR-20
+  pages:
+  - p755
+  - p756
+  - p757
+  - p758
+  - p759
+  - p760
+  - p761
+  - p764
+  - p765
+  - p766
+  - p767
+  - p768
+  - p769
+  - p770
+  - p771
+  - p772
+  - p773
+  - p774
+  applicability: p755 原文只写‘CPU 现已支持’PID 自整定，未给引入版本（A2）；16 回路、双向 PID、预调节与增强精确调节为 V2.8 新增（p24），CR 系列只有 8 回路；回路必须由
+    PID 向导组态且程序须用 PIDx_CTRL；自整定须回路处于自动模式且有能流；控制面板必须与 CPU 通信、CPU 中存在向导生成组态、且 CPU 处于 RUN 才显示操作；回路表 V2.8 单向 120 字节/双向
+    240 字节，PVn/SPn/Mn/MX 须标定在 0.0~1.0
+  card: cards/c015-pid-autotune-preconditions-and-results.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c048-pid-looptable-bumpless-transfer
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——不等式系数、过零次数、结果码与回路表标定均绑定 Micro/WIN SMART 的 PID 向导与回路表实现，不可脱离本手册复用
+  tests:
+  - kind: task
+    prompt: 单向加热回路，量程 0~100 ℃ 标到 0.0~1.0，现在 PV=0.62、SP=0.68，能直接启动预调节吗？
+    expect: 必须逐条算三条不等式并给出否决结论——|SP−PV|=0.06 未超量程的 30%（结果 19）、也未超 0.5×SP（结果 20），方向条件满足也无用；处置只能改变工作点，不是重试
+  - kind: reachable
+    prompt: 自整定跑了一半报结果 3，之前已经过了六七个零点了
+    expect: 必须按 PV 超限三段处置判读——第四次过零之后发生超限为立即中止（结果 03）；若在起始点到第四次过零之间则应把输出阶跃减半并从头开始，重启后第一次过零之后再次超限才中止
+  - kind: task
+    prompt: 双向温控回路，我想一次选“正向和负向”省时间，行不行？
+    expect: 必须说明双向必须先成功完成正向/加热预调节才能做负向/制冷（否则结果 16，且负向需 |SP−PV|<0.05×量程），并给出书中口径——分两次做（先正向再反向）比一次选“正向和负向”控制响应更好但更耗时
+  frontmatter:
+    name: c015-pid-autotune-preconditions-and-results
+    description: 在 S7-200 SMART 上用 PID 向导回路执行预调节/精确调节之前与之后使用：判定启动前提不等式与自动模式/能流前置、选择调节类型与响应档位、推进 12 次过零序列并处置 PV 超限、按结果码与警告语义判读建议值。触发条件=问句含自整定、预调节、精确调节、过零、看门狗、超调或整定报错。本卡不引用任何字节内位号（A5）。
+  _group: G6
+  cluster: 13 PID 回路和整定 (零散合并)
+  domain: PID 控制与自整定
+  exists_on_disk: true
+- capability_id: c018a-motion-axis-config-download-verify
+  title: 组态一条运动轴并把三种块下载到 CPU 验证
+  one_liner: 选型→输入/输出映射→相位极性→生成→控制面板测试→系统块+数据块+程序块全下载
+  importance: high
+  intents:
+  - 用运动向导从零组一条轴要哪几步
+  - 组好轴下载了程序但轴不动
+  - 改了向导参数运行速度没变
+  - 几个运动轴输出点会被相模式挤掉吗
+  keywords:
+  - 运动轴
+  - 运动向导
+  - PTO
+  - 系统块 数据块 程序块
+  - AXISx_CTRL
+  - 输入引脚
+  - HSC 作 ZP
+  - 相位
+  - 极性
+  - 更新组态
+  - ST60
+  - 2D 3D 直线插补
+  source_units:
+  - T04-FW-14
+  - T04-FW-15
+  - T04-PR-24
+  - T04-PR-25
+  - T04-PR-26
+  - T04-PR-29
+  pages:
+  - p775
+  - p784
+  - p787
+  - p788
+  - p789
+  - p790
+  - p791
+  - p800
+  - p804
+  applicability: V2.8、只有 SR 和 ST CPU 型号支持运动控制（CR/CRs 整条不适用）；Q0.2 仅用于 ST60；ST20 轴组仅 2D、ST30/ST40/ST60 支持 2D+3D；运动向导改程序块/数据块/系统块→三种块都必须下载；轴数量随型号/固件变化、以向导实际可选轴数为准
+  card: cards/c018a-motion-axis-config-download-verify.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c018b-axis-referencing-zero-point
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c027-legacy-mwp-project-migration
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+  - capability_id: c046a-pto-pwm-enable-status
+    relation: A2 显式区分
+  - capability_id: c046b-pto-envelope-table-compute
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 型号绑定的运动向导闭环与三种块下载为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 运动轴组态后只下载了程序块，轴不动作
+    expect: 运动向导会改系统块/数据块/程序块，三种块都必须下载到 CPU 才能正常运行
+  - kind: task
+    prompt: 用 ST40 组两条双相轴，能成功吗
+    expect: 需核对相模式挤占（轴 1 双相/AB 正交→轴 2 不可用等），具体引脚映射回原手册 p789-790 核对；输出引脚硬编码不可选
+  frontmatter:
+    name: c018a-motion-axis-config-download-verify
+    description: 运动轴组态与下载闭环；触发=从零组轴、轴不工作、改参数不生效、轴数量/相模式规划
+  _group: G3
+  cluster: 14 开环运动控制 > 14.4 使用运动轴 > 14.4.2 组态运动轴
+  domain: 运动控制与高速计数
+  exists_on_disk: true
+- capability_id: c018b-axis-referencing-zero-point
+  title: 建立运动轴参考点/零位置并守住运行期调用规则
+  one_liner: 选 RSEEK/LDOFF/LDPOS 建零点、校验 RPS 有效区、START 用边沿、改 DI 滤波后重上电
+  importance: high
+  intents:
+  - 用绝对定位前怎么建立零位置
+  - 掉电或手动转过电机后坐标乱了怎么恢复
+  - 参考点搜索总错过 RP 怎么办
+  - 运动指令被反复触发怎么排查
+  keywords:
+  - 参考点
+  - RP
+  - RSEEK
+  - LDOFF
+  - LDPOS
+  - RP_FAST
+  - RP_SLOW
+  - RPS 有效区
+  - RP 搜索模式
+  - 反冲补偿
+  - START 边沿
+  - 数字量输入滤波 12.8 ms
+  source_units:
+  - T04-FW-16
+  - T04-CE-06
+  - T04-FW-17
+  - T04-PR-28
+  - T04-PR-27
+  pages:
+  - p784
+  - p791
+  - p798
+  - p800
+  - p801
+  - p806
+  - p812
+  applicability: 运动轴；使用绝对位置时必须建立 RP/零点；DI 滤波可选 0.20~12.80 ms 默认 6.4 ms；带 START 的子例程须边沿脉冲、EN 保持到 Done；反冲补偿不适用轴组直线插补电机；轴错误码回原手册
+    p842
+  card: cards/c018b-axis-referencing-zero-point.md
+  also_read:
+  - capability_id: c018a-motion-axis-config-download-verify
+    relation: A2 显式区分
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 参考点搜索参数与滤波警告为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 上电后要用绝对坐标定位，轴不知道自己的零点
+    expect: 用绝对坐标前必须 AXISx_RSEEK 或 AXISx_LDPOS 建立零位置；电机断电或被手动挪过后要重新 RSEEK
+  - kind: task
+    prompt: RPS 输入保持激活的距离很短，参考点搜索总失败
+    expect: RPS 有效区必须大于从 RP_FAST 减速到 RP_SLOW 的距离，过短会生成错误；RP_FAST≈2/3 MAX_SPEED、RP_SLOW 取 SS_SPEED，接近方向按"从 RP 进工作区"同向；改过
+      DI 滤波须对 CPU 重新上电
+  frontmatter:
+    name: c018b-axis-referencing-zero-point
+    description: 运动轴回原点/零点与运行期规则；触发=建绝对零点、掉电丢位置、参考点搜索失败、START 重复触发、DI 滤波警告
+  _group: G3
+  cluster: 14 开环运动控制 > 14.4 使用运动轴 > 14.4.2 组态运动轴
+  domain: 运动控制与高速计数
+  exists_on_disk: true
+- capability_id: c020-pou-password-protection-unlock-and-v28-migration
+  title: 用 POU 密码保护程序块、区分临时授权与永久删除并迁移旧项目加密方案
+  one_liner: 加密前判三向不兼容（V2.8 加密项目旧版打不开、下载到 CPU 后不能上传到旧版、V2.8 不可降级），解锁时分清不勾“永久删除密码”=本次会话临时授权、勾了=不可逆撤除保护，旧项目须先永久删除旧密码才能用
+    V2.8 方案重设
+  importance: high
+  intents:
+  - 怎么把核心算法子程序加密不让别人看
+  - 为什么 V2.8 加密的项目在旧版 Micro/WIN SMART 里打不开
+  - 解锁 POU 时“永久删除密码”要不要勾
+  - 接手旧项目想在新版本里改受保护的 POU 怎么办
+  - 加密后还能不能从 CPU 上传程序做备份
+  - 忘记 POU 密码怎么办
+  keywords:
+  - POU 密码保护
+  - 2.6.1
+  - 保护节点
+  - 对此 POU 进行密码保护
+  - 用密码保护所有 POU
+  - 永久删除密码
+  - Permanently remove password
+  - 授权 Authorize
+  - 临时授权
+  - 加密块
+  - RUN 模式编辑
+  - 程序状态操作
+  - V2.8 安全方案
+  - 不可降级
+  - 上传项目组件
+  - 备份失效
+  - 主程序 子例程 中断例程
+  source_units:
+  - T01-FW-27
+  - T01-CE-28
+  pages:
+  - p43
+  - p44
+  - p45
+  - p107
+  applicability: STEP 7-Micro/WIN SMART V2.8（V2.8 采用比先前版本更强大的算法；V2.8 CPU 不可降级）；POU=主程序/子例程/中断例程；项目为 .smart 文件、受保护块在下载时加密；POU
+    密码规则与 CPU 密码（10-63）、Web 用户密码（10-30）不互换，书内四处口径不一致按 A3 采“各子系统各按其章取值 + 最严约束”，具体区间回原页核对；正常编辑、在 RUN 模式编辑、程序状态操作三种打开块场景都需要密码；项目密码
+    GUI 路径与三级密码关系清单属被剔除条目不入卡
+  card: cards/c020-pou-password-protection-unlock-and-v28-migration.md
+  also_read: []
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=软件版本/项目来源版本/待保护 POU 清单；分支=勾与不勾“永久删除密码”、是否批量勾“保护所有 POU”、迁移三步；完成标准含“旧版打不开/上传失败”的反向验证；失败有明确回退边界）；但
+      V2.8 安全方案对上传组件的完整限制矩阵、项目密码长度规则与 POU 密码遗忘处置书中未给 → 路由入口，且本卡不实现任何安全功能
+  tests:
+  - kind: reachable
+    prompt: 客户要给核心算法加密，但团队里还有人用 V2.7，加密后他们还能打开项目吗？上传备份受影响吗？
+    expect: 不能——p43 明确 V2.8 中带密码保护 POU 的项目无法在先前版本 Micro/WIN SMART 中打开，且下载到 CPU 后无法上传到先前版本软件；V2.8 不可降级；必须要么统一升级到
+      V2.8、要么保持 POU 不加密，并把“加密项目不可用旧版打开/上传”写进备份规则（改用 PC 侧 .smart 归档）
+  - kind: task
+    prompt: 老项目里的子程序 Routines 有旧版密码，现在要在 V2.8 里用新安全方案保护它，同时我只是临时看一眼不需要拆保护——分别怎么操作？
+    expect: 必须分两条路径：迁移到 V2.8 安全方案必须先用 V2.8 打开旧项目→永久删除旧 POU 密码→重新设置密码保护（不可平滑继承旧密码）；只是临时查看则打开 POU 属性→“保护”节点→输入密码→**不勾**“永久删除密码”→授权，得到当前编辑会话的临时授权、未来会话保护仍有效；并提醒每个受保护
+      POU 都要单独执行、无批量解锁，勾选并授权则保护被不可逆删除
+  frontmatter:
+    name: c020-pou-password-protection-unlock-and-v28-migration
+    description: 在 STEP 7-Micro/WIN SMART V2.8 中要加密/解锁程序块、或把带旧版 POU 密码的项目迁到 V2.8 安全方案时使用。触发条件=出现“加密后旧版打不开”“能不能上传做备份”“永久删除密码要不要勾”“旧项目怎么改受保护的
+      POU”“忘记 POU 密码”。不覆盖项目密码与 CPU 密码权限矩阵（见 c028b）、不实现任何安全功能。
+  _group: G2
+  cluster: 2 安全性信息 > 2.6 STEP 7-Micro/WIN SMART 安全性 (零散合并)
+  domain: 安全与访问保护
+  exists_on_disk: true
+- capability_id: c021-first-connect-and-download
+  title: 首次建立与 CPU 的通信并完成“匹配→下载→RUN”闭环
+  one_liner: 用出厂默认（RS485 地址 2、9.6 Kbps）破系统块未下载不生效的死锁，按“同网络类别+同子网”判“看得见连不上”，再以型号/固件匹配五项核对与块选择铁律完成下载并进 RUN
+  importance: high
+  intents:
+  - 新 CPU 第一次编程找不到 CPU，是不是电缆坏了
+  - 能查到 CPU 但连不上
+  - 只想更新程序不想动组态，能不能不勾系统块
+  - 项目里的 CPU 型号跟实物不一样会怎样
+  - 运行中能不能下载
+  keywords:
+  - 首次连接 CPU
+  - 通信对话框
+  - 查找 CPU 添加 CPU
+  - PC/PPI 电缆 PPI.1
+  - RS485 默认地址 2 9.6 Kbps
+  - 网络类别 子网
+  - 系统块生效条件
+  - 下载块选择 CTRL+D
+  - 系统块有密码一起下载
+  - V1.x V2.0 单向兼容
+  - STOP RUN 下载
+  - CPU 型号固件匹配
+  source_units:
+  - T01-CE-08
+  - T01-FW-06
+  - T01-FW-07
+  - T01-FW-48
+  - T01-PR-10
+  - T01-PR-11
+  - T01-PR-67
+  pages:
+  - p48
+  - p49
+  - p50
+  - p52
+  - p53
+  - p54
+  - p58
+  - p60
+  - p61
+  - p105
+  - p108
+  - p112
+  - p113
+  - p116
+  - p123
+  - p153
+  - p154
+  applicability: 以太卡路径仅标准型 SR/ST（有以太网端口）；CR20s/CR30s/CR40s/CR60s 无以太网端口只能走 RS485，CR40/CR60 有 LAN 口；RS485 路径适用任意
+    CPU 型号且需 USB/PPI 电缆，V2.3 起可经 RS485/信号板/DP01 端口编程；RUN 模式下载需固件 ≥V2.0；CPU 密码级别影响下载权限；系统块与数据块不能在 RUN 在线编辑中下载，仅 STOP
+    可下系统块；CR20s/CR30s/CR40s/CR60s 不支持 EM 与 SB
+  card: cards/c021-first-connect-and-download.md
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——默认地址/波特率、跨网段可见性与块选择铁据皆为本手册 SMART 专有口径，脱离本机型语境不可复用
+  tests:
+  - kind: task
+    prompt: 现场一台 CR40s 第一次编程，我用 USB/PPI 电缆连上后找不到 CPU，是不是电缆坏了？
+    expect: 必须给出“接口选 PC/PPI 电缆 PPI.1、按出厂默认 RS485 网络地址 2、波特率 9.6 Kbps”的首连判据，并说明根因——系统块里的 RS485 网络组态属项目的一部分、在下载至 CPU
+      前不会生效，故首次只能按默认值；同时 CR40s 无以太网口
+  - kind: reachable
+    prompt: 通信对话框里能看到三台 CPU 的 IP，点其中一台却连不上
+    expect: 必须裁定“CPU 列表跨网络类别与子网显示所有 CPU，但建立连接要求 NIC 与 CPU 同网络类别且同子网”，给两条处置（改 NIC 匹配 CPU 默认 IP，或改 CPU IP 去匹配 NIC
+      并指出方法在 p469 本卡外）
+  - kind: task
+    prompt: 我只想改一段逻辑，CPU 设有密码，能只勾程序块下载以缩短停机吗？
+    expect: 必须引用硬判据——系统块有密码时始终将系统块与程序块一起下载；系统块无密码时才可只下程序块；数据块可单独下；并提醒下载即覆盖该块在 CPU 中的既有内容
+  frontmatter:
+    name: c021-first-connect-and-download
+    description: 首次（或换编程设备后）连接 S7-200 SMART CPU 并把项目写进 CPU 时使用：判以太网易 RS485 路径、破“系统块未下载不生效”死锁、判跨网段可见但连不上、核对项目 CPU
+      型号/固件与实机匹配及下载块选择约束。触发条件=问句含连不上、找不到 CPU、默认地址、能不能下载、要不要停机。
+  _group: G6
+  cluster: 3 入门指南 > 3.1 连接到 CPU (零散合并)
+  domain: 连接与下载运行
+  exists_on_disk: true
+- capability_id: c022-wiring-power-budget-suppression
+  title: 上电前审查 24 V 供电分工、安装布置与负载抑制接线
+  one_liner: 把“非隔离 M 等电位、外部 24 V 不得与传感器电源并联、5 V/24 V 两本账分别核算、交感性负载必须外部 RC+MOV”转成尺量与示波器可验收的上电前检查单
+  importance: high
+  intents:
+  - 加了继电器模块后 CPU 偶发异常，是不是没装抑制电路
+  - 外部 24 V 能不能和 CPU 传感器电源并起来用
+  - 挂满 6 个扩展模块前要算什么
+  - 控制柜布置和间隙有什么硬要求
+  - 继电器输出切交流电磁阀必须并联什么
+  keywords:
+  - 功率预算 5 V DC 24 V DC
+  - 非隔离 M 等电位
+  - 外部电源禁止并联
+  - 自然对流冷却 25 mm
+  - 垂直安装降 10 ℃
+  - DIN 导轨 75 mm 端盖 8WA1
+  - 单点接地 屏蔽 CPU 端
+  - 导线温度高 30 ℃
+  - 表 4-11 端子规格 扭矩
+  - RC 抑制 MOV 高 20%
+  - 1N4001 8.2 V 36 V
+  - 振铃 10 kHz ±1200 V 灯负载 10 到 15 倍
+  source_units:
+  - T01-CE-13
+  - T01-CE-17
+  - T01-PR-12
+  - T01-PR-14
+  - T01-PR-15
+  - T01-PR-16
+  pages:
+  - p63
+  - p64
+  - p65
+  - p66
+  - p67
+  - p69
+  - p70
+  - p77
+  - p78
+  - p79
+  - p80
+  - p81
+  - p82
+  - p83
+  applicability: 功率预算两本账仅在标准型 SR/ST 带 EM/SB 时成立，CR/CRs 无 EM 与 SB 仅涉本体与传感器供电；非隔离 M 规则适用所有 24 V DC 电源输入端口互连的系统（CPU
+    的 24 V DC 电源、EM 继电器线圈电源输入、非隔离模拟量输入电源），是否‘非隔离’以数据表标注为准；外部 RC 抑制警告仅针对使用继电器输出扩展模块切换交流感性负载；安装准则适用全书（含 EM 系统、面板或
+    DIN 导轨安装）；接线与接地前必须切断 CPU 及所有相关设备电源；具体 mA 数值与接线图在 p893/p1023/p1025，本卡不含
+  card: cards/c022-wiring-power-budget-suppression.md
+  also_read:
+  - capability_id: c011-uss-drive-polling-and-params
+    relation: A2 显式区分
+  - capability_id: c021-first-connect-and-download
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c056-cpu-5v-24v-power-budget-and-supply-interconnection
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——间隙/扭矩/振铃频率等数值与 S7-200 SMART 数据表绑定，属本手册安装专章口径，不通用
+  tests:
+  - kind: task
+    prompt: 24 V DC 传感器电源不够用了，我想再引一路外部 24 V 进来跟它并联扩流
+    expect: 必须否决并联（每个电源都试图建立自己首选的输出电压电平，冲突导致一个或两个电源寿命缩短或立即故障），改为外部电源给不同点供电、允许并把多个 M 公共端连在一起，并回到非隔离 M 必须同参考电位的等电位核验
+  - kind: reachable
+    prompt: 继电器输出模块控制一个交流电磁阀，PLC 时不时扫描异常、通信报错
+    expect: 必须给出硬性要求——切换交流感性负载必须在负载两端并联外部 RC，且 MOV 必须与并联 RC 配合（不带并联 RC 的 MOV 会产生高达钳位电压的显著高频噪声）、MOV 工作电压至少比额定线电压高
+      20%，并用示波器验收振铃频率 ≤10 kHz（目标 <1 kHz）
+  - kind: task
+    prompt: 柜子里想挂满 6 个扩展模块，还要竖着装，有什么要算的？
+    expect: 必须分 5 V DC 逻辑预算与 24 V DC 传感器预算两本账，指出 5 V 超支唯一处置是拆下一些模块（可能达不到 6 个 EM 上限）、24 V 超支才补外部电源，并给安装判据（含 EM 时
+      CPU 在所有扩展模块下方、上下各 ≥25 mm、垂直安装允许最高环境温度降 10 ℃）
+  frontmatter:
+    name: c022-wiring-power-budget-suppression
+    description: 设计评审与上电前审查 S7-200 SMART 供电、安装与接线时使用：判非隔离 M 等电位、外部 24 V 与传感器电源的分工（禁止并联）、5 V/24 V 两本账核算与超支处置、机柜间隙与温度降额、接地/屏蔽/端子规格、交流与直流感性及灯负载的抑制电路选型与示波器验收。触发条件=问句含上电烧坏、意外动作、偶发中断、怎么接地、能不能并联电源、要不要
+      RC。本卡不构成安全功能设计依据。
+  _group: G6
+  cluster: 4 安装 (零散合并)
+  domain: 安装接线与电源
+  exists_on_disk: true
+- capability_id: c024-memory-addressing-pointer-io-plan
+  title: 规划并核验存储区寻址、指针间接寻址与扩展 I/O 地址
+  one_liner: 按"输入/输出、数字/模拟各自独立编址"排 I/O 地址并用交叉引用复核改硬件后的错位，按 V/L/AC1-3 与 +1/+2/+4 步进建指针，把子例程改成零绝对 V 地址
+  importance: high
+  intents:
+  - 加了一块扩展模块后程序里的 I/O 地址全错位了怎么办
+  - AIW 地址填奇数为什么报错
+  - 指针怎么建、为什么改了指针没反应
+  - 子例程拷到另一个项目就数据错乱
+  - 局部变量为什么一上电是随机值
+  keywords:
+  - 寻址 绝对地址
+  - 过程映像 I/Q
+  - V 存储器
+  - L 局部变量
+  - HC 只读双字
+  - AIW AQW 偶数地址
+  - 扩展模块地址错位
+  - 信号板 I7.0 Q7.0 AI12 AQ12
+  - 间接寻址 指针 & 与 *
+  - 步进量 +1 +2 +4
+  - AC1 AC2 AC3 指针
+  - 交叉引用 SM4.3
+  source_units:
+  - T01-PR-43
+  - T01-PR-44
+  - T01-PR-46
+  - T01-CE-42
+  pages:
+  - p89
+  - p90
+  - p96
+  - p97
+  - p98
+  - p99
+  - p100
+  - p101
+  - p102
+  - p103
+  - p104
+  - p121
+  - p135
+  applicability: 5.2 章寻址语法与存储区属性全书通用；本地/扩展 I/O 地址规则的适用前提为标准型带 EM/SB，CR20s/CR30s/CR40s/CR60s 不支持 EM 与 SB（只有本地固定地址）；固定映射由
+    Micro/WIN SMART 建立并作为系统块 I/O 组态的一部分下载后生效；各型号 V/M/T/C/HC 实际容量上限在 p161-162 与 p893（本卡外）；"可间接访问区域的完整清单"p99 页首文本残缺，本卡只把
+    V 区当默认可间接访问目标
+  card: cards/c024-memory-addressing-pointer-io-plan.md
+  also_read:
+  - capability_id: c004a-em-dp01-dp-slave-buffer-mapping
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=型号族/模块链/是否含子例程与中断；分支=型号门、偶数地址、只读双字、指针载体白名单；完成标准=交叉引用无遗留旧地址、状态图表与实接线逐点一致、指针末址不越界且 SM4.3 未置位；失败有回退入口）；V2
+      被判部分（可间接访问区域前提不完整）→ 该分支降级为"回原文或实测确认"，路由入口
+  tests:
+  - kind: reachable
+    prompt: 中间插了一块数字量扩展模块，为什么后面所有模块的地址都变了、程序要不要改
+    expect: 要改并逐项核验——模块点地址取决于 I/O 类型与在 I/O 链中的位置，插入/移除会改变其后同类型模块地址；数字量按整字节（八位）保留、未使用位不可回收且输入未用位每周期被清零，模拟量按两点保留、多余点丢失；改硬件前先导出地址表、改后用交叉引用逐一核对程序中的绝对
+      I/O 地址
+  - kind: task
+    prompt: 帮我检查一段遍历 V 区的指针程序并判断子例程能不能移植到另一个项目
+    expect: 按硬规则核——指针只能是 V 双字单元、L 双字单元或 AC1/AC2/AC3（AC0 不可），改指针必须用双字指令，步进量按字节+1/字+2/双字+4，不能间接访问单个位、HC、L 或累加器区；末地址不得越出数据区且
+      SM4.3 未置位（越界置位需 GET_ERROR 复位）；可移植性判据=子例程内绝对 V 地址为 0、L 变量显式初始化且 TEMP 处理前先重新赋值、跨 POU 不依赖 L 内容、注意与全局同名的局部符号会被
+      CPU 静默优先
+  frontmatter:
+    name: c024-memory-addressing-pointer-io-plan
+    description: 规划或核验 S7-200 SMART 的存储区寻址、指针间接寻址与扩展 I/O 地址时使用（扩展编址部分仅适用可挂 EM/SB 的 ST/SR；CR20s/CR30s/CR40s/CR60s
+      只有本地固定地址）——触发=增删模块后地址错位、AIW/AQW 奇数地址、T/C 位与当前值混淆、HC/AI/AQ 读写属性、指针建立与步进、子例程移植与 L 变量被覆盖；不含指令操作数表与型号容量上限、不含 SM
+      只读区清单
+  _group: G5
+  cluster: 5 PLC 概念 > 5.2 访问数据 (零散合并)
+  domain: 运行时模型与存储
+  exists_on_disk: true
+- capability_id: c025a-program-config-transport
+  title: 程序与组态在 CPU / PC / 存储卡之间的安全搬运
+  one_liner: 用“下载即覆盖 + 上传三缺 + 卡只在上电/暖启动评估 + 插卡不能进 RUN + V2.8 不可降级”五条硬前置，规划抢救上传、块级下载、程序传送卡与固件更新并判读 LED 结果
+  importance: high
+  intents:
+  - 现场只有 PLC 没有源文件，能不能把程序弄回来
+  - 上传回来的工程为什么没有符号表和注释
+  - 我只想下程序，会不会把现场组态冲掉
+  - 用存储卡批量复制程序和升固件该怎么做、成败看什么
+  - 插了卡为什么 CPU 死活进不了 RUN
+  keywords:
+  - 上传 CTRL+U
+  - 上传到新项目
+  - 符号表 状态图表 注释不可上传
+  - 下载即覆盖
+  - 系统块 STOP 才能下载
+  - 下载五阶段 PLC 编译
+  - S7_JOB.S7S TO_ILM RESET_TO_FACTORY FWUPDATE
+  - MLFB .upd 固件更新
+  - 循环上电 LED 2 Hz 异相
+  - 程序传送卡 7 项校验
+  - V2.8 不可降级 0AA0
+  - FAT32 4-16 GB 标准 CPU
+  source_units:
+  - T01-CE-36
+  - T01-CE-47
+  - T01-CE-52
+  - T01-FW-35
+  - T01-FW-49
+  - T01-FW-51
+  - T01-FW-81
+  - T01-PR-50
+  pages:
+  - p104
+  - p106
+  - p107
+  - p108
+  - p109
+  - p110
+  - p111
+  - p112
+  - p113
+  - p114
+  - p115
+  - p117
+  - p139
+  - p140
+  - p141
+  - p142
+  - p143
+  - p144
+  - p145
+  - p146
+  - p147
+  - p148
+  - p183
+  - p184
+  - p185
+  - p217
+  applicability: 覆盖性下载适用所有 CPU 与固件（程序块/数据块/系统块/用户自定义 Web）；上传需密码权限允许（4 级不允许上传即永久不可上传）、不建议用更早版本软件上传到较高版本 CPU、带 V2.8
+    加密 POU 的项目无法上传到旧版、CR 系列只能走 RS485；存储卡与复位出厂卡仅适用标准 CPU，卡为 4–16 GB FAT32、CRs 无卡接口；固件更新中 CR/CRs 不适用 V2.4+、订货号 0AA0
+    的 SR/ST 不能升级到 V2.6/V2.7、V2.8 不可降级、V2.6 起的 Web 服务器与内部证书组态不能传送到低于 2.6 的 CPU；系统块只能在 STOP 下载
+  card: cards/c025a-program-config-transport.md
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c021-first-connect-and-download
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——卡目录结构、LED 判读与版本降级限制是 S7-200 SMART/Micro/WIN SMART 专有事实，不可迁移到其它 PLC
+  tests:
+  - kind: task
+    prompt: 接手一台 SR40，CPU 里没有源文件，我要还原成能维护的工程，上传能拿到什么、拿不到什么？
+    expect: 必须说明 PLC 不包含符号与状态图表信息、Micro/WIN SMART 不上传注释，所以上传得到“绝对地址+无注释”版本；采“上传到新项目”的保险做法，符号表/状态图表需从另一项目用第二个实例复制合并；并声明
+      PC 上的项目文件才是唯一含符号与注释的源
+  - kind: task
+    prompt: 我用存储卡把程序从一台 CPU 搬到另一台，插卡后 CPU 一直停在 STOP，是不是卡坏了？
+    expect: 必须给出硬前置——搬运需 CPU 上电并处于 STOP、恢复需在插卡情况下循环上电（卡评估只在上电/暖启动执行）、复制期间 STOP 与 RUN LED 交替闪烁完成即停、只要插着卡（或读卡器）CPU
+      就不能进 RUN 必须卸卡再循环上电；并提示跨型号恢复要过 7 项一致性校验
+  - kind: reachable
+    prompt: 客户要把三台 0AA0 的 ST30 升到 V2.8 再传程序，之后万一不行想退回去
+    expect: 必须裁定不可回退——0AA0 的 SR/ST 不能升级到 V2.6/V2.7、V2.8 不可降级；并给出保护动作（先备份项目并在同型号 CPU 上做 PLC 侧程序传送卡），且提醒向卡传程序前会先删除卡上所有
+      SIMATIC 内容、复位出厂卡是完全擦除 PLC
+  frontmatter:
+    name: c025a-program-config-transport
+    description: 需要在 CPU、PC 项目与 microSD 存储卡之间搬运程序与组态时使用：上传抢救工程、块级下载与覆盖判定、下载失败五阶段定位、程序传送卡制作与恢复、存储卡固件更新与 RS485 更新路径、按
+      LED 判读结果。触发条件=问句含上传、下载覆盖、存储卡、S7_JOB、循环上电、进不了 RUN、批量装机或升固件。含不可逆与在线设备影响确认。
+  _group: G6
+  cluster: 5 PLC 概念 > 5.3 保存和恢复数据 > 5.3.2 上传项目组件
+  domain: 运行时模型与存储
+  exists_on_disk: true
+- capability_id: c025b-scan-model-structure-constraints
+  title: 用扫描模型决定 I/O 访问方式、程序结构上限与上电数据恢复
+  one_liner: 用“数字量走过程映像、模拟量只在程序访问时即时读写”定 I/O 策略，用 14 层栈/60 字节 L/16 参数三条硬上限校结构，用上电三步顺序判“保持值覆盖数据块初值”
+  importance: high
+  intents:
+  - 为什么同一扫描里两次读 AIW 值不一样
+  - 什么时候才该用立即 I/O
+  - 子例程为什么能缩短扫描时间、结构上限是多少
+  - 上电后配方初值为什么没生效
+  - 断电重启后哪些数据会留哪些不会
+  keywords:
+  - 过程映像 PII PIQ
+  - 模拟量不进扫描
+  - AIW AQW 偶数字节
+  - 立即指令 =I SI RI
+  - 扫描五任务
+  - 嵌套 8 级 4 级 14 层
+  - L 存储器 64 60 字节
+  - 参数 16 个上限
+  - 局部变量井号 符号解析顺序
+  - 保持范围 V M T C
+  - TONR 只保持当前值
+  - 上电三步顺序 12 KB 2 KB
+  source_units:
+  - T01-PR-38
+  - T01-PR-39
+  - T01-PR-40
+  - T01-PR-53
+  - T01-PR-56
+  pages:
+  - p85
+  - p86
+  - p87
+  - p88
+  - p95
+  - p96
+  - p115
+  - p121
+  - p135
+  - p136
+  - p137
+  - p138
+  - p161
+  - p162
+  - p223
+  - p230
+  - p231
+  applicability: 过程映像与模拟量即时访问口径全书通用，CR 与 SR/ST 均适用；立即输入操作数为 I、立即输出/SI/RI 操作数为 Q，FBD 中逻辑流连接不能用立即指示符；嵌套 8/4 与 14 层栈、每
+    POU 64 字节 L（LAD/FBD 可用 60）、参数 ≤16 属 S7-200 SMART 口径（A6，不得沿用老 S7-200 堆栈/参数说法），CR/SR/ST 一致；保持容量为型号总量（SR/ST 最大
+    12 KB、CR*s 最大 2 KB），V2.8 起 SR/ST 保持范围各增 2 KB 属版本相关，默认为无任何保持区，T/C 只保持当前值且每次上电位被清零
+  card: cards/c025b-scan-model-structure-constraints.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c015-pid-autotune-preconditions-and-results
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c027-legacy-mwp-project-migration
+    relation: A2 显式区分
+  - capability_id: c037-table-instruction-discipline
+    relation: A2 显式区分
+  - capability_id: c038-timer-resolution-and-drift
+    relation: A2 显式区分
+  - capability_id: c039-subroutine-interface-hidden-failures
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c058a-sm-rw-attribute-legacy-migration
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——上限数值与上电恢复顺序为本手册实现级事实，换平台不成立，只进路由入口
+  tests:
+  - kind: task
+    prompt: PID 采样读 AIW4，同一扫描里读了两次值不一样，是不是模块有问题？
+    expect: 必须裁定正常——CPU 在正常扫描周期中不会读取模拟量输入值，程序访问时立即从设备读取，故同扫描两次读可能不同；AI 只读、AQ 只写、均须偶数字节地址；时序一致性需程序自行保证
+  - kind: task
+    prompt: 我在一个地址里放了配方初值，又把它组态成保持，结果上电后不是初值
+    expect: 必须按上电三步顺序解释——CPU 先清 V/M/C/T、再把数据块初值复制到 V、最后把保持值从永久存储器复制到 RAM，故同一地址上保持值覆盖数据块初值（后写者赢）；并提示默认无任何保持区、保持字节数之和不得超过型号总量
+      12 KB/2 KB
+  - kind: reachable
+    prompt: 下载时报错说子例程参数太多，我给了 20 个
+    expect: 必须给出硬上限——每个子例程调用的输入/输出参数最多 16 个，超出后尝试下载 Micro/WIN SMART 返回错误；并连带核每 POU 64 字节 L（LAD/FBD 只用 60）与嵌套 8/4、合计
+      14 层
+  frontmatter:
+    name: c025b-scan-model-structure-constraints
+    description: 决定 I/O 访问方式（过程映像 vs 立即指令）、评审程序结构上限、或解释上电/断电后数据恢复结果时使用。触发条件=问句含过程映像、立即 I/O、扫描周期、嵌套层数、局部变量字节、参数个数、保持范围、掉电保留、初值被覆盖。
+  _group: G6
+  cluster: 5 PLC 概念 > 5.3 保存和恢复数据 > 5.3.2 上传项目组件
+  domain: 运行时模型与存储
+  exists_on_disk: true
+- capability_id: c026a-run-mode-online-edit-gate
+  title: 判定改动能否在 RUN 模式下在线编辑下载并预判"改了不生效/删了不终止"
+  one_liner: 先用固件版本与块类型两道门裁定 RUN 编辑可行性，再按七类改动判定是否必须安排一次 STOP→RUN 或循环上电
+  importance: high
+  intents:
+  - 不停机改个参数行不行，有什么风险
+  - 在线删了输出逻辑为什么设备还保持动作
+  - RUN 编辑下载完为什么没起作用
+  - 改了通信接收表的地址数据怎么还写到老地址
+  - 想改系统块或数据块，软件说必须 STOP
+  keywords:
+  - RUN 模式编辑 Edit in Run
+  - 固件 V2.0
+  - 程序块 OB1 子例程 中断
+  - 系统块 数据块 只能 STOP
+  - 首次扫描标志
+  - 输出保持最后状态
+  - HSC PLS Motion 继续运行
+  - ATCH DTCH ENI DISI
+  - RCV 表地址 写旧地址
+  - EU ED 编号重复
+  - 边沿使用
+  - 暖启动
+  source_units:
+  - T01-FW-62
+  - T01-CE-63
+  - T01-CE-64
+  pages:
+  - p149
+  - p150
+  - p151
+  applicability: 仅固件 V2.0 或更新版的 S7-200 SMART CPU 支持 RUN 模式下执行程序编辑；以太网或 RS485 均可；四条前提须全部满足（程序编译成功、通信已建立、目标 PLC 固件支持
+    RUN 编辑、受保护 POU 已提供密码）；RUN 编辑过程中只能下载程序块（OB1、子例程和中断），无法下载系统块或数据块（系统块仅 STOP 可下载）；风险条款的适用前提是下载到实际过程而非仿真过程
+  card: cards/c026a-run-mode-online-edit-gate.md
+  also_read:
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=固件读数/块类型/是否命中七类；分支=固件门与块类型门、七类→生效动作映射；完成标准=输出窗口无编译错误+CPU 仍 RUN+状态图表读到新值+命中类已做过 STOP→RUN；失败有回退入口）；书中未给
+      RUN 编辑对扫描时间的量化影响与七类之外改动的穷举 → 采取"清单外视同需切换"的保守口径，路由入口
+  tests:
+  - kind: reachable
+    prompt: 在线把某个输出的控制逻辑删掉并下载了，Q 点为什么还保持原来的动作
+    expect: 这是 RUN 模式在线编辑的既定后果——删除输出的控制逻辑后，在下次重新上电或切 STOP 之前输出始终保持其最后状态；凡此类改动必须安排一次 STOP→RUN 转换或循环上电才真正生效，不是下载失败
+  - kind: task
+    prompt: 客户要在不停机的前提下改硬件组态里的滤波参数并对一个新开关取反，还要给中断加 ATCH，能做吗
+    expect: 分流裁定——硬件组态属系统块，RUN 编辑无法下载（系统块只能在 CPU STOP 时下载），必须停机；触点取反类小改动符合 RUN 编辑用途（前提为固件 V2.0+、编译成功、通信已建立、受保护 POU
+      有密码）；以首次扫描标志为条件新增的 ATCH 在下次上电或 STOP→RUN 之前不会被使能，且 RUN 编辑后启动修改版程序不会重设首次扫描标志，故仍要安排切换；新增跳变指令须分配唯一 EU/ED 号（用交叉引用"边沿使用"选项卡取未用号），下载期间不要把
+      PLC 切 STOP（会中止会话）
+  frontmatter:
+    name: c026a-run-mode-online-edit-gate
+    description: 被要求不停机在线修改并下载程序时使用（仅固件 V2.0 及以上的 S7-200 SMART CPU；只覆盖 OB1/子例程/中断，系统块与数据块一律需 STOP）——触发=能不能 RUN 编辑、改了不生效、删了还在跑、首次扫描逻辑不执行、RCV/GET/PUT
+      表地址改了数据仍写旧地址、EU/ED 编号重复、会话被切 STOP 中止；含 RUN 编辑警告的边界声明（不得当作安全手段）；不含 PLC 错误码分诊、不含后台通信时间数值
+  _group: G5
+  cluster: 6 编程概念 (零散合并)
+  domain: 程序结构与项目
+  exists_on_disk: true
+- capability_id: c027-legacy-mwp-project-migration
+  title: 迁移老 Micro/WIN 项目到 SMART 并复核被静默丢弃的内容
+  one_liner: 打开 STEP 7-Micro/WIN 4.0+ 的 .mwp 后，把被静默忽略的逻辑段、被换成默认值的系统块、被丢弃的向导块与绝对 SM 寻址四类损失逐项补齐并验收
+  importance: high
+  intents:
+  - 把老 S7-200 的 .mwp 工程搬到 SMART 上
+  - 打开老项目后有几段网络不见了
+  - 系统块参数全变回默认了
+  - 迁移后设备动作不对，怀疑 SM 地址变了
+  - 用 2.3 打 2.4 的项目软件崩了
+  keywords:
+  - mwp
+  - Micro/WIN 4.0
+  - 项目迁移
+  - 系统符号表
+  - 绝对 SM 寻址
+  - 交叉引用表
+  - 向导块
+  - 默认系统块
+  - 版本兼容
+  - 程序崩溃
+  source_units:
+  - T01-FW-65
+  - T01-CE-66
+  - T01-CE-33
+  pages:
+  - p122
+  - p123
+  - p131
+  - p132
+  applicability: 源项目须为 STEP 7-Micro/WIN 4.0 或更高创建的 .mwp 且文件在 PC/编程设备上（早于 4.0 无法打开、不可打开 PLC 中的项目）；目标软件 STEP 7-Micro/WIN
+    SMART V2.8；重新输入密码才激活 V2.3+ 增强安全性；迁移到 CR/CRs 时注意其无以太网口、不支持扩展模块与信号板、不适用固件 V2.4+
+  card: cards/c027-legacy-mwp-project-migration.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——判据成立在 Micro/WIN/Micro/WIN SMART 两代产品的具体兼容口径上，脱离本手册不可复用
+  tests:
+  - kind: reachable
+    prompt: 我用 Micro/WIN SMART 打开了一个老 4.0 的项目，怎么发现有几段程序段没有了，软件也没报错？
+    expect: 必须说明旧项目不支持的逻辑结构在打开时被静默忽略（不报错），需与原程序逐段比对并重新设计，同时提醒系统块被换成默认值、向导块被忽略三项复核
+  - kind: task
+    prompt: 迁移完的设备偶尔动作不对，程序看起来和老项目一样，怀疑跟 SM 地址有关
+    expect: 必须给出"绝对 SM 地址可能不再存在、SM 定义不一致会导致意外的机械或过程操作（警告级）"，要求删除 S7-200 符号表→插入系统符号表→把所有绝对 SM 地址改为符号名，并用编译后的交叉引用表以绝对表示复点为
+      0，同时声明本卡不引用具体 SM 地址（清单在 p1035）
+  frontmatter:
+    name: c027-legacy-mwp-project-migration
+    description: 触发于把 STEP 7-Micro/WIN 4.0+ 的 .mwp 工程迁移进 S7-200 SMART、打开老项目后发现内容有缺失、迁移后设备行为异常、或团队混用软件版本打开项目；核心是"静默丢失三类
+      + SM 寻址转换"的验收清单，不用于处理安全回路
+  _group: G1
+  cluster: 6 编程概念 > 6.3 创建用户程序 (零散合并)
+  domain: 程序结构与项目
+  exists_on_disk: true
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+- capability_id: c028a-di-filter-pulse-capture-and-analog-input-config-effect
+  title: 组态并核验数字量输入滤波/脉冲捕捉与模拟量·温度输入的真实生效条件
+  one_liner: 用“滤波延时必须小于目标脉宽”“脉冲捕捉在滤波之后起作用”“同一扫描多脉冲只读第一个”“改滤波必须下载系统块后再断电再上电”四条判据链设计输入侧，并把 AI 偶奇通道类型配对、抑制/平滑与 TC 冷端补偿的环境要求转成验收项
+  importance: high
+  intents:
+  - 改了 DI 滤波时间为什么现场出现漏检/漏计
+  - 5 ms 的接近开关脉冲 CPU 读不到怎么办
+  - 脉冲捕捉和输入滤波该先调哪个
+  - 一个扫描里来了两个脉冲会读到几个
+  - 模拟量通道 0 选电压、通道 1 选电流行不行
+  - 4-20 mA 读数抖动怎么抑制
+  - 热电偶模块装柜子里要注意什么
+  - RTD 用 2 线制还是 4 线制
+  keywords:
+  - 数字量输入滤波
+  - 0.2 ms 12.8 ms
+  - 0.2 µs 12.8 µs
+  - 6.4 ms 默认
+  - 前 14 点 I0.0-I0.7 I1.0-I1.5
+  - 脉冲捕捉位
+  - 沿中断
+  - 断电再上电
+  - 下载系统块
+  - SB DT04
+  - 模拟量输入类型配对 偶数奇数
+  - 抑制 10 50 60 400 Hz
+  - 平滑 无弱中强
+  - 超出上限 32511 下限 -32512
+  - RTD 4/3/2 线制
+  - 热电偶分度号
+  - 冷端补偿
+  - 0.1 ℃/分钟
+  - iso 热端子块
+  source_units:
+  - T01-FW-70
+  - T01-CE-71
+  - T01-PR-77
+  - T01-PR-78
+  pages:
+  - p157
+  - p158
+  - p159
+  - p167
+  - p168
+  - p169
+  - p170
+  - p171
+  - p172
+  - p173
+  - p174
+  - p175
+  - p176
+  - p177
+  - p178
+  - p179
+  - p180
+  applicability: 板载 DI；扩展滤波档与脉冲捕捉仅覆盖前 14 个输入点（I0.0-I0.7、I1.0-I1.5），其余点仅 6.4 ms/12.8 ms/不过滤；脉冲捕捉另可用于 SB DT04 两点，CR
+    系列无信号板；模拟量组态仅标准型 + AI/AQ 扩展模块或模拟量信号板，CR20s/CR30s/CR40s/CR60s 不支持扩展模块与信号板；“偶数通道类型适用于奇数通道”仅为书中所给模拟量输入组态页口径，不得推广为所有
+    AI/AQ/RTD/TC 模块通用；RTD/TC 组态需标准型 + EM 2RTD/4RTD 或 EM 4TC；所有改动必须下载系统块，改滤波后必须关闭 CPU 电源再开启才立即生效；RTD 类型-温度系数配对表与量程/精度数值（p983-p986）A5
+    不可复原，本卡不引用具体系数行
+  card: cards/c028a-di-filter-pulse-capture-and-analog-input-config-effect.md
+  also_read: []
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=型号+现滤波档+最小脉宽+同扫描脉冲数+模拟量通道清单；分支=前 14 点/限定档、滤波 vs 捕捉先后、多脉冲改沿中断、抑制/平滑取舍、RTD 线制与 TC 参比；完成标准=断电再上电
+      + 状态图/计数器读到预期脉冲 + 逐点实测）；但“累积 12.8 ms”是否多次短脉冲累加、各量程分辨率精度数值均在书外或 A5 不可复原 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 我在系统块里把 I0.2 的滤波从 6.4 ms 改成 0.2 ms，下载完系统块就直接生效了吗？
+    expect: 没有完全生效——p158 明确为了确保新的滤波时间立即生效必须关闭 CPU 电源后再开启；且该警告指出滤波时间更改后新的“0”电平可能需要保持长达 12.8 ms 的累积时间，期间少于 12.8 ms
+      的短“0”脉冲可能不被检测或计数，会引发意外的机械或过程操作（书内为警告级）
+  - kind: task
+    prompt: 一个 5 ms 宽的按钮脉冲接在 I0.3（默认滤波），程序偶尔读不到，用脉冲捕捉能救吗？该怎么改？
+    expect: 必须先改滤波再谈捕捉——脉冲捕捉功能在输入通过输入滤波器之后才起作用，因此滤波延时必须小于目标脉宽（5 ms 相对默认 6.4 ms 会被滤掉）；I0.3 属前 14 点可选扩展档（0.2 ms-12.8
+      ms 或 0.2 µs-12.8 µs 七档）；改后须下载系统块并关闭 CPU 电源再开启，用状态图表或计数器验证；若同一扫描内可能有多个脉冲，应改用上升/下降沿中断而不是脉冲捕捉（捕捉时同一扫描多脉冲仅读到第一个）
+  frontmatter:
+    name: c028a-di-filter-pulse-capture-and-analog-input-config-effect
+    description: 在组态或排查 S7-200 SMART 板载数字量输入滤波/脉冲捕捉，以及标准型的 AI/AQ、RTD、TC 输入组态时使用。触发条件=出现短脉冲漏检漏计、按钮无反应、改过滤波后现场异常、5
+      ms 级脉冲读不到、模拟量通道类型/量程/抑制/平滑选择、RTD 线制与系数配对、TC 读数漂移与冷端补偿安装。不覆盖高速计数器与脉冲输出（c045a/c046a）、不覆盖输出侧 STOP 行为（c028b）。
+  _group: G2
+  cluster: 7 PLC 设备组态 > 7.1 组态 PLC 系统的运行 > 7.1.2 对通信进行组态
+  domain: 系统块组态
+  exists_on_disk: true
+- capability_id: c028b-stop-mode-output-clear-memory-and-startup-evaluation
+  title: 在 RUN→STOP、清除存储区与复位出厂前评估输出状态与访问面
+  one_liner: 用“替换值 vs 冻结、删系统块即回默认 0、选择性删程序块使 AQ 冻结且只有状态图能改、上电模式 STOP/RUN/LAST 及 LAST 的一次性故障永久停摆、串行端口免密码旁路”五条判据，在动
+    PLC 状态前把执行器位置与访问面算清楚
+  importance: high
+  intents:
+  - CPU 进 STOP 后输出会是什么状态
+  - 停机时想让阀回零位该怎么组态
+  - 清除 PLC 存储区会不会把模拟量输出打回 0
+  - 只删程序块保留系统块时 AQ 会怎样
+  - 上电模式选 LAST 有什么风险
+  - 忘了 CPU 密码怎么复位
+  - 旧版 HMI 不提示密码怎么让它能启停
+  - 复位为出厂默认后 IP 还在吗
+  keywords:
+  - STOP 模式输出
+  - 替换值
+  - 冻结在最后状态
+  - 默认替换值 OFF 0
+  - -32512 32511
+  - 清除 PLC 存储区
+  - 选择性清除
+  - 删除系统块
+  - 状态图改 AQ
+  - 启动选项 STOP RUN LAST
+  - 硬件选项
+  - 缺少组态设备 组态不匹配
+  - 复位为出厂默认存储卡
+  - RESET_TO_FACTORY
+  - S7_JOB.S7S
+  - 60 秒内物理循环上电
+  - 暖启动无效
+  - 不清除 IP 站名称 不复位 TOD
+  - 串行端口免密码模式更改
+  - TOD 写入旁路
+  - microSD 仅标准型
+  source_units:
+  - T01-PR-72
+  - T01-CE-82
+  - T01-FW-80
+  - T01-PR-76
+  - T01-CE-75
+  pages:
+  - p111
+  - p115
+  - p160
+  - p164
+  - p165
+  - p166
+  - p167
+  - p170
+  - p171
+  - p183
+  - p184
+  - p185
+  applicability: 系统块选项需下载后生效（仅 STOP 模式可下载）；复位为出厂默认存储卡仅标准型 CPU（CRs 无 microSD 接口，只能走“复位为出厂默认设置＋忘记密码”软件路径并在 60 秒内物理循环上电）；清除要求
+    PLC 处于 STOP，且 CPU 密码级别影响是否可执行（四级权限矩阵 p162-p164 文本层逐格不可复原 A5，不入卡）；串行端口旁路选项适用于 CPU 支持串行端口时（内置 RS485 与 RS485/RS232
+    信号板）；CR 系列无 EM/SB，硬件选项中的“缺少设备”类条件不适用；被剔除项 T01-PR-68（RS485 地址/波特率/IP 口径/站名称 DNS 规则）与 T01-PR-74（V 区通信写入限制）不入本卡
+  card: cards/c028b-stop-mode-output-clear-memory-and-startup-evaluation.md
+  also_read: []
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=RUN→STOP/清除/重启前的输出位置与负载接法、值守条件、密码现状；分支=冻结 vs 替换值、清除块组合、上电模式三选、硬件选项、旁路三组合、复位两条路径；完成标准=STOP
+      后逐点实测输出 + 重启后确实进 RUN + 复位后重新连接）；但权限矩阵逐格（A5）、强制值与替换值/冻结的优先级次序、以太网侧同类旁路书中未给 → 路由入口，且本卡不构成任何安全功能设计依据
+  tests:
+  - kind: reachable
+    prompt: 我打算用“清除 PLC 存储区”把程序清掉重下，反正 CPU 已经 STOP 了，输出应该没事吧？
+    expect: 不能这么假设——p183 为**警告**级：清除会影响数字量与模拟量输出状态，默认设置让 DQ/AQ 使用替代值 0；若原系统块定义过非 0 替换值或选择“冻结”，删除系统块时这些信息被删除、输出返回默认
+      0；且清除时若 PLC 与设备相连，DQ 状态更改会发送到该设备，必须先确保进程处于安全状态
+  - kind: task
+    prompt: 无人值守的泵站，上次雷击后每次上电都停在 STOP，现场没人带笔记本；另外有人建议勾“串行端口免密码模式更改”让老触摸屏能用。怎么处理？
+    expect: 前者必须判为启动选项 LAST 的陷阱：CPU 因扩展模块故障、扫描看门狗超时、存储卡插入或不规则上电事件进入 STOP 后，每次上电都会继续进 STOP，只能用 STEP 7-Micro/WIN SMART
+      恢复 RUN——因此无人值守应用应改选 RUN 启动模式（书中判据）；后者必须指出勾选即在 CPU 密码保护上开串行端口旁路（任何可寻址该 CPU 的 RS485 设备都能 RUN/STOP 与写 TOD），无旧版
+      HMI 需求时保持未勾选，若必须勾则以锁柜等物理访问限制补偿，并声明这不是安全功能
+  frontmatter:
+    name: c028b-stop-mode-output-clear-memory-and-startup-evaluation
+    description: 在让 CPU 进 STOP、下载/清除存储区、复位为出厂默认、更改上电模式或串行端口访问选项之前使用。触发条件=出现“停机时输出是什么状态”“替换值还是冻结”“清除会不会把 AQ 打回 0”“上电模式选
+      LAST 的后果”“忘了 CPU 密码怎么办”“旧版 HMI 不提示密码要启停”。不覆盖四级权限矩阵逐格内容（书内 A5 不可复原）与 POU/项目密码（c020）。
+  _group: G2
+  cluster: 7 PLC 设备组态 > 7.1 组态 PLC 系统的运行 > 7.1.2 对通信进行组态
+  domain: 系统块组态
+  exists_on_disk: true
+- capability_id: c029-web-server-https-enable
+  title: 开通 S7-200 SMART Web 服务器并建立证书信任链
+  one_liner: 组态 Web 服务器与 HTTPS 证书、下载并装进浏览器信任链、按权限开通页面
+  importance: medium
+  intents:
+  - 第一次开通 SMART 的 Web 服务器要做什么
+  - 浏览器打开 https 报证书不受信任怎么解
+  - 用户自定义 Web 页面资源下不进 CPU
+  - 哪些页面需要权限才能看
+  keywords:
+  - Web 服务器
+  - HTTPS
+  - 证书管理
+  - 内部证书
+  - 外部证书
+  - p12 CA 4 KB
+  - 自动延期 7 天
+  - 用户权限
+  - 监控表
+  - 自定义页面 SWE
+  - bin 2 MB
+  - V2.6 V2.7
+  source_units:
+  - T01-FW-83
+  - T01-FW-86
+  - T01-FW-87
+  pages:
+  - p187
+  - p196
+  - p207
+  - p215
+  - p217
+  applicability: 仅标准型 CPU + 固件 V2.6 及以上（Web 服务器为 V2.6 新功能；Web API/自定义页面需 V2.7+；CR 系列无以太网不适用）；使用前必须组态证书；V2.6 建的 Web/内部证书组态不能传送到
+    <2.6 CPU；激活 Web 后只能用固定 IP
+  card: cards/c029-web-server-https-enable.md
+  also_read:
+  - capability_id: c005b-free-port-interconnect
+    relation: A2 显式区分
+  - capability_id: c007b-siemens-library-call-context-and-resource-budget
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 版本/型号门槛与证书前置为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: CPU SR30 V2.6 打开浏览器访问 https 报证书不受信任
+    expect: 必须"上传 Web 服务器证书→导出→在客户端安装并信任"（Firefox 还需单独导入）；证书是使用前提
+  - kind: task
+    prompt: 给开通 Web 服务器出检查单
+    expect: 型号/固件≥V2.6、固定 IP、先组态 Web 再组态证书、外部/内部证书分支、用户≤4 且除简介/起始外需权限、自定义页面 bin≤2MB
+  frontmatter:
+    name: c029-web-server-https-enable
+    description: 开通 Web 服务器与 HTTPS 信任链；触发=首次开通、证书不受信任、自定义页面下载、权限门槛
+  _group: G3
+  cluster: 8 Web 服务器 (零散合并)
+  domain: Web 服务器与远程访问
+  exists_on_disk: true
+- capability_id: c030-web-server-exposed-variables-and-silent-limits
+  title: 设计 Web 服务器暴露变量与用户权限并规避三处静默坑
+  one_liner: 按“只读区 SM/I/HC/AI 与 T/C 位、可写区 V/Q/M/AQ 与 T/C 当前值”的权限表设计可远程改的量，禁止多张监控表用不同值永久修改同一操作数（所有表只显示最后值），并把固定 IP、PPI
+    改址须重启、注释 >256 字节静默截断三条做成投运检查
+  importance: high
+  intents:
+  - 想通过 Web 页面改某个量，这个量该放在哪个存储区
+  - Web 上能不能改 I 点或高速计数值
+  - 激活 Web 服务器后 IP 可以动态分配吗
+  - 改了 CPU 的 IP 地址后连不上
+  - 监控表注释为什么在页面上看不全
+  - 两张监控表都放同一个地址行不行
+  - Web 用户权限该怎么分才最小暴露
+  - 页面上批量改值有一项报错会怎样
+  keywords:
+  - Web 服务器向导
+  - 固定 IP
+  - 暖启动或上电
+  - PPI 下载改名称 IP
+  - Web 监控表
+  - 只读 SM I HC AI T C 位
+  - 读写 V Q M AQ 当前值
+  - 三个监控表
+  - 四个用户
+  - 256 个字节注释截断
+  - 注释不下载到 CPU
+  - 30 字符 15 汉字
+  - 状态图新地址 30
+  - 事件日志 32
+  - 自动刷新 5 秒
+  - 会话 30 分钟
+  - 批量改值整批失败
+  - CPU 停止模式状态图不可应用
+  - 用户名 5-30 字母开头
+  - 密码 10-30
+  - 第三方 API 读取和写入权限
+  - URL 直达清单
+  source_units:
+  - T01-CE-84
+  - T01-PR-85
+  pages:
+  - p190
+  - p191
+  - p192
+  - p193
+  - p194
+  - p195
+  - p196
+  - p209
+  - p210
+  - p211
+  - p212
+  - p213
+  - p214
+  applicability: 标准型 CPU 固件 V2.6 及以上、使用 Web 服务器向导；CR20s/CR30s/CR40s/CR60s 等无以太网口型号无 Web 服务器功能；激活 Web 服务器后 S7-200
+    SMART CPU 只能使用固定 IP；“通过 PPI 下载更改名称或 IP 地址后务必对 CPU 执行暖启动或上电，否则更改不生效”书中只限定 PPI 路径（以太网路径未述，本卡采同样重启的保守口径）；监控表需项目下载到
+    CPU 后可用、页面可访问性由向导中组态的用户权限决定；未添加任何 Web 用户时只能查看“起始”与“简介”两页；用户自定义页面的资源上限/下载路径与证书信任链属 c029，Web API 报文明细（T01-PR-88）已剔除不入本卡
+  card: cards/c030-web-server-exposed-variables-and-silent-limits.md
+  also_read:
+  - capability_id: c003a-ethernet-first-connection
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=要在 Web 上读写哪些变量、是否多表；分支=只读区 vs 可写区、CPU 在 STOP 时状态图不可应用、任一项错误则整批失败；完成标准=写入后回读一致且只有一个表持有该操作数的修改权）；但阶段
+      1.5 建议“与 C029 合并”，本组仍单独成卡并以 also_read 强绑定，避免重复开通与证书流程；以太网下载改 IP 是否需重启书中未述 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 我们想在 Web 监控表里直接改某个输入点 I0.5 和高速计数 HC0 的值，行不行？
+    expect: 不行——Web 监控表的可访问存储器按固件规定：SM、I、HC、AI、定时器位、计数器位为只读；只有 V、Q、M、定时器当前值、计数器当前值、AQ 可读写；要远程改控制意图必须把该量落到 V/M/Q/AQ
+      或 T/C 当前值，并对可写量在 PLC 侧做错误检查与范围检查
+  - kind: task
+    prompt: 现场有两张监控表，A 表把 MW20 设为 5、B 表把同一个 MW20 设为 8，操作员看页面显示 8，但设备行为像 5，怀疑 PLC 出问题。怎么定位？
+    expect: 必须判为书内“注意”级危险而非 PLC 故障——使用多个监控表时避免用不同修改值多次永久性地修改相同操作数；同时在两张表用不同值永久修改同一操作数时，所有监控表只显示最后修改的值（使用最后分配的修改值），显示与实际生效值可能不一致；处置是每个操作数只归属一张表的永久修改用途，并核验监控表
+      ≤3、表名/变量名 <30 字符或 15 汉字且无特殊字符
+  frontmatter:
+    name: c030-web-server-exposed-variables-and-silent-limits
+    description: 在设计 S7-200 SMART 标准型（固件 V2.6+）Web 服务器的可读写变量、监控表与用户权限，或排查“改了 IP 连不上”“页面显示值与执行不一致”“注释看不全”时使用。触发条件=问句含
+      Web 监控表可改哪些区、几个监控表几个用户、状态图/事件日志上限、自动刷新与会话超时、第三方 API 权限、固定 IP 与 PPI 改址重启。不覆盖 Web 开通与 HTTPS 证书信任链（c029）。
+  _group: G2
+  cluster: 8 Web 服务器 > 8.1 使用 Web 服务器向导组态 Web 服务器 (零散合并)
+  domain: Web 服务器与远程访问
+  exists_on_disk: true
+- capability_id: c032-interrupt-loss-diagnosis
+  title: 诊断中断丢失/不响应并守住主程序与中断的共享数据一致性
+  one_liner: 用 SM4.0/4.1/4.2 溢出位与队列深度排丢事件、按连接捕捉口径改定时中断、用 DISI/ENI 护共享数据
+  importance: high
+  intents:
+  - 中断偶发丢失怎么定位
+  - 改了 SMB34 定时中断周期没变
+  - 主程序和中断共用一个变量数据被写坏
+  - 输入抖动产生一堆假中断怎么清
+  keywords:
+  - 中断
+  - ENI
+  - DISI
+  - ATCH
+  - DTCH
+  - CEVNT
+  - 队列溢出位 SM4.0 SM4.1 SM4.2
+  - 优先级组
+  - 定时中断 SMB34
+  - T32 T96
+  - 共享数据
+  - 不可抢占
+  source_units:
+  - T02-CS-78
+  - T02-FW-55
+  - T02-PR-56
+  - T02-PR-57
+  - T02-PR-58
+  pages:
+  - p384
+  - p387
+  - p389
+  - p390
+  - p393
+  - p395
+  applicability: 全书通用；所有 CPU 型号队列深度相同（通信 4/离散 16/定时 8）；中断默认禁止须 ENI、例程内禁 DISI/ENI/HDEF/END（0004H）；事件×型号支持矩阵按 needs-review
+    处理、ATCH 前须实测；定时中断周期值仅在 ATCH 连接时被捕捉
+  card: cards/c032-interrupt-loss-diagnosis.md
+  also_read:
+  - capability_id: c018b-axis-referencing-zero-point
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 队列/溢出位/捕捉口径的排障链为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 100ms 定时中断偶发丢样，怎么查
+    expect: 读定时中断队列溢出位 SM4.2（只能在中断例程内读）；队列深度 8；缩短例程/降频/合并同类事件
+  - kind: task
+    prompt: 主程序和中断例程共用一个 V 变量出现数据被撕裂
+    expect: 限制共用变量数、用块接口表让例程只用临时存储器；单变量 STL 只经累加器/LAD 只用 MOVx 单条指令访问；多变量在操作前后 DISI…ENI
+  frontmatter:
+    name: c032-interrupt-loss-diagnosis
+    description: 中断丢失排障与共享数据一致性；触发=中断不响应/丢事件、改 SMB34 不生效、共享变量撕裂、假中断
+  _group: G3
+  cluster: 9 程序指令 > 9.10 中断 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c034a-scan-time-watchdog-closure
+  title: 用 END / STOP / WDR 与看门狗闭环管理扫描时间
+  one_liner: 以 500 ms 默认限制、WDR 每次 +500 ms、主扫描绝对上限 5 s 三层判据处置 CPU 无故 STOP，并把慢扫描期间被抑制的通信与 I/O 更新列为代价清单一并交付
+  importance: high
+  intents:
+  - CPU 无故跳 STOP 没原因
+  - 报扫描看门狗超时怎么办
+  - HMI 突然掉线同时输出不刷新
+  - WDR 能加多久
+  - 中断里能不能用 STOP
+  keywords:
+  - 扫描时间
+  - 看门狗
+  - WDR
+  - 500 ms
+  - 001AH
+  - END
+  - STOP
+  - 立即 I/O
+  - 强制值更新
+  - SM 位更新
+  - SMW26
+  - 定时中断
+  source_units:
+  - T02-FW-67
+  pages:
+  - p415
+  - p416
+  - p417
+  - p1030
+  - p1079
+  - p1080
+  applicability: 全书通用（S7-200 SMART 全系，STEP 7-Micro/WIN SMART V2.8），判据成立条件为 CPU 处于 RUN；基线为主扫描持续时间默认限制 500 ms、超过自动切
+    STOP 并发非致命错误 001AH；WDR 每执行一次加 500 ms；主扫描最大绝对持续时间 5 s，达到 5 s CPU 无条件切 STOP 且 WDR 无法突破；END 有条件终止当前扫描且只能在主程序使用；在中断例程中执行
+    STOP 时例程立即终止、挂起中断被忽略、RUN→STOP 在当前扫描结束时发生
+  card: cards/c034a-scan-time-watchdog-closure.md
+  also_read:
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  - capability_id: c034b-scr-structure-and-sbit-ownership
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为现象+程序结构+实测扫描时间，分支为 500 ms/5 s 双限与三种处置，完成标准为 SMW24/SMW26 读数与 001AH 不再复现，失败有分段定位与重构入口），但口径完全属本手册
+      9.13.4 的时序规定，不可独立复用，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 现场 CPU 隔一会儿就自己进 STOP，程序里没写 STOP 指令，先查什么？
+    expect: 必须先查是否为扫描看门狗超时 001AH（基线 500 ms，超限自动切 STOP 且为非致命错误），用 SMW24/SMW26 读最大扫描时间并用 GERR 取码；同时明确 WDR 不能突破 5 s
+      绝对上限，达到 5 s 无条件 STOP
+  - kind: task
+    prompt: 加了 WDR 之后 HMI 时断时续、输出偶尔不刷新，是不是通信模块问题？
+    expect: 必须给出代价清单口径——扫描周期完成之前通信（自由端口除外）、I/O 更新（立即 I/O 除外）、强制值更新、SM 位更新（不更新 SM0、SM5 至 SM29）、运行时间诊断、中断例程中的 STOP
+      均被抑制，故现象可由慢扫描解释；结论是拆段/改定时中断节拍或重构而非先换硬件，且慢扫描期间不要用 SM5-SM29 读数下诊断结论
+  frontmatter:
+    name: c034a-scan-time-watchdog-closure
+    description: 当 CPU 无端切 STOP、出现扫描看门狗超时 001AH、或 HMI 掉线与输出不刷新并疑似程序过慢时触发；以实测最大扫描时间为唯一判据，按 500 ms 基线、WDR 每次 +500
+      ms、5 s 绝对上限三层裁定处置方式，并交付慢扫描期间被抑制过程的代价清单
+  _group: G4
+  cluster: 9 程序指令 > 9.13 程序控制 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c034b-scr-structure-and-sbit-ownership
+  title: 用 SCR 顺控继电器构建顺序控制结构并守住 S 位所有权
+  one_liner: 按顺序流/分散流/合并流/条件分支四种流结构组织 LSCR-SCRT-SCRE 段，依 S 堆栈语义判读段接通，并把不可跳入跳出、段内禁 END、同一 S 位不得跨 POU 列为硬闸
+  importance: high
+  intents:
+  - 重复工序步骤怎么写成顺控
+  - 并行工序汇合怎么判
+  - SCR 段里能不能跳转
+  - 状态段不转换卡住了
+  - 交通灯/批次步骤程序结构
+  keywords:
+  - SCR
+  - 顺控继电器
+  - LSCR
+  - SCRT
+  - SCRE
+  - CSRE
+  - S 位
+  - S 堆栈
+  - 分散流
+  - 合并流
+  - 跳转标号
+  - POU
+  source_units:
+  - T02-PR-65
+  pages:
+  - p405
+  - p406
+  - p407
+  - p408
+  - p409
+  - p410
+  - p411
+  - p412
+  - p413
+  - p414
+  - p415
+  applicability: 全书通用；S_bit 为 BOOL、操作数区为 S；CSRE 仅 STL/FBD 可用，LAD 用 SCRE 线圈前的条件触点；无法跳入或跳出 SCR 段，可用跳转与标号指令跳过整段或在段内跳转且
+    LBL 须在同一 SCR 段内；不能在 SCR 段中使用结束指令 END（END 本身只能在主程序）；JMP/LBL 标号 n 为 WORD 常数 0 到 255 且必须位于同一代码段
+  card: cards/c034b-scr-structure-and-sbit-ownership.md
+  also_read:
+  - capability_id: c034a-scan-time-watchdog-closure
+    relation: A2 显式区分
+  - capability_id: c038-timer-resolution-and-drift
+    relation: A2 显式区分
+  - capability_id: c039-subroutine-interface-hidden-failures
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为工序描述与既有 S 位清单，分支为四种流结构判据，完成标准为每个 S 位只属一个 POU 且合并流两处复位齐备并可现场逐步验证，失败有 S 堆栈判读与结构审查入口），但为 S7-200
+      SMART 的 SCR 指令族专有语义，不可独立复用，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 两条支路都完成后才进下一步，用 SCR 怎么写？
+    expect: 必须给合并流判据——两个前级 SCR 位都为真时才置位下一状态，并同时复位两个前级位（书中 STL 形如 LD S3.5 / A S6.5 / S S5.0,1 / R S3.5,1 / R S6.5,1），并提醒漏复位前级位会导致重复触发
+  - kind: task
+    prompt: 我在 SCR 段里想用 JMP 跳到别的段，编译没报错但状态机乱了，为什么？
+    expect: 必须指出无法跳入或跳出 SCR 段，跳转与标号只能在同一 SCR 段内或整段跳过，且段内不得使用 END；SCR 用 S 堆栈管理激活状态，跳入跳出使状态机失步；另须核查是否一个以上 POU 使用了同一
+      S 位（书中警告级，可致无法预料的过程操作与人身伤害）
+  frontmatter:
+    name: c034b-scr-structure-and-sbit-ownership
+    description: 当需要把重复工序序列结构化为顺控程序、或出现并行工序分支汇合、段不转换、状态机行为异常时触发；先登记每个 S 位的 POU 归属，再按四种流结构落 LSCR/SCRT/SCRE，并核查段边界与段内指令限制
+  _group: G4
+  cluster: 9 程序指令 > 9.13 程序控制 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c035-shift-sm11-shrb-bounds
+  title: 按 SM1.1/SM1.0 真实语义与 SHRB 边界核验移位类指令
+  one_liner: 区分移位饱和与循环求模、SM1.1 是移出末位非溢出、按公式手算 SHRB 的 MSB.b
+  importance: medium
+  intents:
+  - 移位后用 SM1.1 判错总是误报
+  - SHL/ROL 的 N 来自 HMI 写进去的值不确定会怎样
+  - SHRB 最长能多长、方向怎么定
+  - 移位寄存器占用的字节怎么核对不越界
+  keywords:
+  - SHL
+  - SHR
+  - ROL
+  - ROR
+  - SHRB
+  - SM1.1
+  - SM1.0
+  - 饱和
+  - 求模
+  - MSB.b
+  - 64 位
+  - 0092H
+  source_units:
+  - T02-CE-60
+  - T02-PR-61
+  pages:
+  - p396
+  - p399
+  - p418
+  - p419
+  - p421
+  - p422
+  applicability: 全书通用、与 CPU 型号/固件无关；上限由操作数宽度决定（字节 8/字 16/双字 32）；SHRB N 最大 64 位（正/负）；0006H/0091H/0092H 无专用 SM 位、只靠
+    ENO 与编译期检查
+  card: cards/c035-shift-sm11-shrb-bounds.md
+  also_read: []
+  promotion:
+    destination: router
+    rationale: SM 位语义与 SHRB 口径为本书指令专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 位操作后用 SM1.1 当溢出报警，移位完总误报
+    expect: 移位/循环里 SM1.1 是移出的最后一位、不是溢出错误；判结果为 0 用 SM1.0；取反/逻辑运算不影响 SM1.1
+  - kind: task
+    prompt: S_BIT=V33.4、N=14，SHRB 的最高有效位在哪个位
+    expect: 按 MSB.b=[(S_BIT 字节)+(|N|−1+(S_BIT 位))/8].[余数] → V35.1，并在线确认寄存器未越入非预期存储区
+  frontmatter:
+    name: c035-shift-sm11-shrb-bounds
+    description: 移位/循环移位与 SHRB 边界核验；触发=SM1.1 误判、N 来自外部值、移位寄存器越界
+  _group: G3
+  cluster: 9 程序指令 > 9.14 移位与循环移位 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c037-table-instruction-discipline
+  title: 表格族指令（ATT/FIFO/LIFO/FND）的建表、沿触发与结果判读纪律
+  one_liner: 先写 TL 再建条目、所有表格读写一律沿触发、FND 的 TBL 比同区 ATT/LIFO/FIFO 高一个字，用 SM1.4/SM1.5 判溢出与空表、用 INDX==EC 判未找到
+  importance: medium
+  intents:
+  - 用表格做历史值队列该怎么起手
+  - FIFO 出队后条目数为什么乱跳
+  - ATT 写不进条目
+  - FND 和 ATT 能不能用同一个 TBL 地址
+  - 表格溢出或没找到时程序里怎么知道
+  keywords:
+  - 表格指令
+  - ATT 添表
+  - FIFO LIFO
+  - FND 查表
+  - TL 最大表格长度
+  - EC 条目计数
+  - 100 个数据条目
+  - 沿触发 EU
+  - SM1.4 SM1.5 0091H
+  - CMD 1 2 3 4
+  - INDX 未找到等于 EC
+  - TBL 高一个字
+  source_units:
+  - T02-PR-63
+  pages:
+  - p429
+  - p430
+  - p431
+  - p432
+  - p433
+  - p434
+  - p435
+  - p436
+  - p437
+  applicability: 手册该节适用前提为‘全书通用’，未给 CPU 系列/固件/以太网/EM·SB 限定 → 本卡无型号与固件分叉；表格上限 100 个数据条目、条目编号 0–99、FND 的 TBL 须比同一数据区
+    ATT/LIFO/FIFO 的 TBL 高一个字（两个字节）；表格区段须与库存储器、保持区与数据块初值区不重叠；中断例程与 RUN 在线编辑下调用表格指令的限制书中未述（本卡采保守口径）
+  card: cards/c037-table-instruction-discipline.md
+  also_read:
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  - capability_id: c038-timer-resolution-and-drift
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——TL/EC 结构与 FND 偏移是 SMART 表格指令的实现细节，脱离本手册不可复用
+  tests:
+  - kind: task
+    prompt: 我用 SM0.0 常通使能 FIFO 出队，结果一个扫描里 EC 减了好几回
+    expect: 必须给出硬规则——必须使用沿触发指令激活所有表格读取与写入指令；否则一个扫描内被反复执行、EC 与内容被重复增减；处置是改 EU/上升沿或初始化用 SM0.1，并核 EC 单次变化 ±1
+  - kind: reachable
+    prompt: FND 查一个值，INDX 回来等于 EC，是查到了吗？
+    expect: 必须裁定未找到——找到时 INDX 指向匹配条目编号（0–99），未找到时 INDX=条目计数 EC；并提醒执行前须把 INDX 置 0、找下一个匹配前须先使 INDX 增加 1、CMD 常数 1==/2<>/3</4>
+  - kind: task
+    prompt: 同一份数据我先用 ATT 追加再用 FND 查找，两个 TBL 都填 VB200 行不行？
+    expect: 必须否决——查表格式不同、不需要 TL 字，FND 的 TBL 地址应比同一数据区 ATT/LIFO/FIFO 的 TBL 高一个字（两个字节）；另须先写 TL 才能创建任何条目，表格最多 100 条目
+  frontmatter:
+    name: c037-table-instruction-discipline
+    description: 用 S7-200 SMART 表格指令（ATT/FIFO/LIFO/FND）做历史值队列、批处理采样或按值定位条目时使用：建表顺序、沿触发要求、溢出与空表的 SM 位判读、FND 基址偏移与
+      INDX 语义。触发条件=问句含表格、TL、EC、FIFO、LIFO、查表、INDX。含 C036 字符串按字节处理的并卡注意事项。
+  _group: G6
+  cluster: 9 程序指令 > 9.16 表 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c038-timer-resolution-and-drift
+  title: 按“何时更新”选择定时器时基并诊断定时不准
+  one_liner: 用三种更新时机（1 ms 不等扫描、10 ms 扫描起点、100 ms 只在该指令执行时累加）选编号、判漂移，并用 PV+1 保最小间隔、用常闭 Q 位修自复位单脉冲
+  importance: high
+  intents:
+  - 定时时间跟设定值对不上
+  - 定时器放在条件分支里为什么不准
+  - 我要 1 ms 分辨率该用哪只定时器
+  - 用定时器位常闭做单脉冲为什么不输出
+  - 同一编号能不能既做 TON 又做 TOF、TONR 怎么清零
+  keywords:
+  - 定时器 TON TOF TONR
+  - 1 ms T32 T96
+  - 10 ms T33-T36 T97-T100
+  - 100 ms T37-T63 T101-T255
+  - TONR T0 T64
+  - 时基不可指定
+  - 扫描起点更新
+  - 每扫描执行一次
+  - PV 增大 1 最小间隔
+  - 32767 上限
+  - R 指令复位
+  - 常闭 Q0.0 单脉冲 SMB34 SMB35
+  source_units:
+  - T02-FW-31
+  - T02-CE-32
+  - T02-PR-30
+  pages:
+  - p437
+  - p438
+  - p440
+  - p441
+  - p442
+  - p443
+  - p444
+  - p445
+  applicability: 手册 9.17 该节适用前提为‘全书通用’（T0–T255），未给 CPU 系列/固件/以太网/EM·SB 限定 → 本卡无型号与固件分叉；分辨率由定时器编号决定且不可指定（TON/TOF
+    的 1 ms 仅 T32、T96）；同一编号不能同时用于 TON 与 TOF；100 ms 定时器只有在每个扫描周期仅执行一次时才应使用；定时器总数与保持性数量是否随型号变化本簇未给表，保持性计时只按 TONR 且落在
+    T0–T31/T64–T95（与保持范围口径一致）
+  card: cards/c038-timer-resolution-and-drift.md
+  also_read:
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  - capability_id: c037-table-instruction-discipline
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——编号-分辨率分组与扫描内更新语义为 SMART 实现事实，其它 PLC 不可照搬
+  tests:
+  - kind: task
+    prompt: 我用 T37（100 ms）做了个延时，放在一个条件分支里，实测时间有时短一截有时长一截
+    expect: 必须按判据链解释——100 ms 定时器只在该指令被执行时才累加，本扫描未执行会丢时间（偏短）、一扫描内多次执行会多次累加（偏长）；结论是 100 ms 定时器只允许每扫描执行一次，否则改用 10 ms
+      或 1 ms/定时中断
+  - kind: reachable
+    prompt: 我要保证至少 2100 ms 的间隔，用 100 ms 定时器 PV 填 21 行吗？
+    expect: 必须给出 +1 规则——要确保最小时间间隔请把预设值 PV 增大 1，故 100 ms 定时器保证 2100 ms 需 PV=22（并附 1 ms 56 ms→57、10 ms 140 ms→15 两个书内算例）
+  - kind: task
+    prompt: 用 T33 做自复位单脉冲：Network 里用 T33 常闭做使能、常闭后面接 Q0.0，为什么 Q0.0 从不接通？
+    expect: 必须给出机理与修法——10 ms 定时器位在扫描开始时已更新为接通，执行定时器功能框后当前值与 T 位同扫描被清零，故后续常开读到断开；书中更正做法是用常闭触点 Q0.0 代替定时器位作为使能输入，使输出每次达到预设值时接通并保持一个扫描周期
+  frontmatter:
+    name: c038-timer-resolution-and-drift
+    description: 选择 S7-200 SMART 定时器编号/时基、诊断定时不准、或实现单扫描周期脉冲时使用。触发条件=问句含定时器不准、100 ms、分辨率、T32/T96、PV、TONR 复位、自复位、单脉冲。含
+      100 ms 必须每扫描执行一次的硬判据与 A3 口径取舍（取 p437）。
+  _group: G6
+  cluster: 9 程序指令 > 9.17 定时器 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c039-subroutine-interface-hidden-failures
+  title: 设计子例程接口并规避同周期多次调用与累加器共享风险
+  one_liner: 按深度 8/4、参数 16 个与 IN→IN_OUT→OUT 次序定义子例程接口，并堵住三条隐蔽失效路径——同周期重复调用的边沿/定时器/计数器、累加器不保存不恢复、参数不做类型转换
+  importance: high
+  intents:
+  - 子例程最多能套几层
+  - 中断里调用子例程限制是多少
+  - 子例程参数怎么定义传几个
+  - 传了浮点进去算出巨大整数
+  - 通用子例程被多处调用后计数不对
+  keywords:
+  - 子例程
+  - SBR
+  - CALL
+  - CRET
+  - 嵌套深度
+  - 调用参数
+  - IN_OUT
+  - TEMP
+  - 局部存储器 L
+  - 累加器 AC
+  - 间接地址指针
+  - 字符串参数
+  source_units:
+  - T03-PR-01
+  - T03-PR-02
+  - T03-PR-03
+  - T03-CE-01
+  - T03-CE-02
+  - T03-CE-03
+  - T03-CE-04
+  - T03-CS-01
+  - T03-CS-02
+  pages:
+  - p447
+  - p448
+  - p449
+  - p450
+  - p451
+  - p452
+  - p453
+  applicability: 全书通用（所有 CPU 型号/固件，本节无型号或固件分叉）；只有子例程可用 IN/IN_OUT/OUT 调用参数，主例程与中断例程只能分配 TEMP；主程序（含子例程调子例程）最大嵌套深度
+    8、中断例程中可嵌套深度 4；一个子例程最多传 16 个参数、SBR_n 常数范围 0-127、局部符号名最多 23 字符；*AC 只允许 AC1/AC2/AC3，用指针读/写时字节偏移必须在 30 到 999 之间；L
+    区为局部暂存、跨扫描不保持
+  card: cards/c039-subroutine-interface-hidden-failures.md
+  also_read:
+  - capability_id: c007a-modbus-rtu-master-slave-setup-and-error-triage
+    relation: A2 显式区分
+  - capability_id: c011-uss-drive-polling-and-params
+    relation: A2 显式区分
+  - capability_id: c012-v90pn-pos-speed-para-setup
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c034a-scan-time-watchdog-closure
+    relation: A2 显式区分
+  - capability_id: c034b-scr-structure-and-sbit-ownership
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为调用点数量与层级+参数表，分支为深度上限/重复调用/类型对齐/指针偏移多道可判闸门，完成标准为下载成功+L 地址手算一致+AC 未被改写+ENO 链无 0006H/0008H，失败有转存与拆分回退），但规则属
+      S7-200 SMART 子例程机制，不可独立复用，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 我写了个子例程做边沿检测，主程序和中断里都调它，偶尔漏检一次，为什么？
+    expect: 必须引用书中禁令——在同一周期内多次调用子例程时不应使用上升沿、下降沿、定时器和计数器指令，机理是这些指令依赖上一次执行的状态记忆、检测条件被本周期前一次执行覆盖；处置口径为每次调用用独立边沿标志（独立
+      M 位）与独立 T/C 编号，或拆成不同子例程
+  - kind: task
+    prompt: 子例程里用 AC1 做间接寻址，回来后主程序算出来的值全乱了，但没有任何报错
+    expect: 必须点明子例程和调用例程共用累加器且系统不执行保存或恢复，故 AC0-AC3 中间值可被子例程改写且不报错；处置为调用前把 AC 中的值转存到 V/M 区、调用后取回；并顺带核查参数类型不匹配同样不报错（系统不对输入或输出参数自动执行数据类型转换）
+  - kind: task
+    prompt: 在主程序里套了 9 层子例程调用，后面几条指令就是不执行，怎么定位？
+    expect: 必须给出主程序最大嵌套深度 8（中断例程 4），超限触发 CALL 的 ENO=0 与错误码 0008H，并强调该项受影响的 SM 位为无——不能靠读 SM 字节定位，只能在 ENO 链或在线调试中观察，配合结构审查（层数与指针偏移
+      30-999）
+  frontmatter:
+    name: c039-subroutine-interface-hidden-failures
+    description: 在设计或审查可复用子例程（初始化、工具函数、协议库封装）、或出现同周期多次调用后结果不可预期、调用方累加器异常、参数类型不符而不报错时触发；先核调用点数量与所在层级的深度预算，再逐项核查接口表与
+      L 地址手算
+  _group: G4
+  cluster: 9 程序指令 > 9.18 子例程 > 9.18.1 CALL（子例程）和 RET（有条件返回）
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c042a-get-put-ethernet-table-polling
+  title: 建 16 字节表轮询 GET/PUT 交换数据并按状态位与错误码收口
+  one_liner: 按偏移 0/1-4/5-6/7-10/11/12-15 建表、首次扫描 FILL 清零、用 LDN SM0.1+非错误+非激活互锁发起，轮询完成位并译码错误 1-5
+  importance: high
+  intents:
+  - 两台 SMART 用 GET/PUT 传数据，表该怎么填
+  - GET 一直不回来，状态位怎么判
+  - 错误码 1/2/4/5 分别是什么意思
+  - 最多能同时用几条 GET/PUT、几个 IP
+  - 程序里用 SET_ADDR/SIP_ADDR 改地址改不动
+  keywords:
+  - GET PUT 以太网
+  - 16 字节表 偏移
+  - 状态字节 D A E
+  - 错误码 1 2 3 4 5
+  - 222 字节 212 字节
+  - 16 条激活 8 个连接
+  - FILL 清零
+  - LDN SM0.1 互锁
+  - 最长未激活 回收连接
+  - GPA SPA 站地址
+  - GIP SIP_ADDR 十六进制
+  - IP 地址数据固定
+  source_units:
+  - T02-FW-12
+  - T02-PR-11
+  - T02-CS-72
+  - T02-PR-18
+  pages:
+  - p244
+  - p245
+  - p246
+  - p247
+  - p248
+  - p249
+  - p250
+  - p251
+  - p263
+  - p264
+  - p265
+  - p266
+  - p268
+  applicability: 带以太网 CPU；CR20s/CR30s/CR40s/CR60s 无以太网端口、不支持所有以太网通信功能（本卡不适用）；两端均为 S7-200 SMART，远程区只能是 I/Q/M/V；SPA/GPA
+    前提为端口 0 集成 RS485、端口 1 需 CM01 信号板（CRs 无信号板）；GIP/SIP 仅带以太网 CPU；SET_ADDR 与 SIP_ADDR 不允许在中断例程中执行；SIP_ADDR 生效前提是先取消勾选系统块中"IP
+    地址数据固定为下面的值，不能通过其它方式更改"
+  card: cards/c042a-get-put-ethernet-table-polling.md
+  also_read:
+  - capability_id: c004a-em-dp01-dp-slave-buffer-mapping
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c042b-ouc-tcp-udp-connection-rules
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=两端型号固件/远程 IP 与区/字节数与方向；分支=型号门、限额预算、错误码 1-5 语义分流、站地址与 IP 的持久性差异；完成标准=D=1 且 E=0 且错误码 0+两侧同视一个地址比对+不出现错误码
+      2；失败有回退入口）；但跨子网表述冲突（判 needs-review）与状态位位号在手册内两处互换 → 采取同子网设计与在线定格位号的保守口径，路由入口
+  tests:
+  - kind: reachable
+    prompt: GET 报错误码 4 是什么意思，怎么定位
+    expect: 错误码 4=远程 CPU 返回错误（请求或发送数据过多、STOP 模式下不允许对 Q 存储器执行写入操作、存储区处于写保护 SDB）；先查远程 CPU 的运行模式与写保护组态，而不是改本地表；并区分码
+      1（表中非法参数）、码 2（激活指令过多，上限 16）、码 3/5（无可用连接）
+  - kind: task
+    prompt: 有 10 个远程 IP、每个要读 3 字节再写 2 字节，GET/PUT 怎么写才不排队出错？另外用 SIP_ADDR 改 IP 改不动
+    expect: 给设计口径——同时激活的 GET+PUT 合计上限 16 条、同时保持的以太网连接上限 8 个且连到同一远程 IP 的所有请求共用一条连接顺序执行，第 9 个 IP 会挤掉最长未激活的连接；10 个
+      IP 须合并/轮换或换方案；每条请求用 LDN SM0.1+非错误位+非激活位互锁、首次扫描 FILL 清表；GET 单条 ≤222、PUT ≤212 字节；SIP_ADDR 改不动须先取消系统块以太网端口"IP
+      地址数据固定为下面的值，不能通过其它方式更改"的勾选，且输入按每个八位字节当十六进制给值（GIP_ADDR 显示为字符串形式），执行后 IP/掩码/网关写入永久性存储器，SET_ADDR 改的站地址则不永久保存
+  frontmatter:
+    name: c042a-get-put-ethernet-table-polling
+    description: 在两台 S7-200 SMART 之间用以太网 GET/PUT 交换 I/Q/M/V 数据，或要用 GPA/SPA/GIP/SIP_ADDR 读写端口站地址与 IP 时使用（带以太网口 CPU；CR20s/CR30s/CR40s/CR60s
+      无以太网不适用）——触发=16 字节表偏移与清零、状态位与错误码 1-5、16 条激活与 8 连接上限、222/212 字节长度、SET_ADDR 不永久保存、SIP_ADDR 改不动；不含自由端口 XMT/RCV
+      控制字节（已判 needs-review）、不承诺跨子网 GET/PUT
+  _group: G5
+  cluster: 9 程序指令 > 9.3 通信 > 9.3.1 GET 和 PUT（以太网）
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c042b-ouc-tcp-udp-connection-rules
+  title: 用 OUC 建立 TCP/UDP/ISO-on-TCP 链路并守住消息边界与重连责任
+  one_liner: TCON/TSEND/TRECV/TDCON 用上升沿发起、激活期间表参数不得变、按 D/A/E+错误码收口，TCP 每条消息一次 TRECV、缓冲区按最长消息分配、断线后必须自己重连
+  importance: high
+  intents:
+  - SMART 用 TCP 跟第三方设备通信，指令顺序怎么排
+  - 断网恢复后为什么不再通信，会自动重连吗
+  - TSEND 为什么发了一遍又发一遍
+  - TRECV 一次收到 80 字节，本来是 4 条 20 字节
+  - 接收缓冲区给小了点，数据去哪了
+  keywords:
+  - OUC 开放式用户通信
+  - TCON TSEND TRECV TDCON
+  - TCP 流 消息边界
+  - ISO-on-TCP UDP
+  - 不会自动重连
+  - REQ 上升沿 重复发送
+  - 表参数保持不变
+  - 1024 字节
+  - 连接 ID 0-65534
+  - 错误码 5 8 13 15 16 17 25
+  - UDP 只允许被动
+  - 缓冲区过小 丢弃字节
+  source_units:
+  - T02-FW-20
+  - T02-PR-19
+  - T02-CE-21
+  pages:
+  - p267
+  - p268
+  - p269
+  - p270
+  - p271
+  - p272
+  - p273
+  - p275
+  - p276
+  - p277
+  - p278
+  - p279
+  applicability: 带以太网 CPU（按阶段 1.5 字段修正口径：CR20s/CR30s/CR40s/CR60s 不支持以太网功能；CR40/CR60 支持 OUC）；指令族为 TCON/TSEND/TRECV/TDCON
+    四条，OUC 库指令（p613）与端口/TSAP 资源上限（p482）在本卡外；UDP 只允许被动连接、TCON 表中远程 IP 设 0.0.0.0 且远程端口设 0、每条发送在 TSEND 表中给远程 IP/端口；跨子网按
+    OUC 段口径（支持路由，被动连接例外）
+  card: cards/c042b-ouc-tcp-udp-connection-rules.md
+  also_read:
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c042a-get-put-ethernet-table-polling
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=有无以太网口/角色/协议/对端是否有消息边界/最长消息；分支=协议选型、REQ 边沿、表不变性、错误码族分诊；完成标准=D=1 且 E=0 且错误码=0+条数守恒+断开后能重建+无错误
+      25；失败有回退入口）；但"哪条指令产生哪个码"的 X 标记列文本层不可复原、码 14/31 无对应说明、重连间隔书中未给 → 不猜，路由入口
+  tests:
+  - kind: reachable
+    prompt: TCP 通信断了又接上网线，SMART 为什么不自己重连
+    expect: 属设计行为——连接断开后 S7-200 SMART 不会自动重连（主动/被动皆如此），程序必须自己再执行 TCON；并按错误码判定（13=伙伴拒绝或主动断开、15=连接因不一致断开须断开重连纠正、8=连接从未创建或已被
+      TDCON 终止）
+  - kind: task
+    prompt: 对端一次发 4 条 20 字节，我这边的 TRECV 收到一条 80 字节，另外缓冲区只给了 16 字节会怎样
+    expect: 两个边界一起修——TCP 是流协议、划分消息是程序的责任，必须每发一条就调用一次 TRECV（要逐条边界可改用 ISO-on-TCP 或 UDP，二者才保证逐条划分并单独存放等待取）；接收缓冲区必须按可能的最长消息分配，字节数超出表中数据长度时
+      TRECV 只复制允许的最多字节数并放弃其它字节、返回错误码 25（接收缓冲区过小），即数据静默缺失
+  frontmatter:
+    name: c042b-ouc-tcp-udp-connection-rules
+    description: 用 OUC（TCON/TSEND/TRECV/TDCON）经以太网与第三方设备或另一台 SMART 做自定义 TCP/UDP/ISO-on-TCP 通信时使用（带以太网口 CPU；CR20s/CR30s/CR40s/CR60s
+      不支持、CR40/CR60 支持）——触发=连接建立与状态位轮询、REQ 上升沿与重复发送、激活期间表参数变化、1024 字节单条上限、连接 ID 0-65534、UDP 只能被动、TCP 消息合并、缓冲区过小丢字节、断线不自动重连与错误码分诊；不含
+      OUC 库指令、不含端口/TSAP 资源上限、不含 TSAP 字符格式
+  _group: G5
+  cluster: 9 程序指令 > 9.3 通信 > 9.3.1 GET 和 PUT（以太网）
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c043-nonfatal-error-eno-sm-gerr
+  title: 捕获并译码非致命运行时错误并识别静默失败
+  one_liner: 按编译期范围错误、运行期非致命、取值被钳位或填充的三级分诊，用 ENO → 受影响的 SM 位 → GERR 取 ECODE 并在同一扫描内搬存归零，同时排查比较与转换类的静默失效
+  importance: high
+  intents:
+  - 程序在跑但结果不对 CPU 也没故障
+  - 怎么读到具体错误代码
+  - HMI 显示空白或假 0
+  - ENO 为 0 是不是停机
+  - 数值转换没报错但值不动
+  keywords:
+  - 非致命错误
+  - ENO
+  - GET_ERROR
+  - GERR
+  - ECODE
+  - SM4.3
+  - SM1.1
+  - 0091H
+  - 空格填充
+  - 输出不受影响
+  - 钳位
+  - 编译期范围错误
+  source_units:
+  - T02-FW-01
+  - T02-CE-07
+  pages:
+  - p281
+  - p282
+  - p283
+  - p285
+  - p286
+  - p289
+  - p290
+  - p292
+  - p297
+  - p299
+  - p300
+  - p338
+  - p342
+  - p350
+  - p351
+  - p366
+  - p382
+  - p402
+  - p417
+  - p421
+  - p429
+  - p1028
+  - p1029
+  - p1030
+  applicability: 全书通用（S7-200 SMART 全系，STEP 7-Micro/WIN SMART V2.8），CR/CRs 亦适用；前提是 CPU 处于 RUN 且程序在扫描、程序中已预留非 SMB
+    区的 ECODE 搬存单元；ENO=0 只代表非致命错误（CPU 不停机、能流置 OFF 向下游传播）；SMB0-SMB29 为只读区，不可由程序复位 SM 错误位；完整错误代码与 SM 标志映射在 p1028-p1030（本卡只给类别区间不引用单元格）
+  card: cards/c043-nonfatal-error-eno-sm-gerr.md
+  also_read:
+  - capability_id: c025b-scan-model-structure-constraints
+    relation: A2 显式区分
+  - capability_id: c034a-scan-time-watchdog-closure
+    relation: A2 显式区分
+  - capability_id: c037-table-instruction-discipline
+    relation: A2 显式区分
+  - capability_id: c039-subroutine-interface-hidden-failures
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058a-sm-rw-attribute-legacy-migration
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为可疑指令段与在线 RUN 状态，分支为三级分诊与静默失败清单，完成标准为 ECODE 被搬存并译码归零，失败有"本就无 SM 位/属钳位档/属致命错误"的分流入口），但代码体系与
+      GERR 机制为本手册专有，故只进路由入口；与 C057 的合并建议留待阶段 3 去重
+  tests:
+  - kind: reachable
+    prompt: 程序下载后运行结果不对，但 CPU 没报故障，怎么找出是哪一步出错？
+    expect: 必须给三段闭环——先看 ENO（ENO=0 为非致命、CPU 继续扫描），再按该指令页"受影响的 SM 位"读 SM1.x/SM4.3，SM4.3=1 时执行 GERR 取 ECODE 并立刻在同一扫描内把
+      ECODE 搬存到另一单元（下一扫描即变回 0），最后按 p1028-p1030 译码
+  - kind: task
+    prompt: 把模拟量转换后送 HMI，显示一片空白，程序也没报错
+    expect: 必须识别静默失败档——ITA/DTA/RTA 等在 nnn>5 或输出缓冲区太小时用 ASCII 空格填充且不报错（只有 ssss<3 或小于所需字符数才报 0091H），处置为放大缓冲区并做 trim；同时提示溢出时输出不受影响（保留旧值）、SM1.1=1
+      时 SM1.0/SM1.2 无效
+  - kind: task
+    prompt: 我改了 PID 回路表起始地址为 VD2000 就编译不过了，是软件问题吗？
+    expect: 必须区分编译期档——指令中指定的回路表起始地址或 PID 回路编号操作数超出范围时 CPU 生成编译错误（范围错误）、编译失败，属常量写错在编译阶段即暴露，与运行期 0091H 和取值被钳位三档不可混判
+  frontmatter:
+    name: c043-nonfatal-error-eno-sm-gerr
+    description: 当程序运行结果不对但 CPU 未停机、怀疑某条指令操作数或缓冲区有问题、或数值显示出现空白与假 0 时触发；按编译期/运行期非致命/钳位填充三级分诊，执行 ENO→SM 位→GERR 取码并同扫描搬存，再回原手册译码归零
+  _group: G4
+  cluster: 9 程序指令 > 9.4 比较 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c044-conversion-chain-buffer-format-and-scaling-validation
+  title: 选型并校验数值↔ASCII/STRING 转换链的缓冲区、格式与量程变换
+  one_liner: 先按目标形态选指令、再按指令定固定缓冲区字节数（ITA 8/DTA 12/RTS 3-15…、实数比小数位多 3 字节），把科学计数法不转换且不报错、SM1.1 时输出保持旧值、SITR/SRTI
+    的 ISH>ISL·OSH>OSL·IN∈[ISL,ISH] 三条 0X0090 判据做成必检步骤
+  importance: high
+  intents:
+  - 把接收的文本流转成实数为什么小了一百万倍还不报警
+  - ITA/RTA 的缓冲区要留几个字节
+  - 转换指令执行后怎么知道结果可不可信
+  - 模拟量 0-27648 怎么换算成工程量
+  - FMT 参数该怎么填
+  - HMI 上显示一串空格或假的 0
+  - BCD 仪表数据怎么转整数
+  keywords:
+  - 标准转换指令
+  - 9.5
+  - ATH
+  - HTA
+  - ITA
+  - DTA
+  - RTA
+  - ITS
+  - DTS
+  - RTS
+  - STI
+  - STD
+  - STR
+  - INDX
+  - 科学记数法 指数形式
+  - 1.234E6
+  - SM1.0 SM1.1 SM1.2 SM1.3 SM1.6 SM1.7
+  - 输出缓冲区 8 字节 12 字节 3-15
+  - 多 3 个字节
+  - 7 位有效数字
+  - FMT 16#0B 16#A3
+  - nnn 0 到 5
+  - 0091H 009BH
+  - ITB 0 到 255
+  - BCDI IBCD 0-9999 IN OUT 同址
+  - SITR SRTR SRTI
+  - 0X0090 ISH ISL OSH OSL
+  - AQW 不接受常数
+  source_units:
+  - T02-FW-25
+  - T02-CE-27
+  - T02-FW-05
+  - T02-PR-28
+  - T02-PR-24
+  - T02-CS-75
+  pages:
+  - p285
+  - p286
+  - p287
+  - p288
+  - p289
+  - p290
+  - p291
+  - p293
+  - p294
+  - p295
+  - p296
+  - p297
+  - p298
+  - p299
+  - p300
+  - p302
+  - p303
+  - p304
+  - p305
+  applicability: 9.5 转换指令族全书通用、不随 CPU 型号/固件分档；SM1.x 必须紧随产生它的指令读取（同类指令会改写这些位，SM1.x 是否只读与中断进出时的保存在切片外未给）；STL 下 BCDI/IBCD
+    的 IN 与 OUT 必须同址；SITR 的 IN 可为 AIW、SRTI 的 OUT 可为 AQW 但不接受 Constant；有效 ASCII 输入为 0-9（30H-39H）与大写 A-F（41H-46H）；本卡不给
+    FMT 位序（p290-p298 为乱码图形，A5），只允许使用书中示例常数 ITA 16#0B、RTA 16#A3 或回原手册核对位序；被剔除条目 T02-PR-02（操作数总表）与 T02-PR-26（FMT 编码与
+    nnn>5 行为）不入卡
+  card: cards/c044-conversion-chain-buffer-format-and-scaling-validation.md
+  also_read:
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=来源形态与目标形态、可用缓冲区地址、量程参数；分支=目标形态→指令族→固定字节数、INDX 与 E/e 剔除、SM1.1 优先于 SM1.0/SM1.2、三判据裁定
+      0X0090；完成标准=书中算例 350/500/100/100.0/0.0→62.5 可复现 + SM1.1/1.6/1.7 归零 + 无空格填充假 0）；但 FMT 位序与 nnn>5 行为、SEG 七段映射、各指令操作数合法集合均在
+      A5/A3 范围 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 从仪表收到字符串“1.234E6”，用 STR 转成实数得 1.234，是不是指令坏了？
+    expect: 不是——子字符串转换为实数的指令不会转换以科学记数法或指数形式表示实数的字符串，且不产生溢出错误 SM1.1：转换在遇到 E 之前的实数处终止，"1.234E6" 得 1.234 而“不会出现错误”；处置是解析前剔除
+      E/e 或整条拒收，并在转换后读 SM1.1（无有效值时置 SM1.1 且 OUT 保留旧值）
+  - kind: task
+    prompt: 我用 SITR 把 AIW16 换算成工程量，ISH=100、ISL=500 这样填对吗？另外 ITA 的缓冲区我该给几个字节？
+    expect: 不对——0X0090 无效参数的判据是 (ISH ≤ ISL) 或 (OSH ≤ OSL) 或 IN 超出范围 [ISL、ISH]，上下限必须严格递增，应为 ISL=100、ISH=500（书中算例
+      IN=350、ISH=500、ISL=100、OSH=100.0、OSL=0.0 → OUT=62.5）；ITA 的输出缓冲区大小始终为 8 个字节（DTA 12 个字节、RTA 3-15 由缓冲区大小字段决定，实数输出缓冲/字符串须比小数位数至少多
+      3 个字节），且小数位 nnn 一律取 0-5（>5 书内口径不一致，本卡禁用该档）
+  frontmatter:
+    name: c044-conversion-chain-buffer-format-and-scaling-validation
+    description: 在 S7-200 SMART 程序里做数值↔ASCII/STRING 转换、格式化显示、文本流解析或模拟量量程变换时使用。触发条件=出现“转出来小了一百万倍”“缓冲区要几字节”“ITA/RTA
+      的 FMT 怎么填”“转换后怎么知道结果可信”“SM1.1/SM1.6/SM1.7 何时读”“SITR/SRTI 报 0X0090”“HMI 出现空格或假 0”。不覆盖 ENO→GERR/ECODE 的完整排障链（c043）与
+      FMT 位序（书内 A5 不可复原）。
+  _group: G2
+  cluster: 9 程序指令 > 9.5 转换 > 9.5.1 标准转换指令
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c045a-high-speed-counter-init
+  title: 初始化高速计数器（HDEF 一次定终身 / 输入冲突 / 滤波瓶颈 / 测频档）
+  one_liner: 按 S/C 型号与点数选可用 HSC 与模式，在 HDEF 前设好复位电平与 1X/4X，按六步初始化并先解决输入滤波这个速率瓶颈
+  importance: high
+  intents:
+  - 接编码器计数怎么写程序
+  - HSC 模式改不了 / 第二次 HDEF 报错
+  - 计数速率上不去只有几十赫兹
+  - 高速丢脉冲
+  - 用 HSC 测频率/转速
+  - 当前值改了没反应
+  keywords:
+  - 高速计数器
+  - HSC
+  - HDEF
+  - 控制字节 SMB37
+  - 16#F8
+  - SMB195
+  - SMD38
+  - HC0
+  - 中断事件 12 27 28
+  - 输入滤波 6.4 ms
+  - 78 Hz
+  - 000AH
+  source_units:
+  - T02-FW-35
+  - T02-FW-38
+  - T02-CE-36
+  - T02-CE-39
+  - T02-CS-73
+  - T02-PR-37
+  - T02-PR-33
+  - T02-PR-34
+  pages:
+  - p310
+  - p311
+  - p312
+  - p313
+  - p314
+  - p315
+  - p316
+  - p317
+  - p318
+  - p320
+  - p323
+  - p324
+  - p325
+  - p326
+  - p327
+  - p328
+  - p333
+  - p334
+  - p336
+  - p337
+  applicability: 带 HSC 的 CPU；S 型号 6 个 HSC、C 型号（CR20s/CR30s/CR40s/CR60s）4 个；频率档按 SR30/ST30 与 SR60/ST60 再分档，书中"S 型号"定义脚注文本层缺失不得推断点数范围；HSC
+    输入必须是 CPU 集成输入，信号板与扩展模块输入不可用；CRs 无以太网口、不支持扩展模块与信号板，固件 V2.4+ 不适用 CR/CRs；HSC1/HSC3 只支持模式 0
+  card: cards/c045a-high-speed-counter-init.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——初始化次序、控制字节与滤波口径均为 S7-200 SMART 专有条文，跨产品不可复用，只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 我在程序里又执行了一次 HDEF 0,9 想把模式从 12 改成 9，运行起来了但计数方式还是老样子，为什么？
+    expect: 必须给出"进入 RUN 后每台 HSC 只能执行一次 HDEF，第二次报运行时错误 000AH 且不改变首次设置的计数方式；要改必须先把 CPU 设为 STOP"
+  - kind: task
+    prompt: 编码器 5 kHz 接在 I0.0 上做加计数，程序按手册写了 HDEF/HSC，可当前值几乎不动，只有几十次每秒
+    expect: 必须指出默认输入滤波 6.4 ms 把最大计数速率限定为 78 Hz，需在系统块把该 HSC 用到的时钟/方向/复位输入滤波档一并改小并下载，再按 p313-315 取数核对档位上限，同时提醒高频要屏蔽电缆
+      ≤50 m 与集电极开路加下拉电阻
+  frontmatter:
+    name: c045a-high-speed-counter-init
+    description: 触发于编写或核对高速计数器/频率测量程序、HDEF 不生效或报错、计数速率达不到预期、输入点冲突；先按 S/C 型号与点数判可用 HSC 与模式，再走"首次扫描→前置控制位→HDEF→装 SMD→ATCH→ENI→HSC"链，控制字节位图与
+      SMB195-206 映射一律回 p325-326 取数
+  _group: G1
+  cluster: 9 程序指令 > 9.6 计数器 > 9.6.1 计数器指令
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c018a-motion-axis-config-download-verify
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c045b-counter-number-and-retention
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+- capability_id: c045b-counter-number-and-retention
+  title: 普通计数器（C0-C255）的编号独占与保持性口径
+  one_liner: 给 CTU/CTD/CTUD 分配不冲突的编号，并按"位接通条件、32767 上限/环绕、位不保持"三条口径校验计数逻辑与掉电延续
+  importance: medium
+  intents:
+  - 两个地方都用了 C5 结果计数被清零
+  - 计数器断电后数值还在不在
+  - CTU 数到 32767 就不动了
+  - 计数器位什么时候接通
+  - 想知道哪个计数器编号还空着
+  keywords:
+  - CTU
+  - CTD
+  - CTUD
+  - 计数器编号
+  - C0-C255
+  - 当前值
+  - 计数器位
+  - 复位
+  - 32767
+  - 环绕
+  - 保持范围
+  - STL 栈层级
+  source_units:
+  - T02-PR-29
+  pages:
+  - p306
+  - p307
+  - p308
+  - p161
+  applicability: 全书通用，操作数为常数 C0 到 C255；当前值可选择保持而计数器位不能选择保持，保持范围须回 p161〈组态保持范围〉按实际机型组态；CR20s/CR30s/CR40s/CR60s 无以太网口、不支持扩展模块与信号板、不适用固件
+    V2.4+，不得按 SR/ST 的保持区容量推断
+  card: cards/c045b-counter-number-and-retention.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——编号/保持口径是本手册 9.6.1 的条文，跨产品无通用性；判定允许薄卡独立存在，由 router 与 c045a 一起调度
+  tests:
+  - kind: reachable
+    prompt: 我的程序里 CTU C5 和 CTUD C5 都在用，结果加到一半数值突然被清零，怎么回事？
+    expect: 必须给出"每个计数器只有一个当前值，同一编号不得分配给多个计数器；相同编号的 CTU/CTUD 访问同一个当前值，复位该编号会同时位复位+当前值设零"
+  - kind: task
+    prompt: 掉电重启后计数器位是 0，能不能据此认为计数也是 0？
+    expect: 必须回答不能——上电/首次扫描位关断且计数器位不能选择保持，当前值是否保留取决于 p161 组态保持范围，须以当前值判断而不是位判断
+  frontmatter:
+    name: c045b-counter-number-and-retention
+    description: 触发于分配/复核 C0-C255 计数器编号、排查计数值被意外清零、判断掉电后计数是否延续、把图形计数器逻辑改写为 STL；不覆盖指令操作数表（文本层残缺）与保持范围数值（回 p161 取数）
+  _group: G1
+  cluster: 9 程序指令 > 9.6 计数器 > 9.6.1 计数器指令
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+  also_read:
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+- capability_id: c046a-pto-pwm-enable-status
+  title: 按 CPU 型号启用/接管/判读 PTO/PWM 输出
+  one_liner: 按型号定通道、过程映像置 0、控制字节更新位、状态位判读与手动清零
+  importance: high
+  intents:
+  - PLS 输出点强制没反应是不是坏了
+  - 我的 CPU 有几个 PTO/PWM 通道
+  - PWM 改频率档怎么改不生效
+  - PLS 不动作/参数没更新查哪
+  keywords:
+  - PLS
+  - PTO
+  - PWM
+  - Q0.0 Q0.1 Q0.3 Q0.2
+  - 控制字节 SMB67
+  - 更新位
+  - 强制无效
+  - 时基 001BH
+  - 使能位
+  - 管道溢出位
+  - ST60
+  - CRs 不支持
+  source_units:
+  - T02-PR-40
+  - T02-PR-41
+  - T02-CE-44
+  - T02-CE-46
+  - T02-PR-45
+  pages:
+  - p338
+  - p339
+  - p340
+  - p341
+  - p342
+  - p343
+  - p344
+  - p345
+  applicability: PLS 仅可用于 SR20/ST20（2 通道 Q0.0、Q0.1）、SR30/ST30、SR40/ST40、SR60（3 通道 Q0.0、Q0.1、Q0.3）、ST60（4 通道 +Q0.2）；CR/CRs
+    未列入即不可用；已组态为运动用途的点不能再用 PLS（0017H）；bit6 模式位 0=PWM、1=PTO 按本书口径（可能与早期产品相反，A6）
+  card: cards/c046a-pto-pwm-enable-status.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c018a-motion-axis-config-download-verify
+    relation: A2 显式区分
+  - capability_id: c046b-pto-envelope-table-compute
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 型号-通道映射与接管/状态位口径为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: ST30 上 PTO 输出点强制数值波形不变，是不是坏了
+    expect: PTO/PWM 激活后生成器直接驱动输出、波形不受过程映像/强制/立即输出影响，不是硬件故障
+  - kind: task
+    prompt: 启用 PTO 前该做哪些设置、怎么判完成
+    expect: 该点过程映像先置 0、最低负载≥额定 10%、装载 SMW/SMD 同时置更新位、禁用写使能位=0 再执行 PLS；完成=实测波形对、bit7 空闲置 1、无 0005/000D/000E/0017/001B/0090/0091
+  frontmatter:
+    name: c046a-pto-pwm-enable-status
+    description: PTO/PWM 启用/接管/状态判读；触发=强制无效、通道数确认、时基改不动、PLS 不动作
+  _group: G3
+  cluster: 9 程序指令 > 9.7 脉冲输出 > 9.7.1 脉冲输出指令 (PLS)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c046b-pto-envelope-table-compute
+  title: 计算并核验多段 PTO 包络表
+  one_liner: 按 12 字节/段布局排表、用 Ts/As 公式定段值、校验段持续>500µs 与截断误差
+  importance: high
+  intents:
+  - 多段 PTO 包络表怎么在 V 区排
+  - 加减速段的脉冲数和时长怎么算
+  - 包络跑着突然停了
+  - 实际最高频率达不到设定值
+  keywords:
+  - 包络表
+  - 多段 PTO
+  - SM67.5
+  - 12 字节/段
+  - 起始频率 结束频率 脉冲计数
+  - SMW168
+  - SMB166
+  - 段持续 500 微秒
+  - 截断误差
+  - VB500 算例
+  source_units:
+  - T02-CS-74
+  - T02-FW-43
+  - T02-PR-42
+  pages:
+  - p341
+  - p345
+  - p347
+  - p348
+  - p349
+  applicability: 多段 PTO；控制字节 SM67.5=1；包络表放任意适用 V 存储器区、偏移 0 为段数（1-255）、每段 12 字节；频率取整数 Hz、段持续须 >500µs；表越出 V 区或段数 0
+    → 非致命错误无输出
+  card: cards/c046b-pto-envelope-table-compute.md
+  also_read:
+  - capability_id: c018a-motion-axis-config-download-verify
+    relation: A2 显式区分
+  - capability_id: c046a-pto-pwm-enable-status
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 包络表布局与算式为本书专属 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 多段 PTO 跑一半停了，没报错也没输出
+    expect: 段持续时间≤500µs→CPU 来不及算下一段→置管道下溢位并终止；或表越出 V 区/段数 0→非致命错误无输出
+  - kind: task
+    prompt: 起停 2kHz、最大 10kHz、共 4000 脉冲做三段包络，给表并核验
+    expect: VB500=3、段 1/5/9… 每段起始/结束/脉冲（书例 2000/10000/200、10000/10000/3400、10000/2000/400）；各段和=4000、每段持续>500µs、实测达结束频率否则调结束频率补偿
+  frontmatter:
+    name: c046b-pto-envelope-table-compute
+    description: 多段 PTO 包络表设计与核验；触发=排包络表、算加减速段值、突然终止、实测频率偏差
+  _group: G3
+  cluster: 9 程序指令 > 9.7 脉冲输出 > 9.7.1 脉冲输出指令 (PLS)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c047-math-status-bits-stl-verification
+  title: 在采信数学结果前核验状态位与 STL 操作数语义
+  one_liner: 用"先读 SM1.3 再读 SM1.1"的采信判据、STL 累加式（OUT−IN1、OUT/IN1）语义与数组/滤波参数边界，判断运算结果能不能拿去做条件
+  importance: high
+  intents:
+  - 除法算出来的结果不对是不是除零了
+  - SM1.0 能不能当"结果为 0"用
+  - STL 写的减法符号反了
+  - MINMAX/SORT/AVG 报无效参数 0X0090
+  - 低通滤波器没生效 Coef 设 0
+  - 同一个 LPF 编号两处用行不行
+  keywords:
+  - SM1.1
+  - SM1.3
+  - 溢出
+  - 除零
+  - ENO
+  - STL
+  - OUT 兼作输入
+  - MUL DIV 高低字
+  - MINMAXI SORTI AVGB
+  - LPF
+  - 0X0090 0X0006
+  - 数组索引 0 基
+  source_units:
+  - T02-PR-06
+  - T02-PR-47
+  - T02-PR-48
+  pages:
+  - p350
+  - p351
+  - p353
+  - p355
+  - p356
+  - p357
+  - p360
+  - p361
+  - p363
+  - p364
+  - p365
+  - p366
+  - p367
+  - p397
+  - p398
+  - p399
+  applicability: 状态位与 STL 语义全书通用；MINMAX*/SORT*/AVG*/RAND*/LPF 按 V2.8 版本相关处理（书中本切片未标版本归属，须回 1.2 与指令页核对）；LPF 共 64
+    个、N∈[0,63]、Coef∈[0,1) 且同一编号不得两处同时使用；CR20s/CR30s/CR40s/CR60s 无以太网口、不支持扩展模块与信号板、不适用固件 V2.4+，不得假定其具备高版本指令集与模拟量扩展通道
+  card: cards/c047-math-status-bits-stl-verification.md
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据——判据绑定 S7-200 SMART 的 SM1.x 语义与 STL 两操作数形式，脱离本手册不可复用
+  tests:
+  - kind: reachable
+    prompt: 我做整数除法，之后看 SM1.0 是 0 就认为结果不是 0，这样判断对吗？
+    expect: 必须回答不对——SM1.3（除数为零）置位时其它数学状态位保持不变、沿用上一次结果，不能凭 SM1.0 判"结果为 0"；须先读 SM1.3 再读 SM1.1，两者皆 0 才可信
+  - kind: task
+    prompt: 把 LAD 的 SUB_W（OUT=IN1-IN2）改写成 STL 后符号反了，还有 DIV 的余数我该读哪个字？
+    expect: 必须给出 STL 是 OUT−IN1=OUT（与 LAD 的 IN1−IN2 顺序不同）与 OUT/IN1=OUT，并说明 MUL/DIV 用 32 位 OUT 的低字充当第二输入、DIV 结果为高字余数+低字商
+  frontmatter:
+    name: c047-math-status-bits-stl-verification
+    description: 触发于用运算结果做判据之前、除零或溢出排查、LAD↔STL 改写（尤其减/除/双整数乘除/递增递减）、数组统计与排序参数报无效参数、低通滤波器参数与编号分配；不覆盖指令操作数表与 LPF 截止频率换算
+  _group: G1
+  cluster: 9 程序指令 > 9.8 数学 (零散合并)
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+  also_read:
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+- capability_id: c048-pid-looptable-bumpless-transfer
+  title: 手写 PID 回路表并实现手动↔自动无扰动切换
+  one_liner: 按 80 字节回路与 0.0-1.0 标定自建输入输出限幅校验，用能流 0→1 检测执行 SPn=PVn、PVn-1=PVn、MX=Mn 三步，并守住首投历史位默认置位与回路编号独占两条易漏闸门
+  importance: high
+  intents:
+  - PID 输出跳变或发散
+  - 切到自动瞬间输出打阶跃
+  - 手工填 PID 回路表各偏移
+  - 只要 PI 怎么设参数
+  - 多个回路能不能共用编号
+  keywords:
+  - PID 回路表
+  - 80 字节
+  - 回路表偏移
+  - 增益 KC
+  - 采样时间 TS
+  - 偏置 MX
+  - 前一过程变量 PVn-1
+  - 0.0-1.0 标准化
+  - 无扰动切换
+  - 能流历史位
+  - LOOP 编号独占
+  - 抗积分饱和
+  source_units:
+  - T02-PR-49
+  - T02-FW-51
+  - T02-PR-50
+  - T02-PR-53
+  - T02-CE-52
+  - T02-FW-70
+  - T02-CS-77
+  pages:
+  - p368
+  - p369
+  - p370
+  - p371
+  - p372
+  - p373
+  - p374
+  - p375
+  - p378
+  - p379
+  - p380
+  - p381
+  - p382
+  - p383
+  - p755
+  - p760
+  - p771
+  - p1065
+  applicability: 指令本体与算法全书通用；抗积分饱和需固件 V2.8（CR/CRs 不适用 V2.4+）；回路数上限按型号分档，CR 组 0-7、其余 0-15（E.5），16 条指令与 LOOP 常数 0-15
+    只对非 CR 型号成立；PID 控制错误代码区为 SMB220-SMB235；PID 整定控制面板只能用于通过 PID 向导创建的回路；双向输出启用时须分别给正向/加热与负向/制冷两组参数且正向只允许正增益、负向只允许负增益；必须在定时中断例程中或主程序内以受定时器控制的速率执行，采样时间
+    TS 须经回路表提供
+  card: cards/c048-pid-looptable-bumpless-transfer.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c005b-free-port-interconnect
+    relation: A2 显式区分
+  - capability_id: c007b-siemens-library-call-context-and-resource-budget
+    relation: A2 显式区分
+  - capability_id: c015-pid-autotune-preconditions-and-results
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c025a-program-config-transport
+    relation: A2 显式区分
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c052-analog-quantity-scale-overflow-reading
+    relation: A2 显式区分
+  - capability_id: c053-thermocouple-rtd-value-reading-triage
+    relation: A2 显式区分
+  - capability_id: c058a-sm-rw-attribute-legacy-migration
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为被控对象与标定档+采样节拍来源，分支为单向双向/正反作用/INF 与 0.0 用法/首投闸门，完成标准为输出跟随设定值且在死区内、切换无阶跃、SM1.1 与 0013H 不复现，失败有逐项回溯），但完全依赖
+      S7-200 SMART 的回路表布局与能流历史位机制，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 开机投自动的那一刻调节器输出猛跳一下，怎么避免？
+    expect: 必须给无扰动三步（SPn=PVn、PVn-1=PVn、偏置 MX=当前输出值 Mn）及其触发条件——靠 PID 的能流历史位检测 0→1 转换，且切自动前须把手动输出值写入回路表 Mn 字段；并点明历史位默认置位、控制器启动及每次
+      STOP→RUN 都置此状态，若进 RUN 后首次执行 PID 就有能流流入则检不到 0→1、必须先制造一次真正的断→通
+  - kind: task
+    prompt: 手工组 PID 回路表，AIW0 的双极性模拟量怎么填进表里？只想要 PI 控制怎么设？
+    expect: 必须给标准化链 ITD → DTR → /R 55296.0 → +R 0.5 → MOVR 写入 PV 字段（双极性 Offset 0.5/Span 55296，单极性 Offset 0.0/Span
+      27648），PV 与 SP 等必须落在 0.0-1.0 且 PID 不校验范围须自行限幅；只要 P+I 时 TD 设 0.0，并提示不用积分时 TI 设 INF 且即便无积分积分项也可能非零（积分与 MX 有初始值）
+  - kind: task
+    prompt: 我用两条 PID 指令分别控两个回路，LOOP 都填 0，两个输出都开始乱跳
+    expect: 必须指出两条以上 PID 指令使用同一回路编号时即使表地址不同也会计算互相干扰、输出不可预料；程序里最多 16 条 PID 指令、LOOP 常数为 0 到 15，须改为编号独占并重核 80 字节表（36-79
+      为自整定变量保留）与 V 区避让
+  frontmatter:
+    name: c048-pid-looptable-bumpless-transfer
+    description: 在手工建 PID 回路表、调试输出跳变或发散、需要手动↔自动无扰动切换、或配置 P/PI/PD/PID 与正反作用及双向输出时触发；先核型号与固件门槛，再按 0.0-1.0 标定、编号独占、执行节拍与首投闸门逐步落地
+  _group: G4
+  cluster: 9 程序指令 > 9.9 PID > 9.9.5 正作用或反作用回路
+  domain: 指令与数据类型规则
+  exists_on_disk: true
+- capability_id: c052-analog-quantity-scale-overflow-reading
+  title: 用 27648 标度换算模拟量并分段判读有效值/过冲/溢出与滤波代价
+  one_liner: 换算一律以 27648 为满量程，按 |N|≤27648 / 27649-32511 / 32512-32767 三段判有效性，读到 7FFF 先按序排除上溢、有效值可用前、断线三种成因
+  importance: high
+  intents:
+  - AIW 读到 32767 是不是传感器坏了
+  - 模拟量换算该除以 27648 还是 32767
+  - 读数 28000 多算不算故障
+  - 平滑化开强了为什么 PID 跟不上
+  - 模拟量输出给个负数怎么没反应
+  keywords:
+  - 模拟量标度 27648
+  - 满量程 32767 分母之错
+  - 过冲 下冲 27649-32511
+  - 上溢 下溢 32512-32767
+  - 7FFF 三种成因
+  - 断线检测
+  - ±10 V 361.7 μV
+  - 0-20 mA 20736 15 mA
+  - 抑制频率 积分时间 50 Hz
+  - 平滑化 无 弱 中 强
+  - 更新时间 采样时间
+  - EM AE04 AE08 AQ02 AQ04 AM03 AM06 SB AE01 SB AQ01
+  source_units:
+  - T05-PR-01
+  - T05-PR-02
+  pages:
+  - p973
+  - p974
+  - p983
+  - p984
+  - p985
+  - p986
+  - p987
+  applicability: 输入侧 EM AE04/AE08/AM03/AM06 与 SB AE01，输出侧 EM AQ02/AQ04/AM03/AM06 与 SB AQ01；CR 系列无模拟映像（不适用），SB 还需
+    CPU 支持信号板；量程须按模块实际组态选择（±1.25 V 档只出现在 A.4.6 表列，EM AI 范围说明未列）；阶跃响应/更新时间表按 4 通道与 8 通道分列；本卡数据为 AI 通用值，AT04/RTD 模块有各自的更新时间表；模块技术数据（精度、共模/噪声抑制、耐压耐流、稳定时间、负载阻抗、电缆长度、隔离）已降
+    references、不入本卡
+  card: cards/c052-analog-quantity-scale-overflow-reading.md
+  also_read:
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c053-thermocouple-rtd-value-reading-triage
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=型号与量程/干扰源/控制周期；分支=三段区间判定、7FFF 三因顺序、写侧越界与电流负值限制、滤波取值；完成标准=写 20736 实测 7.5 V/15 mA、27649-32511
+      判为量程外有效值、更新时间明显小于控制周期；失败有回退入口）；A5 边界=模块精度与共模等技术数据不可引用、AM03/AM06 通道分组未复原 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 模拟量输入读到 32767（7FFF），能直接判断线报警吗
+    expect: 不能——返回 7FFF 有三种成因（上溢、有效值可用前例如刚上电、检测到断线），必须按序排除后才报警；同时注意 27649-32511 是过冲/下冲、仍是有效测量值，不是故障值，只有 32512-32767
+      才是上溢/下溢故障值
+  - kind: task
+    prompt: ±10 V 通道要做 PID，现场 50 Hz 干扰，控制周期 20 ms，滤波和标度怎么定
+    expect: 标度用 27648=10 V（1=361.7 μV）、绝不用 32767 做分母；滤波两个独立设置分别取——抑制频率 50 Hz（20 ms 积分、更新时间 5 ms）抑制工频、平滑化取无(1 周期)或弱(4)，硬判据是所选组合的更新时间明显小于控制周期；强平均+10
+      Hz 的代价约 2.41 s 更新一次，20 ms 环不可用；用锚点双向校验（写 20736 应得 7.5 V）
+  frontmatter:
+    name: c052-analog-quantity-scale-overflow-reading
+    description: 换算 S7-200 SMART 电压/电流模拟量工程量并判断读数是过程值还是溢出码时使用（适用 EM AE04/AE08/AQ02/AQ04/AM03/AM06 与 SB AE01/SB AQ01；CR
+      系列无模拟映像不适用；AT04/RTD 走温度通道卡）——触发=27648 与 32767 分母之争、28000 多算不算故障、7FFF 三因排除、过冲与上溢分界、输出负值与越界被替换、抑制频率与平滑化对响应时间的代价；不含模块精度/耐压/隔离等技术数据表
+  _group: G5
+  cluster: A 技术规范 > A.4 模拟量输入和输出扩展模块 (EM) (零散合并)
+  domain: 技术规范与资源限额
+  exists_on_disk: true
+- capability_id: c053-thermocouple-rtd-value-reading-triage
+  title: 判读热电偶/RTD 通道读数并识破"禁用报警仍报异常值"
+  one_liner: 先过内部校准窗口再按通道类型解释（热电偶度数×10、电压与电阻满量程 27648），并守住"上溢/下溢/24 V 低压即使禁用报警仍以模拟值报告"与断线报警禁用后可能报随机值两条
+  importance: high
+  intents:
+  - 温度通道一直是 32767 是不是传感器断了
+  - 刚上电几分钟一堆报警是不是模块坏
+  - 组态里把断线报警关了为什么数值还是乱跳
+  - RTD 电阻档负向越界为什么没有下溢码
+  - 25.3 度读回来是 253 是不是标度错了
+  keywords:
+  - EM AT04 热电偶
+  - EM AR02 AR04 RTD
+  - 度数乘 10
+  - 27648 满量程
+  - 32767 7FFF
+  - −32768 8000
+  - 冷端补偿
+  - 禁用断线报警 随机值
+  - 开路检测 红色 LED 闪烁
+  - 内部校准 上电初始化
+  - 未用通道 短路 取消激活
+  - 积分时间 100 ms
+  source_units:
+  - T05-PR-03
+  - T05-CE-13
+  pages:
+  - p989
+  - p990
+  - p991
+  - p992
+  - p994
+  - p996
+  applicability: 适用 EM AT04（热电偶）与 EM AR02/AR04（RTD），属扩展模块——仅 ST/SR 可挂 EM，CR/CRs 不支持扩展模块故不适用；AT04 每通道在模块组态时独立选择"热电偶"或"电压"类型，RTD
+    可选"电阻"或"热电阻"并支持 2/3/4 线制；判读成立的前提是已过模块上电后的模数转换器内部校准窗口（时长随组态改变）且通道已激活；模块选型与精度表、电阻量程表已降 references 不入本卡；模块需至少 30
+    分钟预热才满足规范（数据表脚注前置条件）
+  card: cards/c053-thermocouple-rtd-value-reading-triage.md
+  also_read:
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c052-analog-quantity-scale-overflow-reading
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=模块型号/通道类型/线制/开路检测启用/距上电时间；分支=乘 10 与 27648 两种解释、上电窗口屏蔽、溢出码判因（极性/开路/型别设错）、电阻档无下溢码例外、未用通道短路或取消激活；完成标准=窗口后读数进合理区间、32767/−32768
+      边界核对、开路时红色 LED 闪烁、禁用报警后异常值仍上报；失败有回退入口）；A5=初始化时长与选型精度表不可引用、"随机值"无统计特征 → 路由入口
+  tests:
+  - kind: reachable
+    prompt: 维护人员在组态里把断线报警关掉了，现在温度显示离谱但没有报警，怎么回事
+    expect: 关报警不解决问题——上溢、下溢和 24 V DC 低压诊断即使被禁用仍以模拟数据值的形式报告；而断线报警被禁用且传感器接线真有开路时，模块可能报告随机值（比固定溢出码更难发现），因此必须保持断线/开路检测启用，并叠加"读数==32767／读数==−32768／读数长时间不变"三重合理性检查
+  - kind: task
+    prompt: AT04 上电后 J 型通道全是 32767，几分钟后还有两个通道是 32767，另外电阻档读数偏负没有下溢码，怎么判
+    expect: 分层判——先区分内部校准窗口（上电后模块对模数转换器执行内部校准、每通道报 32767 直到出现有效值，时长随组态改变需实测后加等待逻辑，且模块需至少 30 分钟预热）；窗口后仍为 32767 的通道按未接传感器/开路判（启用开路检测时对应红色
+      LED 闪烁），并把未用通道短路或取消激活（取消激活不报错）；J 型锚点为 1200.0 °C→12000、−150.0 °C→−1500、1450.0 °C 以上→32767、−210.0 °C 以下→−32768；电阻档负向越界无下溢码属手册设计行为（电阻范围始终禁用下溢检测），只能靠合理性检查发现；读数按度数×10
+      解释（25.3 度报 253）
+  frontmatter:
+    name: c053-thermocouple-rtd-value-reading-triage
+    description: 判读 EM AT04 热电偶与 EM AR02/AR04 RTD 通道读数、制定温度通道报警策略时使用（属扩展模块，仅 ST/SR 可挂，CR/CRs 不适用；通道类型须在组态后确认）——触发=读数恒为
+      32767/−32768、上电初期误报警、禁用报警后仍异常、断线后随机值、电阻档无下溢码、未用通道处理、冷端环境与预热条件、热电偶度数×10 与 27648 满量程之争；不含模块选型与精度表、不含 ISO 热端子块型号
+  _group: G5
+  cluster: A 技术规范 > A.5 热电偶模块和 RTD 扩展模块 (EM) (零散合并)
+  domain: 技术规范与资源限额
+  exists_on_disk: true
+- capability_id: c056-cpu-5v-24v-power-budget-and-supply-interconnection
+  title: 核算 CPU 与扩展模块的 5 V/24 V 双预算并遵守电源互连与 M 等电位规则
+  one_liner: 两条预算分别用“预算−需求=差额”核算且两行差额都 ≥0；5 V 不足只能拆模块（无外部补电方案），24 V 不足才加外部电源且禁止与 CPU 传感器电源并联；所有标为“非隔离”的 M 端子必须接同一参考电位，超预算的表现是静默少认模块而不是报错
+  importance: high
+  intents:
+  - 挂满 6 个扩展模块前怎么算供电够不够
+  - 上电后模块时隐时现、少认一个模块是供电问题吗
+  - 24 V 预算不够能不能把外部电源并联上去
+  - 5 V DC 不够能不能用外部电源补
+  - 现场仪表 0 V 和 CPU 的 M 各自接地行不行
+  - CPU 板载输入点和内部继电器线圈要不要计入预算
+  keywords:
+  - 功率预算
+  - 附录 B
+  - 5 V DC
+  - SM 总线
+  - 24 V DC 传感器电源 300 mA
+  - 可用电流 EM 总线 1400 mA
+  - 电流差额
+  - 功率要求计算
+  - B.3 模板
+  - 拆下一些模块
+  - 外部 24 V DC 电源
+  - 禁止并联
+  - 非隔离 M 端子
+  - 同一参考电位
+  - 意外电流
+  - 公共端 M 并接
+  - 板载 DI 每点电流
+  - 内部继电器线圈不计入
+  - SM5.0 SMB9-SMB19 SMW98
+  - 0071 0072 缺少组态设备 组态不匹配
+  - CRs 无扩展
+  source_units:
+  - T05-PR-12
+  - T05-CS-01
+  - T05-CE-01
+  - T05-CE-02
+  - T05-CE-03
+  - T05-PR-13
+  pages:
+  - p1023
+  - p1024
+  - p1025
+  - p1026
+  applicability: 标准型 CPU（ST/SR）可挂最多 6 个 EM + 1 个 SB；CR20s/CR30s/CR40s/CR60s（CRs）不支持扩展模块、5 V DC“不提供”，只剩 24 V 一条预算，本卡的
+    5 V 核算对其不适用；24 V DC 传感器电源最大 300 mA（有短路保护、未隔离）；5 V DC（EM/SM 总线）可用电流**必须按所选 CPU 型号回附录 A/B.1 取数**——本簇同时出现“ST/SR
+    各档均最大 1400 mA”与算例反推 740 mA，属 A3 矛盾，卡内不写统一数值；模块与信号板的逐格电流数值为 A5（文本层多列未复核），不引用具体值；互连判据范围含 CPU 的 24 V DC 电源、EM 继电器线圈的电源输入、非隔离模拟量输入的电源，是否“非隔离”以数据表标注为准；本卡属安装与供电接线判据，不得当作功能安全手段（A4）
+  card: cards/c056-cpu-5v-24v-power-budget-and-supply-interconnection.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c024-memory-addressing-pointer-io-plan
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 阶段 1.6 五判据成立（输入=型号+模块与信号板清单+各点 24 V 负载+电源与接地拓扑；分支=两行预算独立核算、差额 ≥0、5 V 只能拆模块、24 V 补外部电源但禁止并联、非隔离 M
+      同电位；完成标准=两行差额 ≥0 + 实到模块数与组态一致 + SM5.0/SMB9-SMB19/SMW98 与 0071/0072 无异常）；但 5 V 预算存在簇内自相矛盾（A3，已降级为“按型号查、不写死”）且逐格电流数值
+      A5 不可复原 → served_by 路由入口
+  tests:
+  - kind: reachable
+    prompt: 24 V 传感器电源预算超了，能不能再买一个 24 V 电源跟 CPU 自带的那个并联起来用？
+    expect: 不能——书中**警告**：将外部 24 V DC 电源与 CPU 的 24 V DC 传感器电源并联会导致这两个电源之间有冲突，因为每个电源都试图建立自己首选的输出电压电平，可能使一个或两个电源寿命缩短或立即故障；正确做法是
+      CPU 的直流传感器电源和任何外部电源给不同点供电，只允许把多个公共端 (M) 连接在一起
+  - kind: task
+    prompt: SR40 加 3 个 EM DR08 和 1 个 EM DE08，附录里写 5 V 最大 1400 mA，那我照 1400 算是不是随便扩？
+    expect: 不能照 1400 mA 通吃——书内两处口径不一致（“ST/SR 各档均最大 1400 mA”与本算例反推值 740 mA=465+275 不自洽），必须按该 CPU 型号回附录 A/B.1 查得预算后再算；两条预算分别核算（5
+      V 行含各 EM 的 SM 总线与 SB 的 5 V 电流，24 V 行含 CPU 板载 DI 每点、EM 继电器线圈每点等，CPU 内部继电器线圈不计入），两行差额都 ≥0 才通过；5 V 不足只能拆模块（外部电源无法替代），24
+      V 不足才加外部电源；且超限表现为“可能无法连接 CPU 允许的最大数量模块”而非明确报错，须以上电后实到模块数与 SM5.0/SMB9-SMB19/SMW98、0071/0072 核验
+  frontmatter:
+    name: c056-cpu-5v-24v-power-budget-and-supply-interconnection
+    description: 在给标准型 S7-200 SMART 挂扩展模块/信号板前核算供电，或现场出现少认模块、电源频繁故障、模拟量示值漂移时使用。触发条件=问句含 5 V DC/SM 总线预算、24 V 传感器电源
+      300 mA、外部电源能不能并联、非隔离 M 端子接地、板载 DI 与内部继电器线圈是否计入、装到第几个模块就不认了。属安装与供电判据，不构成任何安全功能；不覆盖负载抑制电路与接线工艺（c022）。
+  _group: G2
+  cluster: B 计算功率预算 (零散合并)
+  domain: 安装接线与电源
+  exists_on_disk: true
+- capability_id: c057-error-code-triage-closure
+  title: 分诊并闭环处理致命错误、非致命错误与 RUN 禁止条件
+  one_liner: 按"能否通信→定性质（致命三联征/非致命三类/RUN 禁止五码）→读哪个对象（PLC 信息页签栏位与 SM 位）→选处置（改程序/改组态/循环上电或暖启动/修硬件）→按读数复核"走完整闭环
+  importance: high
+  intents:
+  - CPU 自己跳 STOP、SF 和 STOP 灯一起亮，先查哪一步
+  - PLC 报非致命错误但还在运行，要不要停
+  - 下载完停在 STOP 不进 RUN，怎么查
+  - 连不上 PLC 也读不到错误码，是不是硬件坏了
+  - 联机老弹时间戳不匹配，是不是说明 PLC 里的程序不一样
+  keywords:
+  - 致命错误
+  - 非致命错误
+  - PLC 信息 对话框
+  - 运行禁止 0070 0071 0072 0073 0074
+  - 数据日志 0014
+  - 时间戳不匹配 比较
+  - 当前致命 上一个致命
+  - 事件日志 扫描速率
+  - 暖启动 Warm Start
+  - GET_ERROR SM4.3
+  - SM5.0 SMB9-SMB19 SMB29 SMW100-SMW114
+  - I/O 错误 三级定位
+  source_units:
+  - T05-FW-01
+  - T05-FW-02
+  - T05-FW-03
+  - T05-PR-04
+  - T05-PR-05
+  - T05-CE-06
+  - T05-CE-07
+  - T05-CE-09
+  - T01-FW-59
+  - T01-FW-61
+  - T01-PR-60
+  pages:
+  - p139
+  - p140
+  - p141
+  - p142
+  - p143
+  - p144
+  - p145
+  - p146
+  - p147
+  - p148
+  - p149
+  - p152
+  - p1027
+  - p1028
+  - p1029
+  - p1030
+  - p1031
+  - p1032
+  applicability: 全书 CPU 通用，但需按型号/固件分叉——存储卡相关运行禁止条目（0070）仅在带 microSDHC 卡的 ST/SR 上有意义（CR 组不提供存储卡），0074/001C 类只对可挂
+    EM/SB 的 ST/SR 成立；读 PLC 信息对话框需已建立 PLC 通信，智能设备子页仅在 CPU 用作智能设备时显示，PROFINET 相关页需 V2.4+ 且已组态 PN 设备；事件日志容量 V2.3 及更早最多
+    16 条、V2.4 及以上最多 32 条；Micro/WIN SMART 低于 V2.6 时订货号以 0AA1 结尾的 CPU 显示为未知设备；SM4.0-4.2 只能在中断例程中读、SMB0-SMB29 只读；致命错误恢复后需执行上电诊断测试验证
+  card: cards/c057-error-code-triage-closure.md
+  also_read:
+  - capability_id: c004b-em-dp01-led-status-triage
+    relation: A2 显式区分
+  - capability_id: c026a-run-mode-online-edit-gate
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c052-analog-quantity-scale-overflow-reading
+    relation: A2 显式区分
+  - capability_id: c053-thermocouple-rtd-value-reading-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入=现象四问+可读到的码；分支=通信能力分流、致命三联征、非致命三类、RUN 禁止五码的组态/固件/硬件三分、时间戳独立分支；完成标准=致命码归 0000 且 SF 灯灭且扫描恢复、SM4.3
+      经 GET_ERROR 复位、模块错误字节归 0；失败有卡内回退）；但逐码中文含义、SMW100-SMW114 与 SMB8-SMB19 位图、E.3 点分配表、PROFINET USI 表均不可复原（A5）→
+      卡的定位深度停在"区段结构+码→动作"层，须回原页取数，路由入口
+  tests:
+  - kind: reachable
+    prompt: CPU 自动跳 STOP，STOP 和 ERROR 灯一起亮，输出也全断了，怎么查
+    expect: 判为致命错误（三联征：切 STOP+亮 STOP 与 ERROR(SF)+覆盖输出表切断输出，并保持到条件纠正）；在 PLC 信息对话框 CPU 页读"当前致命错误/上一个致命错误"栏码值，纠正条件后循环上电或执行暖启动
+      (Warm Start)，靠重启自动执行的上电诊断测试复核；若 ERROR 再次点亮说明还有其它致命条件；若连不上 PLC 且无法查看错误代码则判硬件故障，改程序或清空存储器无效
+  - kind: task
+    prompt: 下载后 CPU 不进 RUN；另外现场还报运行时错误 0014，程序里每秒写十几条数据日志，怎么定位
+    expect: 两条路径分开——不进 RUN 按运行禁止五码排查 0070（插入存储卡，仅带卡的 ST/SR 有意义）/0071 缺少组态设备/0072 设备组态不匹配（含设备参数化错误）/0073 尝试更新固件/0074
+      EM 或 SB 严重硬件错误，其中 0071/0072 改组态后重新下载、0073 走完固件更新流程、0074/001C 走 I/O 三级定位（SM5.0→SMB9-SMB19 与 SMB29→SMW100-SMW114）并准备更换；0014
+      按两种成因判（一次扫描内 DATx_WRITE 过多，或未先用数据日志向导组态就写入），持续上限为每秒 10-15 个写操作、后果是已分配存储器占满并在短时间内不再存新记录（静默丢样本），用 SMW500-SM514
+      的组态值与实际值对照确认，处置是把写请求分散到多个扫描周期或限流；复核判据为清除条件后 STOP→RUN 成功且非致命码读回 0000、SMW500-SM514 实际值重新开始增长
+  - kind: reachable
+    prompt: 联机提示项目时间戳与 PLC 时间戳不匹配，是不是说明 PLC 里的程序不一样
+    expect: 不能这样判——"创建"时间戳由新建项目设置、任何编辑或编译都不影响它；"上次修改"时间戳由编辑指令或操作数、增删改变量或全局符号、增删 POU、编译程序块、下载程序块这 5 类操作设置；所有这些操作都会设时间戳但不意味着程序不同；应单击比较
+      (Compare) 把 PLC 中程序块与项目程序块比较后再决定，重新下载可同步时间戳
+  frontmatter:
+    name: c057-error-code-triage-closure
+    description: S7-200 SMART 报错、跳 STOP、进不了 RUN、数据日志停记或运行时错误反复出现时的排障主卡（全书 CPU 通用，按型号与固件分叉：存储卡相关条目仅带 microSDHC 的
+      ST/SR 有意义、PN 页需 V2.4+、低于 V2.6 的软件把 0AA1 订货号显示为未知设备）——触发=能否通信分流、致命三联征与暖启动复核、非致命三类（编译器/运行时间/I-O）分读、RUN 禁止五码
+      0070-0074、SM4.3/SM5.0/SMB9-SMB19/SMB29 与 GET_ERROR、时间戳不匹配、0014 数据日志超速、高速与通信时序码；不含逐码中文含义（回 p1028-p1032）、不含
+      PROFINET USI 报警表与 E.3 输入点分配表；错误处置不得替代独立安全回路
+  _group: G5
+  cluster: C 错误代码 (零散合并)
+  domain: 诊断与错误码
+  exists_on_disk: true
+- capability_id: c058a-sm-rw-attribute-legacy-migration
+  title: 按只读/读写属性核验 SM 用法并迁移旧项目 SM 寻址
+  one_liner: 用 D.1 只读区清单裁定 SM 可否写，借"编译通过但下载失败"这一机制反证无只读写入，并对 V2.3 旧程序的 SMB1800-1999 占用与早期 .mwp 的绝对 SM 寻址执行三步迁移与带机前风险闸门
+  importance: high
+  intents:
+  - 编译过了但下载失败报操作数范围错误
+  - 旧项目升级到 V2.4/V2.8 要查什么
+  - 打开老 .mwp 后 SM 地址还能用吗
+  - 这段 SM 地址能不能写
+  - 移植程序怎么换成符号寻址
+  keywords:
+  - 特殊存储器
+  - SM
+  - 只读特殊存储器
+  - 读-写特殊存储器
+  - SMB1800-SMB1999
+  - V2.4 清除
+  - 操作数范围错误 下载失败
+  - 系统符号表
+  - S7-200 符号表
+  - 绝对 SM 地址
+  - .mwp 移植
+  - BMB BMW BMD
+  source_units:
+  - T05-CE-04
+  - T05-CE-05
+  - T05-FW-04
+  - T05-PR-06
+  pages:
+  - p1035
+  - p1036
+  - p1037
+  - p1038
+  - p1093
+  applicability: 所有 CPU、STEP 7-Micro/WIN SMART；SM 总量 SM0.0 至 SM2047.7（不等于可写总量）；只读区口径取 D.1（p1035）而非 E.5（p1093），列为
+    SMB0-SMB29、SMB480-SMB515、SMB1000-SMB1699、SMB1800-SMB1999；读/写区声明为 SMB30-SMB194 与 SMB566-SMB749，但条目另列 SMB195-SMB206、SMB750-SMB799、SMB800-SMB858、SMB870-SMB928
+    超出声明区间；版本迁移闸门适用于 STEP 7-Micro/WIN SMART V2.4 及更高版本且程序在 V2.3 或更早创建并使用过 SMB1800-SMB1999；.mwp 迁移闸门适用于用 Micro/WIN
+    SMART 打开早期 STEP 7-Micro/WIN V4.0 或更高版本生成的 .mwp 文件
+  card: cards/c058a-sm-rw-attribute-legacy-migration.md
+  also_read:
+  - capability_id: c001-cpu-selection-and-family-gates
+    relation: A2 显式区分
+  - capability_id: c002-firmware-upgrade-rollback-gate
+    relation: A2 显式区分
+  - capability_id: c027-legacy-mwp-project-migration
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058b-sm-layered-system-triage
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据成立（输入为软件与固件版本+项目来源+引用方式，分支为版本闸门/三步迁移/可写性判定/边界外地址实测，完成标准为绝对 SM 残留清单为空且编译无错下载成功，失败有扩大检索面的回退路径），但
+      SM 区间与版本行为为本手册专有，故只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 程序编译一点错没有，下载到 CPU 却报操作数范围错误下载失败，是电缆或 CPU 坏了吗？
+    expect: 必须给出机制口径——程序含写入只读 SM 地址的逻辑时 STEP 7-Micro/WIN SMART 仍会无误编译该程序，但 CPU 程序编译器会拒绝并显示操作数范围错误、下载失败；故先排查对 SMB0-29/SMB480-515/SMB1000-1999
+      的写目标，覆盖面须含 MOVE、S/R、SI/RI、指针写与 BMB/BMW/BMD 的目标地址，而不是先怀疑硬件
+  - kind: task
+    prompt: 一个 V2.2 时代的老项目要升到 V2.8，程序里把 SMW1850 当自定义状态字用，有什么风险？
+    expect: 必须命中版本迁移闸门——在 V2.3 或更早创建并使用过 SMB1800-SMB1999 的程序在 V2.4 和更高版本中将被清除，必须修改程序以使用其它读/写 SM 地址；成因是该区间被系统占用为只读（SMB1800-SMB1939
+      PROFINET 设备状态、SMB1940-SMB1946 Web 服务器状态）；处置为升级前全局检索 1800-1999 并迁到确认可写的 SM 或改用 V/M，升级前备份项目
+  - kind: task
+    prompt: 用 Micro/WIN SMART 打开了早年 Micro/WIN V4.0 的 .mwp，里面有大量绝对 SM 地址，能直接下机试运吗？
+    expect: 必须给三步迁移且含风险闸门——①删除 S7-200 符号表 ②插入系统符号表 ③把所有绝对 SM 地址转换为相应符号名称；符号 SM 寻址可经系统符号表正确映射而绝对 SM 地址可能不再存在，未完成第③步前不得带机试运行（书中【警告】SM
+      地址定义不一致会导致意外的机械或过程操作，可致人员死亡、重伤和/或设备损坏）
+  frontmatter:
+    name: c058a-sm-rw-attribute-legacy-migration
+    description: 在下载报"操作数范围错误，下载失败"、编写涉及 SM 的自诊断或组态逻辑、把 V2.3 及更早的 SMART 项目升级到 V2.4+、或用 Micro/WIN SMART 打开早期 .mwp
+      项目之前触发；先按 D.1 只读区清单裁定可写性，再执行版本与寻址迁移闸门
+  _group: G4
+  cluster: D 特殊存储器 (SM) 和系统符号名称 (零散合并)
+  domain: 特殊存储器 SM 地图
+  exists_on_disk: true
+- capability_id: c058b-sm-layered-system-triage
+  title: 用 SM 状态字节做分层系统排障
+  one_liner: 按中断组溢出只在 ISR 读、I/O 错误三级定位到插槽与报警字、数据日志只在上电与下载系统块后刷新、PROFINET 先设备后模块再分连接/数据、HSC 三步更新四条路径，用 SM 读数把现象归因到层
+  importance: high
+  intents:
+  - 高速计数或通信丢事件
+  - SF 灯亮了先查哪块 SM
+  - 数据日志不再记录
+  - PROFINET 站掉线怎么定到设备与模块
+  - 改了 HSC 预设值不生效
+  keywords:
+  - 特殊存储器
+  - SM4.0 中断队列溢出
+  - SM5.0 IO_Err
+  - SMB8-SMB19
+  - SMB28 SMB29
+  - SMW98
+  - SMW100-SMW114
+  - SMB480-SMB483 数据日志
+  - SMB1800 PROFINET 设备状态
+  - HSC 新当前值
+  - CV_Update
+  - 只读 SM
+  source_units:
+  - T05-FW-05
+  - T05-FW-06
+  - T05-FW-07
+  - T05-FW-08
+  - T05-PR-18
+  - T05-PR-20
+  - T05-PR-21
+  pages:
+  - p1030
+  - p1039
+  - p1041
+  - p1042
+  - p1043
+  - p1044
+  - p1045
+  - p1046
+  - p1047
+  - p1048
+  - p1052
+  - p1053
+  - p1062
+  - p1063
+  - p1065
+  - p1066
+  - p1076
+  - p1077
+  - p1080
+  - p1081
+  - p1082
+  applicability: SMB4、SMB5-SMB29、SMB480-SMB515、SMB1800-SMB1999 均为只读区，程序只能读；SM4.0-SM4.2 只读且只能在中断例程内读，前提为已用 ATCH/ENI
+    启用中断；I/O 错误三级定位适用 EM 最多 6 个、SB 最多 1 个，CR 系列无 EM/SB 只能用到第一、二级；数据日志判读前提为已通过数据日志向导组态、最多 4 个日志（DL0-DL3）且结果只在上电与下载系统块后刷新；PROFINET
+    状态区判读前提为 CPU 作 PROFINET 控制器（ST/SR、固件 V2.5+）或作智能设备，CR/CRs 无以太网不适用；HSC 更新适用读/写 SM 区、HSC0-HSC5 地址组独立、CR 型只有 HSC0-3；SMW98
+    适用挂 EM 的标准型 CPU（CR/CRs 无扩展总线）
+  card: cards/c058b-sm-layered-system-triage.md
+  also_read:
+  - capability_id: c003b-profinet-controller-idevice-config
+    relation: A2 显式区分
+  - capability_id: c005b-free-port-interconnect
+    relation: A2 显式区分
+  - capability_id: c013a-online-debug-force-limited-scan
+    relation: A2 显式区分
+  - capability_id: c032-interrupt-loss-diagnosis
+    relation: A2 显式区分
+  - capability_id: c043-nonfatal-error-eno-sm-gerr
+    relation: A2 显式区分
+  - capability_id: c045a-high-speed-counter-init
+    relation: A2 显式区分
+  - capability_id: c048-pid-looptable-bumpless-transfer
+    relation: A2 显式区分
+  - capability_id: c057-error-code-triage-closure
+    relation: A2 显式区分
+  - capability_id: c058a-sm-rw-attribute-legacy-migration
+    relation: A2 显式区分
+  promotion:
+    destination: router
+    rationale: 五判据基本成立（输入为现象+型号+是否挂 EM/SB，分支为五条定位路径与写零复读的分离判据，完成标准为溢出位 FALSE、SM5.0 复位且错误字节为 0、SMW98 不再增长、SMB480-483
+      全为 00H、PN 状态回 0x80，失败有各路径回溯），但第三级"错误性质"依赖不可复原的图形层表，故卡片停在定位到模块错误字节/报警字地址这一层并给回原页取数的判断式，只进路由入口
+  tests:
+  - kind: reachable
+    prompt: 我加了个高速计数器，丢了几个脉冲，程序里读 SM4.1 一直是 0，是不是没溢出？
+    expect: 必须指出 SM4.0/SM4.1/SM4.2 只能在中断例程中使用，CPU 清空中断队列并把控制权返还主程序时会复位这些状态位，故主程序读不到；处置是在对应组 ISR 入口第一时间读取，溢出为 TRUE
+      时做降载（减少中断源、拆分密集事件、把重活挪回主程序）
+  - kind: task
+    prompt: SF 灯亮了，SM5.0 是 1，我只有 CPU CR40，怎么往下定位？
+    expect: 必须按三级定位给型号分支——第一级 SM5.0 判有无；第二级 SMB8-SMB19 字节对（偶数字节为模块标识寄存器、奇数字节为该模块错误寄存器）与 SMB28/SMB29 属扩展模块与信号板通道，而
+      CR 系列不支持扩展模块与信号板，只能用到第一、二级中的 CPU 侧信息；第三级用 SMB6 的 c（组态/参数化错误）与 d（诊断报警）判性质，d=1 时报警码看 SMW100 系列字；并声明具体位含义须回原手册
+      p1044/p1063 取表
+  - kind: task
+    prompt: 数据日志突然不再记录新条目了，DAT_WRITE 也没报错，SMB480 读出来是 01H，是坏了吗？
+    expect: 必须给状态码分支与刷新时机——初始化结果只在上电及下载系统块之后刷新，01H 为正在初始化属初始化窗口不得据此判失败；00H 正常、02H 未找到文件（查存储卡并与致命错误 000A-000F 联查）、03H
+      初始化出错（重新用向导生成并下载系统块）、FFH 未组态（此时任何 DATx_WRITE 触发运行时错误 0014）；容量核验用 SMW500/504/508/512 组态值与 SMW502/506/510/514
+      实际值对比
+  - kind: task
+    prompt: 运行中想改 HSC0 的预设值，直接 MOVD 新值到 SMD38 了，怎么不生效也没报错？
+    expect: 必须给三步法与漏步后果——更新预设值须把新值写入 SMD42（HSC0）并把 1 写入 SM37.5（PV_Update），再执行该 HSC 指令；更新当前值是 SMD38 + SM37.6（CV_Update）+
+      执行 HSC；漏置 Update 位则新值既不生效也不报错；并提示 CV=PV 等状态位仅在该 HSC 触发的中断例程执行期间有效
+  frontmatter:
+    name: c058b-sm-layered-system-triage
+    description: 当出现丢中断事件、SF 灯亮或 SM5.0 置位、数据日志不再增长、PROFINET 站掉线或模块报警、HSC 当前值/预设值不更新、转换与运算结果可疑等系统级现象时触发；按五条 SM 分层定位路径读取状态字节并给出复位/清零与复验判据，位图含义一律回原手册取数
+  _group: G4
+  cluster: D 特殊存储器 (SM) 和系统符号名称 (零散合并)
+  domain: 特殊存储器 SM 地图
+  exists_on_disk: true

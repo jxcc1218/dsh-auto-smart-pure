@@ -1,0 +1,55 @@
+#!/bin/sh
+# plc-gen pre-commit 钩子 —— 让 AGENTS.md 的规则变成"过不去就提交不了"。
+#
+# 为什么存在：AGENTS.md 是注入给 agent 读的散文，读完不一定遵守。
+# 2026-10-23 主人问「你还记得并且能时刻遵守吗」，自查立刻抓出三处违规
+# （铁律 13 把假说当依据写进文档、§5.3 从未用 kb.py log、7 份文档未登记 index）。
+# 结论：光靠"记得"不可靠，必须让违规在提交时**物理失败**。
+#
+# 安装：git config core.hooksPath .githooks
+# 绕过（仅明确知道自己在做什么时）：git commit --no-verify
+
+set -e
+
+# 单仓库（dsh-auto-smart）适配：钩子在仓库根触发，切到 plc-gen/ 执行全部检查。
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT/plc-gen"
+
+echo "[pre-commit] 铁律自检…"
+
+# R7（工作区干净）在提交前必然失败，跳过；其余全部必须过。
+if ! python tools/rulecheck.py --skip R7; then
+    echo ""
+    echo "[pre-commit] ✗ 铁律自检未通过，提交被拒绝。"
+    echo "             修完再提交；确需绕过用 git commit --no-verify（请在提交说明里写明原因）。"
+    exit 1
+fi
+
+# 测试必须全绿（AGENTS.md §5.2）
+echo "[pre-commit] 跑全量测试…"
+if ! node --test > /tmp/plcgen-test.log 2>&1; then
+    echo "[pre-commit] ✗ 测试未全绿，提交被拒绝。详情："
+    tail -30 /tmp/plcgen-test.log
+    exit 1
+fi
+echo "[pre-commit] ✓ 测试全绿"
+
+# 知识库校验（AGENTS.md §2）
+echo "[pre-commit] 校验知识库…"
+if ! python tools/kb.py validate; then
+    echo "[pre-commit] ✗ 知识库校验失败，提交被拒绝。"
+    exit 1
+fi
+
+# 新增/改动的 KB 概念必须用 kb.py log 留痕（AGENTS.md §5.3 —— 本次违规的那条）
+STAGED_KB=$(git diff --cached --name-only --diff-filter=AMR | grep -E '^(plc-gen/)?docs/kb/.*\.md$' | grep -v 'index\.md$' | grep -v 'log\.md$' || true)
+if [ -n "$STAGED_KB" ]; then
+    if ! git diff --cached --name-only | grep -qE '^(plc-gen/)?docs/kb/.*log\.md$'; then
+        echo "[pre-commit] ✗ 改了 KB 概念但没有更新 log.md："
+        echo "$STAGED_KB" | sed 's/^/             /'
+        echo "             §5.3 要求：python tools/kb.py log <概念id> \"说明\""
+        exit 1
+    fi
+fi
+
+echo "[pre-commit] ✓ 全部通过"

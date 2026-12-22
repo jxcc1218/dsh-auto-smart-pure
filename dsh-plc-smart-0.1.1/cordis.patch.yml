@@ -1,0 +1,5 @@
+# dsh-plc-smart bundle patch：把插件插进 profile 的 layer stack。
+# 单包单插件，装上即生效。
+- insert:
+    - id: plc-smart
+      name: 'dsh-plc-smart'

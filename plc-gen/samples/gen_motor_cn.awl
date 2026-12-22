@@ -1,0 +1,14 @@
+ORGANIZATION_BLOCK 程序块:OB1
+TITLE=
+BEGIN
+// 启动自锁,停止断开,运行5秒后自动停
+Network 1 
+LD      I0.0
+O       Q0.0
+AN      I0.1
+=       Q0.0
+// Q0.0 运行后启动 5 秒定时器 T37
+Network 2 
+LD      Q0.0
+TON     T37, +500
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,1811 @@
+21	V02.08.02.01_00.03.00.01
+249	%[PROJECT]  /  %[OBJECT]
+505	%[PAGE]
+1815	V02.08.02_00.00.00.00
+3512	write_RTC
+4040	read_RTC
+5907	AUTO_RUN
+6435	INPUT_TABLE
+8103	FIFO
+8711	DATA
+9437	MOV_B
+10771	MOV_B
+11881	MOV_W
+12989	FILL_N
+15084	FIFO
+15692	DATA
+16418	MOV_B
+17752	MOV_B
+18862	MOV_W
+19970	FILL_N
+22065	FIFO
+22673	DATA
+23399	MOV_B
+24733	MOV_B
+25843	MOV_W
+26951	FILL_N
+29046	FIFO
+29654	DATA
+30380	MOV_B
+31714	MOV_B
+32824	MOV_W
+33932	FILL_N
+36027	FIFO
+36635	DATA
+37361	MOV_B
+38695	MOV_B
+39805	MOV_W
+40913	FILL_N
+43008	FIFO
+43616	DATA
+44342	MOV_B
+45676	MOV_B
+46786	MOV_W
+47894	FILL_N
+50137	BLKMOV_W
+51873	BLKMOV_W
+53609	BLKMOV_W
+55854	BLKMOV_W
+57590	BLKMOV_W
+59326	BLKMOV_W
+61571	BLKMOV_W
+63307	BLKMOV_W
+65043	BLKMOV_W
+68872	BLKMOV_W
+70608	BLKMOV_W
+72344	BLKMOV_W
+74080	BLKMOV_W
+75816	BLKMOV_W
+77552	BLKMOV_W
+79288	BLKMOV_W
+81024	BLKMOV_W
+82760	BLKMOV_W
+84496	BLKMOV_W
+86232	BLKMOV_W
+90061	BLKMOV_W
+91797	BLKMOV_W
+93533	BLKMOV_W
+95269	BLKMOV_W
+97005	BLKMOV_W
+98741	BLKMOV_W
+100477	BLKMOV_W
+102213	BLKMOV_W
+103949	BLKMOV_W
+105685	BLKMOV_W
+107421	BLKMOV_W
+111250	BLKMOV_W
+112986	BLKMOV_W
+114722	BLKMOV_W
+116458	BLKMOV_W
+118194	BLKMOV_W
+119930	BLKMOV_W
+121666	BLKMOV_W
+123402	BLKMOV_W
+125138	BLKMOV_W
+126874	BLKMOV_W
+128610	BLKMOV_W
+129982	CUR_0
+130510	CUR_1
+131038	CUR_2
+131566	CUR_3
+132094	CUR_4
+132622	CUR_5
+134638	INPUT_TABLE
+138555	MOV_W
+140442	AD_T_TBL
+141020	DATA
+144347	MOV_W
+146234	AD_T_TBL
+146812	DATA
+150139	MOV_W
+152026	AD_T_TBL
+152604	DATA
+155977	MOV_W
+157864	AD_T_TBL
+158442	DATA
+161769	MOV_W
+163656	AD_T_TBL
+164234	DATA
+167561	MOV_W
+169448	AD_T_TBL
+170026	DATA
+173399	MOV_W
+175286	AD_T_TBL
+175864	DATA
+179191	MOV_W
+181078	AD_T_TBL
+181656	DATA
+184983	MOV_W
+186870	AD_T_TBL
+187448	DATA
+190821	MOV_W
+192708	AD_T_TBL
+193286	DATA
+196613	MOV_W
+198500	AD_T_TBL
+199078	DATA
+202405	MOV_W
+204292	AD_T_TBL
+204870	DATA
+208197	MOV_W
+210084	AD_T_TBL
+210662	DATA
+213989	MOV_W
+215876	AD_T_TBL
+216454	DATA
+219781	MOV_W
+221668	AD_T_TBL
+222246	DATA
+225573	MOV_W
+227460	AD_T_TBL
+228038	DATA
+231365	MOV_W
+233252	AD_T_TBL
+233830	DATA
+237157	MOV_W
+239044	AD_T_TBL
+239622	DATA
+240195	4-10
+242950	MOV_W
+244837	AD_T_TBL
+245415	DATA
+245988	4-11
+248743	MOV_W
+250630	AD_T_TBL
+251208	DATA
+254581	MOV_W
+256468	AD_T_TBL
+257046	DATA
+260373	MOV_W
+262260	AD_T_TBL
+262838	DATA
+266165	MOV_W
+268052	AD_T_TBL
+268630	DATA
+271957	MOV_W
+273844	AD_T_TBL
+274422	DATA
+277749	MOV_W
+279636	AD_T_TBL
+280214	DATA
+283541	MOV_W
+285428	AD_T_TBL
+286006	DATA
+289333	MOV_W
+291220	AD_T_TBL
+291798	DATA
+295125	MOV_W
+297012	AD_T_TBL
+297590	DATA
+300917	MOV_W
+302804	AD_T_TBL
+303382	DATA
+303955	5-10
+306710	MOV_W
+308597	AD_T_TBL
+309175	DATA
+309748	5-11
+312503	MOV_W
+314390	AD_T_TBL
+314968	DATA
+318341	MOV_W
+320228	AD_T_TBL
+320806	DATA
+324133	MOV_W
+326020	AD_T_TBL
+326598	DATA
+329925	MOV_W
+331812	AD_T_TBL
+332390	DATA
+335717	MOV_W
+337604	AD_T_TBL
+338182	DATA
+341509	MOV_W
+343396	AD_T_TBL
+343974	DATA
+347301	MOV_W
+349188	AD_T_TBL
+349766	DATA
+353093	MOV_W
+354980	AD_T_TBL
+355558	DATA
+358885	MOV_W
+360772	AD_T_TBL
+361350	DATA
+364677	MOV_W
+366564	AD_T_TBL
+367142	DATA
+367715	6-10
+370470	MOV_W
+372357	AD_T_TBL
+372935	DATA
+373508	6-11
+376263	MOV_W
+378150	AD_T_TBL
+378728	DATA
+380403	AUTO_RUN
+392188	CUR_0
+396462	WXOR_DW
+399459	MUL_I
+400793	MUL_I
+401926	MUL_I
+402531	SUB_I
+403842	MUL_I
+404975	MUL_I
+405580	ADD_I
+406187	SUB_I
+407672	ADD_I
+424541	WXOR_DW
+430013	WXOR_DW
+436172	WXOR_DW
+437580	CUR_1
+441854	WXOR_DW
+444851	MUL_I
+446185	MUL_I
+447318	MUL_I
+447923	SUB_I
+449234	MUL_I
+450367	MUL_I
+450972	ADD_I
+451579	SUB_I
+453064	ADD_I
+469917	WXOR_DW
+475389	WXOR_DW
+481548	WXOR_DW
+536264	MUL_I
+541778	MUL_I
+547292	MUL_I
+552806	MUL_I
+558320	MUL_I
+563834	MUL_I
+578032	ADD_I
+581068	ADD_I
+584104	ADD_I
+587140	ADD_I
+590176	ADD_I
+593212	ADD_I
+640905	MUL_I
+643852	I_BCD
+644597	I_BCD
+646826	OUT1
+646962	write_RTC
+648350	SUB_I
+649483	I_BCD
+649913	OUT1
+650415	I_BCD
+650845	OUT1
+651347	I_BCD
+651777	OUT1
+652279	I_BCD
+652709	OUT1
+653211	I_BCD
+653641	OUT1
+654143	I_BCD
+654573	OUT1
+655075	I_BCD
+655503	OUT1
+656005	I_BCD
+656257	OUT1
+656941	SET_RTC
+658619	BCD_I
+660474	BCD_I
+661584	MOV_W
+662703	OUT2
+662839	read_RTC
+663552	READ_RTC
+664635	BCD_I
+664889	OUT2
+665632	CUR_2
+669906	WXOR_DW
+672903	MUL_I
+674237	MUL_I
+675370	MUL_I
+675975	SUB_I
+677286	MUL_I
+678419	MUL_I
+679024	ADD_I
+679631	SUB_I
+681116	ADD_I
+697969	WXOR_DW
+703441	WXOR_DW
+709600	WXOR_DW
+711008	CUR_3
+721046	WXOR_DW
+724141	MUL_I
+725475	MUL_I
+726608	MUL_I
+727213	SUB_I
+728524	MUL_I
+729657	MUL_I
+730262	ADD_I
+730869	SUB_I
+732354	ADD_I
+762276	WXOR_DW
+763922	//60
+773686	WXOR_DW
+775861	//60
+785826	WXOR_DW
+787658	CUR_4
+797918	WXOR_DW
+801000	MUL_I
+802334	MUL_I
+803467	MUL_I
+804072	SUB_I
+805383	MUL_I
+806516	MUL_I
+807121	ADD_I
+807728	SUB_I
+809213	ADD_I
+839133	WXOR_DW
+850560	WXOR_DW
+852735	//64
+862700	WXOR_DW
+864598	v&vgz&v
+865499	MBUS_SERVER
+866278	Connect
+866401	IP_Port
+866427	Done
+866454	MaxIQ
+866480	Error
+866507	MaxAI
+866577	MaxHold
+866630	HoldStart
+867289	GIP_ADDR
+867746	ADDR
+867799	MASK
+867852	GATE
+868961	MOV_W
+870069	MOV_B
+870649	MOV_B
+871229	MOV_B
+871809	MOV_B
+873445	MOV_B
+874025	MOV_B
+874605	MOV_B
+875185	MOV_B
+877118	SIP_ADDR
+878148	ADDR
+878201	MASK
+878254	GATE
+880528	FILL_N
+881659	MOV_W
+882767	MOV_W
+883987	FILL_N
+885118	MOV_W
+886226	MOV_W
+887446	FILL_N
+888577	MOV_W
+889685	MOV_W
+890905	FILL_N
+892036	MOV_W
+893144	MOV_W
+894364	FILL_N
+895495	MOV_W
+896603	MOV_W
+897823	FILL_N
+898954	MOV_W
+900062	MOV_W
+900959	MBUS_SERVER
+901009	m?!$_
+901044	Ed+x
+901190	j-pu
+901223	S;3D<
+901313	7S_f>}
+901450	,X!p
+901479	X&;~
+901498	gruC
+901728	xSY?o
+901928	9TK#
+901959	:IBiw0
+902027	{tc3
+902090	UicB
+902124	*iW`
+902298	:;-GB|
+902308	2K;_
+902359	Uqx9
+902515	$&{)
+902699	WR\u
+902861	sgIm
+903019	x`yvX
+903028	uE[RVFzR
+903231	FJ[<
+903308	#K(o
+903314	MI'K
+903356	2 %f
+903442	hw8Q^?
+903454	j(1/
+903583	b\Ea
+903623	/DG0
+903665	u-B+(
+903740	._3I
+903753	2>t9K6
+903845	MaHm
+904040	5soj
+904095	Ux8k~
+904130	Kh_,
+904158	KQ4z
+904172	Bz}Q
+904202	n`R`Y 
+904235	lRrQ
+904288	FDvE
+904317	,T[W
+904355	b>Le
+904558	>-U8
+904564	9w*z
+904631	:/YW
+904657	 mhK
+904897	q$yZe
+905016	1Vx]
+905025	r>v^
+905042	)>dhx
+905136	Kii$$
+905219	f50U
+905404	GALa
+905452	#A.U0
+905556	odCE
+905689	`,w-
+905830	xGKU2
+905865	t^HV
+905870	ZApK
+905908	E<\y
+905934	W?DX
+905969	1hQ;
+906133	yUp^A!
+906141	s"/WWN
+906307	jrF!
+906550	Q3xB
+906638	{{rM:
+906690	]Do%Z*
+906816	*Gyw
+906879	3d09
+906892	[0`GqH
+907060	!$c0'
+907110	+:,H
+907241	&t)*
+907318	pQMT
+907433	,xCtQ
+907561	euWS
+907744	6cX)
+907804	9#HV
+907814	Qj&W*W
+907918	>S$C
+907996	?Go|
+908008	sW:t
+908169	s0##
+908218	ED':
+908288	>(q2
+908313	s)gN
+908318	NIoDm
+908387	]&)Pu
+908407	^P3S
+908568	t"Pn
+908673	NiQa
+908703	,6[2P
+908727	Gd Y
+908968	<LI0
+909075	(O8\;h,
+909089	/Oo}F
+909128	v^mr
+909171	{ <~II~
+909211	[oP-
+909224	j"Dc
+909326	fi6`_
+909505	j!]E
+909674	TUKAC*
+909764	zc27
+909912	29e+
+910320	arG/
+910327	!mA/-
+910341	Lg[4
+910454	Ad|`
+910551	*#NU
+910563	P1nBeXi
+910605	4QLC
+910635	*Y:5n
+910655	MSN^
+910666	$%8Lp
+910692	+TV%
+910805	{3[$
+910838	IdjE
+910866	 G;>
+910996	~@}o
+911334	bJbL
+911665	qSN:
+911731	2P`!+
+911747	A3V`v
+911787	D.)d
+911797	T@-#
+911893	 &`K
+911965	jipA3J
+912059	h{N#
+912174	?gap
+912199	VTz\
+912263	!iz0
+912314	Y^8|
+912351	fX+@l
+912401	D[fKn
+912531	2"2v
+912878	$fUz
+912917	G]_,
+913337	-U1X
+913344	[[}|
+913365	nmyw
+913507	 }x0
+913615	819}
+913653	ZI2#6
+913720	;tiz
+914077	+@J62A
+914218	2)>:?
+914281	YsI%
+914520	$o3|
+914647	c0E1jJ
+914680	7/b~4
+914765	5q\S
+914824	!!$!=]
+914868	L~%~0
+914905	OT8-N
+915281	Vj,$6
+915507	6)hw
+915561	G\Yv
+915656	@H>Jm
+915709	W>Fm
+915757	8DiGk
+915823	/`\zY
+915959	JB/]
+915994	 ,(=
+916018	TQcL-
+916033	V[OC
+916106	hS}nmZ+
+916325	*(;y
+916413	EVj+
+916435	g,mQILd
+916747	Ab6*g
+916768	x%*_
+916884	*JF.
+917118	3>ynV
+917172	y_Hj
+917204	2E[)#
+917253	p?F}
+917356	R2%/
+917382	V$rJ
+917520	~VJGd
+917584	>FRM
+917622	b\5H<
+917689	fO*ilT
+917841	.R*P
+917856	c^vk,
+917945	EQ~:
+918035	CI7I
+918054	THG{
+918078	jgx[
+918105	g3..5
+918206	!KGBL
+918294	vPC&
+918377	Q>iG!
+918423	US):
+918472	BFvB
+918521	O?/V
+918765	#>8"
+918786	jbM cL%]
+918809	KNOe>
+918945	ZB(m
+918950	r`UmD
+919074	X8q"
+919081	7/SFa3j
+919266	:tX@_1i
+919403	uekvr
+919413	7HzP
+919434	3w[q
+919614	N9%C
+919786	YE7Q
+919913	mX^i
+919933	 e7`
+920171	MT%gH
+920196	F43j
+920313	Uw OSLkXM@^
+920446	@y>~
+920572	a-:M
+920633	1(z4
+920698	eDnm
+920758	aQrX]4
+920833	>GWK
+920892	^w[O
+921033	dEkqe
+921130	NtxG
+921150	').!
+921478	N)GLk7=
+921535	o{q1
+921590	3DWb
+921724	Tr)N
+921753	9fqoJ
+921775	mWH_
+921983	e}7CXt
+922071	6hs.
+922094	X`2Mf
+922231	Ik@~
+922248	\`fr|S~c
+922272	]{76^A
+922426	l^Hw+
+922493	SOZZm
+922605	`_je
+922655	8L+~O
+922698	y&rpW
+922720	aX1WM
+922939	uE^y
+923002	?^r3
+923104	u8`6kOh
+923134	!yjM
+923156	W~D6D
+923357	b+Im
+923588	Dh=M
+923629	A,fU
+923701	hpK0
+923712	rX(Z
+923731	sRms
+923792	kbU<
+923855	G_Cg
+923865	&LFf-'
+923969	v+bc\o
+924080	"LIN
+924137	RroT
+924168	1\+A
+924252	c,wJ
+924290	#zn|
+924340	K3"Nj
+924451	i[C_
+924480	gZ38
+924591	Yk2s^?
+924756	cqBj
+924806	Rv:-
+924979	AYlF1
+925022	}V.Z
+925094	}x %
+925364	Zo0R
+925369	(r*~j
+925506	]z4:
+925559	g<nL[
+925621	UWcU
+925647	k?Cvr
+925681	@jl@
+925822	L(W;h2
+925944	,'{f
+926083	cEF#/
+926106	]y0yX3
+926127	?+}c
+926269	qLR/
+926436	aG1er2
+926539	28yj=
+926606	1+XW
+926624	9pKI
+926657	SB9Y<>
+926685	S\)]
+926721	#m~Zmy#
+926799	)VUy
+927018	K]dE'3
+927032	-$c\
+927098	Q!s)
+927195	w%#K?y
+927236	$Y/((t
+927372	^To5,
+927397	o-x_4
+927408	;[Z;
+927439	'BH.
+927448	^eF?
+927475	&)%l
+927569	K]w72
+927744	\7/D
+927750	-UMuE
+927827	{A$c
+928022	;/:t-a/
+928374	f)i}
+928628	8o71
+928679	%0\\
+928730	=Iy/
+928861	7@E%vm
+929090	<Np3
+929208	u;|:.
+929270	\M.u
+929297	2B`,
+929321	c;dSg
+929389	]wZM
+929423	d8#=+
+929659	%V`^6L
+929898	UPqc
+929964	)>"Q
+930084	.>xS
+930255	 i$O
+930340	K&PBAM
+930426	M<!tUk
+930736	'x"m
+930772	Q{B,c
+930860	ue{i
+930873	4w[U
+930895	n!,v
+930951	UgsyP
+930983	!gw,
+931049	5e"ixb
+931077	SN0-(
+931160	>K'M
+931261	gVdY
+931301	Z8@f
+931445	[[:jY
+931552	r-{)
+931614	=,C<
+931731	|m5w
+931747	MM8,;
+931921	0_#]
+931980	U;}>
+932079	TPIYE~
+932096	a^[I^=F8
+932162	gK,Z4
+932267	04E[
+932369	1D%bZ
+932407	9t;Yj
+932433	u]Lg
+932460	L9[sj
+932626	iiK7
+933075	w~URVN
+933219	^I=)
+933340	=}G@
+933425	jt9.
+933495	yB]G
+933507	JQrOs
+933540	^%Gw@>
+933582	>O|}
+933646	DR-Y
+933822	LTAP
+933940	0_IXWM
+934075	i7 0
+934192	'R)\
+934479	1,);c
+934500	O>V8
+934515	FncC
+934520	5?"E
+934638	iyg[#
+934751	*ld3
+935613	Connect
+935657	IP_Port
+935701	MaxIQ
+935743	MaxAI
+935785	MaxHold
+935829	HoldStart
+935927	Done
+935968	Error
+936036	temp_byte
+936082	temp_word
+936128	temp_dword
+936175	byte_count
+936222	len_trecv
+936268	len_msg
+936312	byteCount_msg
+936362	temp_in
+936406	temp_out
+936451	temp_maxAddress
+936503	quantity_data
+936553	byte_offset
+936601	modbus_exception_code
+936659	pMax_Hold
+936705	pHold_Start
+936753	pSend_Length
+936871	CUR_5
+947131	WXOR_DW
+950213	MUL_I
+951547	MUL_I
+952680	MUL_I
+953285	SUB_I
+954596	MUL_I
+955729	MUL_I
+956334	ADD_I
+956941	SUB_I
+958426	ADD_I
+988346	WXOR_DW
+999773	WXOR_DW
+1001948	//64
+1011913	WXOR_DW
+1013745	INT_0
+1013891	Network Comment
+1014512	Table 1
+1014703	System Symbols
+1014747	Always_On
+1014780	Always ON
+1014801	First_Scan_On
+1014838	ON for the first scan cycle only
+1014882	Retentive_Lost
+1014920	ON for one scan cycle if retentive data is lost
+1014979	RUN_Power_Up
+1015015	ON for 1 scan cycle when RUN mode is entered from a power-up condition
+1015097	Clock_60s
+1015130	Clock pulse that is ON for 30 s, OFF for 30 s, for a duty cycle time of 1 min.
+1015220	Clock_1s
+1015252	Clock pulse that is ON for 0.5 s, OFF for 0.5 s, for a duty cycle time of 1 s.
+1015342	Clock_Scan
+1015376	Scan cycle clock which is ON for one cycle and OFF for the next cycle
+1015457	RTC_Lost
+1015489	This bit is turned ON for one scan cycle, if system time was lost on power-up
+1015578	Result_0
+1015610	Set to 1 by the execution of certain instructions when the result of the operation = 0
+1015708	Overflow_Illegal
+1015748	Set to 1 by the execution of certain instructions on overflow or illegal numeric value
+1015846	Neg_Result
+1015880	Set to 1 when a math operation produces a negative result
+1015949	Divide_By_0
+1015984	Set to 1 when an attempt is made to divide by zero
+1016046	Table_Overflow
+1016084	Set to 1 when the Add to Table instruction attempts to overfill the table
+1016169	Table_Empty
+1016204	Set to 1 when a LIFO or FIFO instruction attempts to read from an empty table
+1016293	Not_BCD
+1016324	Set to 1 when an attempt is made to convert a non-BCD value to a binary value
+1016413	Not_Hex
+1016444	Set to 1 when an ASCII value cannot be converted to a valid hexadecimal value
+1016533	Receive_Char
+1016569	Contains each character received from Port 0 or Port 1 during Freeport communication
+1016665	Parity_Err
+1016699	Set for Port 0 or 1 if a parity error is detected in a character received by Port 0 or Port 1
+1016804	Comm_Int_Ovr
+1016840	Set to 1 if the communication interrupt queue overflows (interrupt routine only)
+1016932	Input_Int_Ovr
+1016969	Set to 1 if the input interrupt queue overflows (interrupt routine only)
+1017053	Timed_Int_Ovr
+1017090	Set to 1 if the timed interrupt queue overflows (interrupt routine only)
+1017174	RUN_Err
+1017205	Set to 1 when a run-time programming error is detected
+1017271	Int_Enable
+1017305	Indicates the global interrupt enable state: 1 = interrupts are enabled
+1017388	Xmit0_Idle
+1017422	Set to 1 when the transmitter is idle (Port 0)
+1017480	Xmit1_Idle
+1017514	Set to 1 when the transmitter is idle (Port 1)
+1017572	Force_On
+1017604	Set to 1 when a value is forced: 1 = value forced, 0 = no value forced
+1017686	IO_Err
+1017716	Set to 1 if any I/O errors are present
+1017766	Too_Many_D_IO
+1017803	Set to 1 if too many digital I/O points are connected to the I/O bus
+1017883	Too_Many_A_IO
+1017920	Set to 1 if too many analog I/O points are connected to the I/O bus
+1017999	CPU_ID
+1018029	Identifies the CPU model number
+1018072	CPU_IO
+1018102	Identifies the I/O types
+1018138	EM0_ID
+1018168	Module 0 ID register
+1018200	EM0_Err
+1018231	Module 0 error register
+1018266	EM1_ID
+1018296	Module 1 ID register
+1018328	EM1_Err
+1018359	Module 1 error register
+1018394	EM2_ID
+1018424	Module 2 ID register
+1018456	EM2_Err
+1018487	Module 2 error register
+1018522	EM3_ID
+1018552	Module 3 ID register
+1018584	EM3_Err
+1018615	Module 3 error register
+1018650	EM4_ID
+1018680	Module 4 ID register
+1018712	EM4_Err
+1018743	Module 4 error register
+1018778	EM5_ID
+1018808	Module 5 ID register
+1018840	EM5_Err
+1018871	Module 5 error register
+1018906	Last_Scan
+1018939	Scan time of the last scan cycle
+1018983	Minimum_Scan
+1019019	Minimum scan time recorded since entering the RUN mode
+1019085	Maximum_Scan
+1019121	Maximum scan time recorded since entering the RUN mode
+1019187	SB_ID
+1019216	Signal board ID
+1019243	SB_Err
+1019273	Signal board errors
+1019304	P0_Config
+1019337	Configure port 0 communication: parity, number of data bits per character, baud rate, and protocol
+1019447	P0_Config_0
+1019482	Select Freeport or system protocol for Port 0
+1019539	P1_Config
+1019572	Configure port 1 communication: parity, number of data bits per character, baud rate, and protocol
+1019682	P1_Config_0
+1019717	Select Freeport or system protocol for port 1
+1019774	Time_0_Intrvl
+1019811	Specifies time interval (in 1-ms increments from 1 to 255) of interrupt 0.
+1019897	Time_1_Intrvl
+1019934	Specifies time interval (in 1-ms increments from 1 to 255) of interrupt 1.
+1020020	HSC0_Status
+1020055	HSC0 Counter Status
+1020086	HSC0_Status_5
+1020123	HSC0 current counting direction status: 1= counting up
+1020189	HSC0_Status_6
+1020226	HSC0 current value equals preset value status: 1= equal
+1020293	HSC0_Status_7
+1020330	HSC0 current value is greater than preset value status: 1= greater than 
+1020414	HSC0_Ctrl
+1020447	Configure and control HSC0
+1020485	HSC0_Reset_Level
+1020525	HSC0 active level control for counter reset: 0=active high; 1=active low
+1020609	HSC0_Rate
+1020642	HSC0 counting rate selector: 0=4x (quadrature rate); 1=1x
+1020711	HSC0_Dir
+1020743	HSC0 counting direction control: 0=count down; 1=count up
+1020812	HSC0_Dir_Update
+1020851	HSC0 update the counting direction: 0=no update; 1=update direction
+1020930	HSC0_PV_Update
+1020968	HSC0 update preset value: 0=no update; 1=update preset
+1021034	HSC0_CV_Update
+1021072	HSC0 update current value: 0=no update; 1=update current value
+1021146	HSC0_Enable
+1021181	HSC0 enable: 0=disable; 1=enable
+1021225	HSC0_CV
+1021256	HSC0 new current value
+1021290	HSC0_PV
+1021321	HSC0 new preset value
+1021354	HSC1_Status
+1021389	HSC1 Counter Status
+1021420	HSC1_Status_5
+1021457	HSC1 current counting direction status: 1= counting up
+1021523	HSC1_Status_6
+1021560	HSC1 current value equals preset value status: 1= equal
+1021627	HSC1_Status_7
+1021664	HSC1 current value is greater than preset value status: 1= greater than 
+1021748	HSC1_Ctrl
+1021781	Configure and control HSC1
+1021819	HSC1_Dir
+1021851	HSC1 counting direction control: 0=count down; 1=count up
+1021920	HSC1_Dir_Update
+1021959	HSC1 update the counting direction: 0=no update; 1=update direction
+1022038	HSC1_PV_Update
+1022076	HSC1 update preset value: 0=no update; 1=update preset
+1022142	HSC1_CV_Update
+1022180	HSC1 update current value: 0=no update; 1=update current value
+1022254	HSC1_Enable
+1022289	HSC1 enable: 0=disable; 1=enable
+1022333	HSC1_CV
+1022364	HSC1 new current value
+1022398	HSC1_PV
+1022429	HSC1 new preset value
+1022462	HSC2_Status
+1022497	HSC2 Counter Status
+1022528	HSC2_Status_5
+1022565	HSC2 current counting direction status: 1= counting up
+1022631	HSC2_Status_6
+1022668	HSC2 current value equals preset value status: 1= equal
+1022735	HSC2_Status_7
+1022772	HSC2 current value is greater than preset value status: 1= greater than 
+1022856	HSC2_Ctrl
+1022889	Configure and control HSC2
+1022927	HSC2_Reset_Level
+1022967	HSC2 active level control for counter reset: 0=active high; 1=active low
+1023051	HSC2_Rate
+1023084	HSC2 counting rate selector: 0=4x (quadrature rate); 1=1x
+1023153	HSC2_Dir
+1023185	HSC2 counting direction control: 0=count down; 1=count up
+1023254	HSC2_Dir_Update
+1023293	HSC2 update the counting direction: 0=no update; 1=update direction
+1023372	HSC2_PV_Update
+1023410	HSC2 update preset value: 1 = write new preset value to HSC2 preset
+1023489	HSC2_CV_Update
+1023527	HSC2 update current value: 0=no update; 1=update current value
+1023601	HSC2_Enable
+1023636	HSC2 enable: 0=disable; 1=enable
+1023680	HSC2_CV
+1023711	HSC2 new current value
+1023745	HSC2_PV
+1023776	HSC2 new preset value
+1023809	HSC3_Status
+1023844	HSC3 Counter Status
+1023875	HSC3_Status_5
+1023912	HSC3 current counting direction status: 1= counting up
+1023978	HSC3_Status_6
+1024015	HSC3 current value equals preset value status: 1= equal
+1024082	HSC3_Status_7
+1024119	HSC3 current value is greater than preset value status: 1= greater than 
+1024203	HSC3_Ctrl
+1024236	Configure and control HSC3
+1024274	HSC3_Dir
+1024306	HSC3 counting direction control: 0=count down; 1=count up
+1024375	HSC3_Dir_Update
+1024414	HSC3 update the counting direction: 0=no update; 1=update direction
+1024493	HSC3_PV_Update
+1024531	HSC3 update preset value: 0=no update; 1=update preset
+1024597	HSC3_CV_Update
+1024635	HSC3 update current value: 0=no update; 1=update current value
+1024709	HSC3_Enable
+1024744	HSC3 enable: 0=disable; 1=enable
+1024788	HSC3_CV
+1024819	HSC3 new current value
+1024853	HSC3_PV
+1024884	HSC3 new preset value
+1024917	HSC4_Status
+1024952	HSC4 Counter Status
+1024983	HSC4_Status_5
+1025020	HSC4 current counting direction status: 1= counting up
+1025086	HSC4_Status_6
+1025123	HSC4 current value equals preset value status: 1= equal
+1025190	HSC4_Status_7
+1025227	HSC4 current value is greater than preset value status: 1= greater than 
+1025311	HSC4_Ctrl
+1025344	Configure and control HSC4
+1025382	HSC4_Reset_Level
+1025422	HSC4 active level control for counter reset: 0=active high; 1=active low
+1025506	HSC4_Rate
+1025539	HSC4 counting rate selector: 0=4x (quadrature rate); 1=1x
+1025608	HSC4_Dir
+1025640	HSC4 counting direction control: 0=count down; 1=count up
+1025709	HSC4_Dir_Update
+1025748	HSC4 update the counting direction: 0=no update; 1=update direction
+1025827	HSC4_PV_Update
+1025865	HSC4 update preset value: 0=no update; 1=update preset
+1025931	HSC4_CV_Update
+1025969	HSC4 update current value: 0=no update; 1=update current value
+1026043	HSC4_Enable
+1026078	HSC4 enable: 0=disable; 1=enable
+1026122	HSC4_CV
+1026153	HSC4 new current value
+1026187	HSC4_PV
+1026218	HSC4 new preset value
+1026251	HSC5_Status
+1026286	HSC5 Counter Status
+1026317	HSC5_Status_5
+1026354	HSC5 current counting direction status: 1= counting up
+1026420	HSC5_Status_6
+1026457	HSC5 current value equals preset value status: 1= equal
+1026524	HSC5_Status_7
+1026561	HSC5 current value is greater than preset value status: 1= greater than 
+1026645	HSC5_Ctrl
+1026678	Configure and control HSC5
+1026716	HSC5_Reset_Level
+1026756	HSC5 active level control for counter reset: 0=active high; 1=active low
+1026840	HSC5_Rate
+1026873	HSC5 counting rate selector: 0=4x (quadrature rate); 1=1x
+1026942	HSC5_Dir
+1026974	HSC5 counting direction control: 0=count down; 1=count up
+1027043	HSC5_Dir_Update
+1027082	HSC5 update the counting direction: 0=no update; 1=update direction
+1027161	HSC5_PV_Update
+1027199	HSC5 update preset value: 0=no update; 1=update preset
+1027265	HSC5_CV_Update
+1027303	HSC5 update current value: 0=no update; 1=update current value
+1027377	HSC5_Enable
+1027412	HSC5 enable: 0=disable; 1=enable
+1027456	HSC5_CV
+1027487	HSC5 new current value
+1027521	HSC5_PV
+1027552	HSC5 new preset value
+1027585	PTO0_Status
+1027620	PTO0 Status
+1027643	PLS0_Ovr
+1027675	PTO0 pipeline overflow/underflow, loading pipeline while full or transferring an empty pipeline: 0=No overflow; 1=Pipeline overflow/underflow
+1027828	PLS0_Idle
+1027861	PTO0 idle: 0=PTO in progress; 1=PTO is idle
+1027916	PLS0_Ctrl
+1027949	Monitor and control PTO0 (Pulse Train Output) and PWM0 (Pulse Width Modulation) for Q0.0
+1028049	PLS0_Cycle_Update
+1028090	PTO0/PWM0 update the cycle time or frequency value: 0=no update; 1=write new cycle time/frequency
+1028199	PWM0_PW_Update
+1028237	PWM0 update the pulse width value: 0=no update; 1=write new pulse width
+1028320	PTO0_PC_Update
+1028358	PTO0 update the pulse count value: 0=no update; 1=write new pulse count
+1028441	PWM0_TimeBase
+1028478	PWM0 time base: 0=1us/tick, 1=1ms/tick
+1028528	PLS0_Select
+1028563	PTO0/PWM0 mode select: 0=PWM; 1=PTO.
+1028611	PLS0_Enable
+1028646	PTO0/PWM0 enable: 0=disable; 1=enable.
+1028696	PLS0_Cycle
+1028730	PWM0 cycle time value (2 to 65,535 units of time base); PTO0 frequency value (1 to 65,535 Hz)
+1028835	PWM0_PW
+1028866	PWM0 pulse width value (0 to 65,535 units of time base)
+1028933	PTO0_PC
+1028964	PTO0 pulse count value (1 to 2^32 - 1)
+1029014	PTO1_Status
+1029049	PTO1 Status
+1029072	PLS1_Ovr
+1029104	PTO1 pipeline overflow/underflow, loading pipeline while full or transferring an empty pipeline: 0=No overflow; 1=Pipeline overflow/underflow
+1029257	PLS1_Idle
+1029290	PTO1 idle: 0=PTO in progress; 1=PTO is idle.
+1029346	PLS1_Ctrl
+1029379	Monitor and control PTO1 (Pulse Train Output) and PWM1 (Pulse Width Modulation) for Q0.1
+1029479	PLS1_Cycle_Update
+1029520	PTO1/PWM1 update the cycle time or frequency value: 0=no update; 1=write new cycle time/frequency
+1029629	PWM1_PW_Update
+1029667	PWM1 update the pulse width value: 0=no update; 1=write new pulse width
+1029750	PTO1_PC_Update
+1029788	PTO1 update the pulse count value: 0=no update; 1=write new pulse count
+1029871	PWM1_TimeBase
+1029908	PWM1 time base: 0=1us/tick, 1=1ms/tick
+1029958	PLS1_Select
+1029993	PTO1/PWM1 mode select: 0=PWM; 1=PTO.
+1030041	PLS1_Enable
+1030076	PTO1/PWM1 enable: 0=disable; 1=enable.
+1030126	PLS1_Cycle
+1030160	PWM1 cycle time value (2 to 65,535 units of time base); PTO1 frequency value (1 to 65,535 Hz)
+1030265	PWM1_PW
+1030296	PWM1 pulse width value (0 to 65,535 units of time base)
+1030363	PTO1_PC
+1030394	PTO1 pulse count value (1 to 2^32 - 1)
+1030444	PTO2_Status
+1030479	PTO2 Status
+1030502	PLS2_Ovr
+1030534	PTO2 pipeline overflow/underflow, loading pipeline while full or transferring an empty pipeline: 0=No overflow; 1=Pipeline overflow/underflow
+1030687	PLS2_Idle
+1030720	PTO2 idle: 0 = PTO in progress;1= PTO is idle
+1030777	PLS2_Ctrl
+1030810	Monitor and control PTO2 (Pulse Train Output) and PWM2 (Pulse Width Modulation) for Q0.3
+1030910	PLS2_Cycle_Update
+1030951	PTO2/PWM2 update the cycle time or frequency value: 0=no update; 1=write new cycle time/frequency
+1031060	PWM2_PW_Update
+1031098	PWM2 update the pulse width value: 0=no update; 1= write new pulse width
+1031182	PTO2_PC_Update
+1031220	PTO2 update the pulse count value: 0=no update; 1= write new pulse count
+1031304	PWM2_TimeBase
+1031341	PWM2 time base: 0=1us/tick, 1=1ms/tick
+1031391	PLS2_Select
+1031426	PTO2/PWM2 mode select: 0=PWM; 1=PTO.
+1031474	PLS2_Enable
+1031509	PTO2/PWM2 enable: 0=disable; 1=enable.
+1031559	PLS2_Cycle
+1031593	PWM2 cycle time value (2 to 65,535 units of time base); PTO2 frequency value (1 to 65,535 Hz)
+1031698	PWM2_PW
+1031729	PWM2 pulse width value (0 to 65,535 units of time base)
+1031796	PTO2_PC
+1031827	PTO2 pulse count value (1 to 2^32 - 1)
+1031877	P0_Stat_Rcv
+1031912	Port 0 receive message status
+1031953	P0_Stat_Rcv_0
+1031990	1=Receive message terminated: Parity error
+1032044	P0_Stat_Rcv_1
+1032081	1=Receive message terminated: Maximum character count achieved
+1032155	P0_Stat_Rcv_2
+1032192	1=Receive message terminated: Timer expired
+1032247	P0_Stat_Rcv_5
+1032284	1=Receive message terminated: End character received
+1032348	P0_Stat_Rcv_6
+1032385	1=Receive message terminated: Error in input parameter or missing start or end condition 
+1032486	P0_Stat_Rcv_7
+1032523	1=Receive message terminated: User disable command
+1032585	P0_Ctrl_Rcv
+1032620	Receive message control
+1032655	P0_Ctrl_Rcv_1
+1032692	0=Ignore break conditions; 1=Use break conditions as start of message detection
+1032783	P0_Ctrl_Rcv_2
+1032820	0=Ignore SMW92, 1= Terminate receive if the time period in SMW92 is exceeded
+1032908	P0_Ctrl_Rcv_3
+1032945	0=Timer is an inter-character timer, 1=Timer is a message timer
+1033020	P0_Ctrl_Rcv_4
+1033057	0=Ignore SMW90, 1=Use the value of SMW90 to detect an idle condition
+1033137	P0_Ctrl_Rcv_5
+1033174	0=Ignore SMB89, 1=Use the value of SMB89 to detect end of message
+1033251	P0_Ctrl_Rcv_6
+1033288	0=Ignore SMB88, 1=Use the value of SMB88 to detect start of message
+1033367	P0_Ctrl_Rcv_7
+1033404	0=Receive message function disabled, 1=Receive message function enabled
+1033487	P0_Start_Char
+1033524	Start of message character
+1033562	P0_End_Char
+1033597	End of message character
+1033633	P0_Idle_Time
+1033669	Idle line time period given in milliseconds
+1033724	P0_Timeout
+1033758	Inter-character/message timer time-out value given in milliseconds
+1033836	P0_Max_Char
+1033871	Maximum number of characters to be received (1 to 255 bytes)
+1033943	P1_Stat_Rcv
+1033978	Port 1 receive message status
+1034019	P1_Stat_Rcv_0
+1034056	1=Receive message terminated: Parity error
+1034110	P1_Stat_Rcv_1
+1034147	1=Receive message terminated: Maximum character count achieved
+1034221	P1_Stat_Rcv_2
+1034258	1=Receive message terminated: Timer expired
+1034313	P1_Stat_Rcv_5
+1034350	1=Receive message terminated: End character received
+1034414	P1_Stat_Rcv_6
+1034451	1=Receive message terminated: Error in input parameter or missing start or end condition 
+1034552	P1_Stat_Rcv_7
+1034589	1=Receive message terminated: User disable command
+1034651	P1_Ctrl_Rcv
+1034686	Receive message control
+1034721	P1_Ctrl_Rcv_1
+1034758	0=Ignore break conditions; 1=Use break conditions as start of message detection
+1034849	P1_Ctrl_Rcv_2
+1034886	0=Ignore SMW192, 1= Terminate receive if the time period in SMW192 is exceeded
+1034976	P1_Ctrl_Rcv_3
+1035013	0=Timer is an inter-character timer, 1=Timer is a message timer
+1035088	P1_Ctrl_Rcv_4
+1035125	0=Ignore SMW190, 1=Use the value of SMW190 to detect an idle condition
+1035207	P1_Ctrl_Rcv_5
+1035244	0=Ignore SMB189, 1=Use the value of SMB189 to detect end of message
+1035323	P1_Ctrl_Rcv_6
+1035360	0=Ignore SMB188, 1=Use the value of SMB188 to detect start of message
+1035441	P1_Ctrl_Rcv_7
+1035478	0=Receive message function disabled, 1=Receive message function enabled
+1035561	P1_Start_Char
+1035598	Start of message character
+1035636	P1_End_Char
+1035671	End of message character
+1035707	P1_Idle_Time
+1035743	Idle line time period given in milliseconds
+1035798	P1_Timeout
+1035832	Inter-character/message timer time-out value given in milliseconds
+1035910	P1_Max_Char
+1035945	Maximum number of characters to be received (1 to 255 bytes)
+1036017	EM_Parity_Err
+1036054	This word is incremented each time a parity error is detected on the expansion I/O bus. It is cleared upon power up and by the user writing a zero.
+1036213	CPU_Alarm
+1036261	SB_Alarm
+1036293	Signal board
+1036317	EM0_Alarm
+1036350	Expansion module bus slot 0
+1036389	EM1_Alarm
+1036422	Expansion module bus slot 1
+1036461	EM2_Alarm
+1036494	Expansion module bus slot 2
+1036533	EM3_Alarm
+1036566	Expansion module bus slot 3
+1036605	EM4_Alarm
+1036638	Expansion module bus slot 4
+1036677	EM5_Alarm
+1036710	Expansion module bus slot 5
+1036749	DL0_InitResult
+1036787	Initialization result code for Data Log 0
+1036840	DL1_InitResult
+1036878	Initialization result code for Data Log 1
+1036931	DL2_InitResult
+1036969	Initialization result code for Data Log 2
+1037022	DL3_InitResult
+1037060	Initialization result code for Data Log 3
+1037113	DL0_Maximum
+1037148	Maximum number of records configured for Data Log 0
+1037211	DL0_Current
+1037246	Current number of records present for Data Log 0
+1037306	DL1_Maximum
+1037341	Maximum number of records configured for Data Log 1
+1037404	DL1_Current
+1037439	Current number of records present for Data Log 1
+1037499	DL2_Maximum
+1037534	Maximum number of records configured for Data Log 3
+1037597	DL2_Current
+1037632	Current number of records present for Data Log 3
+1037692	DL3_Maximum
+1037727	Maximum number of records configured for Data Log 3
+1037790	DL3_Current
+1037825	Current number of records present for Data Log 3
+1037885	PLS0_Abort_AE
+1037922	PTO0 profile was aborted due to an add error: 0=no abort; 1=aborted
+1038001	PLS0_Disable_UC
+1038040	PTO0 user manually disabled a PTO profile while it was running: 0=not disabled; 1=manually disabled
+1038151	PTO0_Operation
+1038189	PTO0 select single/multiple segment operation: 0=single; 1=multiple
+1038268	PTO0_Seg_Num
+1038304	The currently executing segment number for PTO0's profile
+1038373	PTO0_Profile_Offset
+1038416	Starting location of PTO0's profile table (byte offset from V0)
+1038491	PLS1_Abort_AE
+1038528	PTO1 profile was aborted due to an add error: 0=no abort; 1=aborted
+1038607	PLS1_Disable_UC
+1038646	PTO1 user manually disabled a PTO profile while it was running: 0=not disabled; 1=manually disabled
+1038757	PTO1_Operation
+1038795	PTO1 select single/multiple segment operation: 0=single; 1=multiple
+1038874	PTO1_Seg_Num
+1038910	The currently executing segment number for PTO1's profile
+1038979	PTO1_Profile_Offset
+1039022	Starting location of PTO1's profile table (byte offset from V0)
+1039097	PLS2_Abort_AE
+1039134	PTO2 profile was aborted due to an add error: 0=no abort; 1=aborted
+1039213	PLS2_Disable_UC
+1039252	PTO2 user manually disabled a PTO profile while it was running: 0=not disabled; 1=manually disabled
+1039363	PTO2_Operation
+1039401	PTO2 select single/multiple segment operation: 0=single; 1=multiple
+1039480	PTO2_Seg_Num
+1039516	The currently executing segment number for PTO2's profile
+1039585	PTO2_Profile_Offset
+1039628	Starting location of PTO2's profile table (byte offset from V0)
+1039703	PTO3_Status
+1039738	PTO3 Status
+1039761	PLS3_Ovr
+1039793	PTO3 pipeline overflow/underflow, loading pipeline while full or transferring an empty pipeline: 0=No overflow; 1=Pipeline overflow/underflow
+1039946	PLS3_Idle
+1039979	PTO3 idle: 0 = PTO in progress;1= PTO is idle
+1040036	PLS3_Ctrl
+1040069	Monitor and control PTO3 (Pulse Train Output) and PWM3 (Pulse Width Modulation) for Q0.2
+1040169	PLS3_Cycle_Update
+1040210	PTO3/PWM3 update the cycle time or frequency value: 0=no update; 1=write new cycle time/frequency
+1040319	PWM3_PW_Update
+1040357	PWM3 update the pulse width value: 0=no update; 1= write new pulse width
+1040441	PTO3_PC_Update
+1040479	PTO3 update the pulse count value: 0=no update; 1= write new pulse count
+1040563	PWM3_TimeBase
+1040600	PWM3 time base: 0=1us/tick, 1=1ms/tick
+1040650	PLS3_Select
+1040685	PTO3/PWM3 mode select: 0=PWM; 1=PTO.
+1040733	PLS3_Enable
+1040768	PTO3/PWM3 enable: 0=disable; 1=enable.
+1040818	PLS3_Cycle
+1040852	PWM3 cycle time value (2 to 65,535 units of time base); PTO3 frequency value (1 to 65,535 Hz)
+1040957	PWM3_PW
+1040988	PWM3 pulse width value (0 to 65,535 units of time base)
+1041055	PTO3_PC
+1041086	PTO3 pulse count value (1 to 2^32 - 1)
+1041136	PLS3_Abort_AE
+1041173	PTO3 profile was aborted due to an add error: 0=no abort; 1=aborted
+1041252	PLS3_Disable_UC
+1041291	PTO3 user manually disabled a PTO profile while it was running: 0=not disabled; 1=manually disabled
+1041402	PTO3_Operation
+1041440	PTO3 select single/multiple segment operation: 0=single; 1=multiple
+1041519	PTO3_Seg_Num
+1041555	The currently executing segment number for PTO3's profile
+1041624	PTO3_Profile_Offset
+1041667	Starting location of PTO3's profile table (byte offset from V0)
+1041742	HSC0_TYPE
+1041775	HSC0 type: 0=Count 1=Frequency
+1041817	HSC0_FREQ_PERIOD
+1041857	HSC0 frequency measuring period: 0=1s 1=100ms 2=10ms
+1041921	HSC1_TYPE
+1041954	HSC1 type: 0=Count 1=Frequency
+1041996	HSC1_FREQ_PERIOD
+1042036	HSC1 frequency measuring period: 0=1s 1=100ms 2=10ms
+1042100	HSC2_TYPE
+1042133	HSC2 type: 0=Count 1=Frequency
+1042175	HSC2_FREQ_PERIOD
+1042215	HSC2 frequency measuring period: 0=1s 1=100ms 2=10ms
+1042279	HSC3_TYPE
+1042312	HSC3 type: 0=Count 1=Frequency
+1042354	HSC3_FREQ_PERIOD
+1042394	HSC3 frequency measuring period: 0=1s 1=100ms 2=10ms
+1042458	HSC4_TYPE
+1042491	HSC4 type: 0=Count 1=Frequency
+1042533	HSC4_FREQ_PERIOD
+1042573	HSC4 frequency measuring period: 0=1s 1=100ms 2=10ms
+1042637	HSC5_TYPE
+1042670	HSC5 type: 0=Count 1=Frequency
+1042712	HSC5_FREQ_PERIOD
+1042752	HSC5 frequency measuring period: 0=1s 1=100ms 2=10ms
+1042845	POU Symbols
+1042886	INPUT_TABLE
+1042949	AUTO_RUN
+1042993	CUR_0
+1043034	CUR_1
+1043153	I_BCD
+1043194	write_RTC
+1043239	BCD_I
+1043280	read_RTC
+1043324	CUR_2
+1043365	CUR_3
+1043406	CUR_4
+1043528	MBUS_SERVER
+1043575	CUR_5
+1043616	INT_0
+1043645	Interrupt routine comments
+1043959	I/O Symbols
+1044000	CPU_Input0
+1044046	CPU_Input1
+1044092	CPU_Input2
+1044138	CPU_Input3
+1044184	CPU_Input4
+1044230	CPU_Input5
+1044276	CPU_Input6
+1044322	CPU_Input7
+1044368	CPU_Input8
+1044414	CPU_Input9
+1044460	CPU_Input10
+1044507	CPU_Input11
+1044554	CPU_Input12
+1044601	CPU_Input13
+1044648	CPU_Input14
+1044695	CPU_Input15
+1044742	CPU_Input16
+1044789	CPU_Input17
+1044836	CPU_Input18
+1044883	CPU_Input19
+1044930	CPU_Input20
+1044977	CPU_Input21
+1045024	CPU_Input22
+1045071	CPU_Input23
+1045118	CPU_
+1045164	CPU_
+1045210	CPU_
+1045256	CPU_
+1045302	CPU_
+1045348	CPU_
+1045394	CPU_
+1045440	CPU_
+1045486	CPU_
+1045532	CPU_
+1045578	CPU_
+1045624	CPU_
+1045670	EM0_
+1045715	EM0_
+1045760	EM0_
+1045805	EM0_
+1045850	EM0_
+1045895	EM0_
+1045940	EM0_
+1045985	EM0_
+1046030	EM0_
+1046075	EM0_
+1046120	EM0_
+1046166	EM0_
+1046212	EM0_
+1046258	EM0_
+1046304	EM0_
+1046350	EM0_
+1046396	EM1_
+1046441	EM1_
+1046486	EM1_
+1046531	EM1_
+1046576	EM1_
+1046621	EM1_
+1046666	EM1_
+1046711	EM1_
+1046756	EM1_
+1046801	EM1_
+1046846	EM1_
+1046892	EM1_
+1046938	EM1_
+1046984	EM1_
+1047030	EM1_
+1047076	EM1_
+1047122	CPU_Output0
+1047169	CPU_Output1
+1047216	CPU_Output2
+1047263	CPU_Output3
+1047310	CPU_Output4
+1047357	CPU_Output5
+1047404	CPU_Output6
+1047451	CPU_Output7
+1047498	CPU_Output8
+1047545	CPU_Output9
+1047592	CPU_Output10
+1047640	CPU_Output11
+1047688	CPU_Output12
+1047736	CPU_Output13
+1047784	CPU_Output14
+1047832	CPU_Output15
+1047880	CPU_
+1047926	CPU_
+1047972	CPU_
+1048018	CPU_
+1048064	CPU_
+1048110	CPU_
+1048156	CPU_
+1048202	CPU_
+1048248	EM0_
+1048293	EM0_
+1048338	EM0_
+1048383	EM0_
+1048428	EM0_
+1048473	EM0_
+1048518	EM0_
+1048563	EM0_
+1048608	EM0_
+1048653	EM0_
+1048698	EM0_
+1048744	EM0_
+1048790	EM0_
+1048836	EM0_
+1048882	EM0_
+1048928	EM0_
+1048974	EM1_
+1049019	EM1_
+1049064	EM1_
+1049109	EM1_
+1049154	EM1_
+1049199	EM1_
+1049244	EM1_
+1049289	EM1_
+1049334	EM1_
+1049379	EM1_
+1049424	EM1_
+1049470	EM1_
+1049516	EM1_
+1049562	EM1_
+1049608	EM1_
+1049654	EM1_
+1049700	EM2_
+1049745	EM2_
+1049790	EM2_
+1049835	EM2_
+1049880	EM2_
+1049925	EM2_
+1049970	EM2_
+1050015	EM2_
+1050060	EM2_
+1050105	EM2_
+1050150	EM2_
+1050196	EM2_
+1050242	EM2_
+1050288	EM2_
+1050334	EM2_
+1050380	EM2_
+1050426	EM3_
+1050471	EM3_
+1050516	EM3_
+1050561	EM3_
+1050606	EM3_
+1050651	EM3_
+1050696	EM3_
+1050741	EM3_
+1050786	EM3_
+1050831	EM3_
+1050876	EM3_
+1050922	EM3_
+1050968	EM3_
+1051014	EM3_
+1051060	EM3_
+1051106	EM3_
+1051181	Modbus TCP Server (v1.0)
+1051235	mConnectionTable
+1051275	The start of the connection table (8x17 bytes)
+1051333	pTable
+1051363	This keeps track of whch table entry we are at
+1051421	mPattern
+1051453	Contains the pointer of the current Connection Table entry (8 entries)
+1051535	pConnection_ID
+1051573	Pattern used to determine if library V-memory needs to be initialized
+1051654	pIP_Port
+1051698	pMax_IQ
+1051741	pMax_AI
+1051784	mOUCTbl
+1051815	Table to pass into the OUC Instructions (Allocate 13 bytes)
+1051886	mOUCTbl_Active
+1051936	mOUCTbl_Done
+1051984	mOUCTbl_REQ
+1052031	mOUCTbl_ConnectionID
+1052075	TCON, TDCON, TSEND, TRECV - Connection ID to use for this Modbus request (Defau
+1052166	mOUCTbl_ConnectionType
+1052212	TCON
+1052228	mOUCTbl_DataLength
+1052270	TSEND, TRECV
+1052294	mOUCTbl_RemoteIPAddr
+1052338	TCON
+1052354	mOUCTbl_DataPointer
+1052397	TSEND, TRECV
+1052421	mOUCTbl_RemotePort
+1052463	TCON
+1052479	mOUCTbl_Localport
+1052520	TCON
+1052536	mSubtractionResult
+1052590	mSubtractionResultLSB
+1052647	mMod8
+1052688	mMod8LSByte
+1052735	mBitOffset
+1052769	The MSByte is cleared because because of the AND  with 16#07
+1052841	mBitOffsetLSB
+1052890	mServerAddress
+1052940	mServerAddressLSWord
+1052996	mMsgBuf
+1053027	Message Buffer for modbus request and response (Allocate 253 bytes)
+1053106	mMsgBuf_Protocol
+1053146	Offset: 2
+1053167	mMsgBuf_Length
+1053205	Offset: 4
+1053226	mMsgBuf_FunctionCode
+1053270	Offset: 7
+1053291	mMsgBuf_ByteCountRespon
+1053338	Offset: 8
+1053359	mMsgBuf_Address
+1053398	Offset: 8
+1053419	mMsgBuf_ReadDataRespons
+1053466	Offset: 9
+1053487	mMsgBuf_ReadDataResWord
+1053534	Offset: 9
+1053555	mMsgBuf_Quantity
+1053595	Offset: 10
+1053617	mMsgBuf_ByteCountReq
+1053661	Offset: 12
+1053683	mMsgBuf_WriteReqValues
+1053729	Offset: 13
+1053751	mHalfWayPoint
+1053788	0 thru 444: Half-way point: 223
+1053831	mConnected
+1053877	mQuantityOutputs
+1053929	mQuantityOutputsLSByte
+1053987	mOutputValuesMSByte
+1054042	mOutputValues
+1054091	mOutputValuesLSByte
+1054146	mState
+1054188	mLastByte
+1054221	The last byte of Library memory is used to check for HR memory overlap
+1054303	LabelState_Idle
+1054340	No connection requested
+1054375	ConstDefaultModbusPort
+1054431	ConstModbusProtocol_ID
+1054475	MBAP Header Protocol Identifier = 0 for Modbus
+1054533	ConstStartIMemory
+1054584	NULL
+1054622	Excep_IllegalFunction
+1054665	Modbus Exception Code - Illegal Function Code
+1054722	LabelState_Connecting
+1054765	Attempting to open a passive connection to the device
+1054830	ConstFC_ReadDiscOut
+1054883	ConstOffset_Conn_ID
+1054936	LabelState_Receive
+1054976	Waiting for a Modbus request message to arrive
+1055034	ConstFC_ReadDiscIn
+1055086	Excep_IllegalAddress
+1055128	Modbus Exception Code - Illegal Data Address
+1055184	LabelState_Send
+1055221	Build the Modbus response message and send the message
+1055287	ConstFC_ReadHoldReg
+1055340	ConstExcepMsgLength
+1055393	Excep_IllegalValue
+1055433	Modbus Exception Code - Illegal Data value
+1055487	ConstOffset_IP_Port
+1055540	ConstFC_ReadInputReg
+1055594	LabelState_Disconnect
+1055637	Close the connection if currently open
+1055687	ConstFC_WriteSingleCoil
+1055744	ConstOffset_MaxIQ
+1055795	ConstFC_WriteSingleReg
+1055851	ConstOffset_MaxAI
+1055902	ConstMaxTableEntries
+1055944	Maximum number of entries in table (Same as max number of active OUC connections)
+1056037	ConstOffset_MaxHold
+1056090	ConstExcepDataLength
+1056144	ConstOffset_HoldStart
+1056199	ConstTCON_TypeTCP
+1056250	ConstOffset_SendLength
+1056306	ConstFC_WriteMultCoils
+1056362	ConstFC_WriteMultReg
+1056416	ConstTableEntryLength
+1056471	LabelParseTblLoop
+1056522	LabelExitNoMatch
+1056572	LabelExitWithMatch
+1056624	Label_Initialize
+1056674	LabelProcessReceive
+1056727	LabelException
+1056763	Modbus Exception Code - Illegal Function
+1056815	LabelReadyToSend
+1056865	LabelLoopStart
+1056913	Label_Error
+1056946	An error occurred so set the Error output byte
+1057004	Label_Exit_Instruction
+1057060	LabelNoAIMemError
+1057111	LabelNoHoldMemError
+1057164	Error_UnknownState
+1057204	State machine has entered an unknown stat. Check the network connection and make sure that the library symbols are not being modified anywhere else in the CPU.
+1057375	Error_InvalidMaxIQ
+1057415	Invalid value for input MaxIQ
+1057456	Error_InvalidMaxAI
+1057496	Invalid value for input MaxAI
+1057537	Error_InvalidMaxHold
+1057579	Invalid value for input MaxHold
+1057622	Error_HoldRegNotInMem
+1057665	HoldStart input is not in V memory or the range of holding registers exceeds the V memory range
+1057772	Error_HROverlapsSymbols
+1057817	Holding registers overlap Modbus Server symbols
+1057876	Error_InputMismatch
+1057917	The input values do not match the values for the current connection. Reset the connection to update the input values.
+1058046	ConstMaxAIMemoryWords
+1058101	ConstTableSizeInWORDS
+1058156	ConsMaxPNIOByte
+1058205	ConstConnectionID_0
+1058258	ConstMaxIQMemoryBits
+1058312	ConstMaxVMemoryWords
+1058366	ConstStartQMemory
+1058417	ConstStartAIMemory
+1058469	ConstMemFinalPattern
+1058523	ConstMemInitialPattern
+1058579	LabelFC_ReadDiscOut
+1058632	LabelFC_ReadDiscIn
+1058684	LabelFC_ReadHoldReg
+1058737	LabelFC_ReadInputReg
+1058791	LabelFC_WriteSingleCoil
+1058848	LabelFC_WriteSingleReg
+1058904	LabelFC_WriteMultCoils
+1058960	LabelFC_WriteMultReg
+1059014	Error_ConnInProgress
+1059056	connection is currently in process of connecting
+1059116	Error_DisConInProgress
+1059160	connection is currently in process of disconnecting
+1059223	Error_SendInProgress
+1059265	connection is busy and cannot process a send at this time
+1059334	Error_TempCommuincation
+1059379	temporary communication error
+1059420	Error_ConnRefusedOrDrop
+1059465	connection partner refused connection or actively ended it (cable pulled?)
+1059551	Error_ConnUnavailable
+1059594	connection partner cannot be reached
+1059642	Error_ConnAborted
+1059681	execution timeout
+1059710	Error_ConnIdInUse
+1059749	connection ID is already in use with a different IPaddress/port/tsap combination
+1059841	Error_NoConnResources
+1059884	no connection resource available, maxx connections in use
+1059953	Error_InvalidConnID
+1059994	connection ID is outside allowed range
+1060044	ConstOUC_Status_LenErr
+1060088	more bytes received than buffer length supports (extra bytes discarded)
+1060171	ConstHalfWayPoint
+1060210	444 / 2 = 222
+1060235	ConstMaxDataLength
+1060287	Error_GeneralError
+1060327	General error code
+1060357	Label_NotReached
+1060443	Chart 1
+1087520	CPU SR60
+1087531	V02.08.02_00.00.00.00
+1087554	CPU SR60        V
+1087770	Project1
+1088031	Mbp?
+1088746	Mbp?
+1089461	Mbp?
+1090176	Mbp?
+1090918	=fff?
+1090926	PID0_CTRL
+1091192	=fff?
+1091200	PID1_CTRL
+1091466	=fff?
+1091474	PID2_CTRL
+1091740	=fff?
+1091748	PID3_CTRL
+1092014	=fff?
+1092022	PID4_CTRL
+1092288	=fff?
+1092296	PID5_CTRL
+1092562	=fff?
+1092570	PID6_CTRL
+1092836	=fff?
+1092844	PID7_CTRL
+1093110	=fff?
+1093118	PID8_CTRL
+1093384	=fff?
+1093392	PID9_CTRL
+1093658	=fff?
+1093666	PID10_CTRL
+1093933	=fff?
+1093941	PID11_CTRL
+1094208	=fff?
+1094216	PID12_CTRL
+1094483	=fff?
+1094491	PID13_CTRL
+1094758	=fff?
+1094766	PID14_CTRL
+1095033	=fff?
+1095041	PID15_CTRL
+1095076	PID_EXE
+1095196	EXTERN_RESET0
+1095215	DIR_CHANGE0
+1095232	COUNT_EQ0
+1095316	EXTERN_RESET1
+1095335	DIR_CHANGE1
+1095352	COUNT_EQ1
+1095436	EXTERN_RESET2
+1095455	DIR_CHANGE2
+1095472	COUNT_EQ2
+1095556	EXTERN_RESET3
+1095575	DIR_CHANGE3
+1095592	COUNT_EQ3
+1095676	EXTERN_RESET4
+1095695	DIR_CHANGE4
+1095712	COUNT_EQ4
+1095796	EXTERN_RESET5
+1095815	DIR_CHANGE5
+1095832	COUNT_EQ5
+1096137	Chinese
+1096243	Chinese
+1096349	Chinese
+1096455	Chinese
+1096561	Chinese
+1096645	NET_EXE
+1103220	EXTERN_RESET0
+1103239	DIR_CHANGE0
+1103256	COUNT_EQ0
+1103348	EXTERN_RESET1
+1103367	DIR_CHANGE1
+1103384	COUNT_EQ1
+1103476	EXTERN_RESET2
+1103495	DIR_CHANGE2
+1103512	COUNT_EQ2
+1103604	EXTERN_RESET3
+1103623	DIR_CHANGE3
+1103640	COUNT_EQ3
+1103732	EXTERN_RESET4
+1103751	DIR_CHANGE4
+1103768	COUNT_EQ4
+1103860	EXTERN_RESET5
+1103879	DIR_CHANGE5
+1103896	COUNT_EQ5

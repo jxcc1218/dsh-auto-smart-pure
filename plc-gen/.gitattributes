@@ -1,0 +1,34 @@
+# ============================================================================
+# .gitattributes —— 锁定换行符,防止 git 自动转换破坏产物格式
+# ============================================================================
+# 背景:本项目产物对换行符有**硬性要求**:
+#   · .awl / 数据块 .txt → MicroWIN 要求 **CRLF**(见 generation-norms §1)
+#   · .md / .xlsx(json 等) → 无硬性要求,但统一为好
+# git 默认在 Windows 上做 LF↔CRLF 自动转换(text=auto),可能:
+#   ① 把产物 .awl 的 CRLF 改成 LF → 导入 MicroWIN 出问题
+#   ② 或反之,造成"看起来没改却被标记为改动"
+# 故此处**显式声明**,禁止自动转换。
+# ----------------------------------------------------------------------------
+
+# 默认:不做任何换行符转换(最重要的一条)
+* -text
+
+# 文本文件按二进制处理会失去 diff,故对纯文本显式声明为文本但**不转换**
+*.md    text eol=lf
+*.mjs   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+
+# 产物类:必须保持 CRLF(由生成器写出的字节,git 不得干预)
+*.awl   -text
+*.txt   -text
+*.smart -text
+*.xlsx  -text
+
+# 二进制
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.chm   binary
+*.htm   -text

@@ -1,0 +1,32 @@
+ORGANIZATION_BLOCK 程序块:OB1
+TITLE=Box_Instr_Test_v2
+// TON/CTU wrapped in LPS-LRD-LPP to be recognized as ladder boxes
+BEGIN
+Network 1 
+LD     SM0.0
+LPS
+LD     I0.0
+AN     I0.1
+ALD
+TON    T37, +100
+LRD
+AW>=   T37, +100
+=      Q0.0
+LPP
+Network 2 
+LD     SM0.0
+LPS
+LD     I0.2
+LD     I0.3
+CTU    C0, +5
+LRD
+LD     C0
+=      Q0.1
+LPP
+Network 3 
+LD     I0.4
+MOVW   +1234, VW100
+Network 4 
+LDW>=  VW100, +100
+=      Q0.2
+END_ORGANIZATION_BLOCK

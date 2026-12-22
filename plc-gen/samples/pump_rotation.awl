@@ -1,0 +1,148 @@
+ORGANIZATION_BLOCK 主程序:OB1
+TITLE=
+BEGIN
+// 一键启动 I0.0:自锁总运行 M0.0
+Network 1 
+LD      I0.0
+S       M0.0, 1
+// 一键停止 I0.1:复位总运行 M0.0
+Network 2 
+LD      I0.1
+R       M0.0, 1
+// 停机态复位全部泵输出与故障自锁
+Network 3 
+LDN     M0.0
+R       Q0.2, 4
+R       M2.0, 4
+// 停机态把组合号 VW100 预置为 1
+Network 4 
+LDN     M0.0
+MOVW    +1, VW100
+// 30分钟轮休定时 T37(运行中计时,100ms基础 PT=18000)
+Network 5 
+LD      M0.0
+TON     T37, +18000
+// 定时到点 T37:置位轮换脉冲 M3.0(随后在推进网复位)
+Network 6 
+LD      T37
+S       M3.0, 1
+// 组合号加一并复位定时器与轮换脉冲(1..6轮换;T37重触发)
+Network 7 
+LD      M3.0
+INCW    VW100
+R       M3.0, 1
+// T37 到点后复位自身使能,开始下一轮 30 分钟计时
+Network 8 
+LD      T37
+R       T37, 1
+// 组合号超过 6 回卷为 1
+Network 9 
+LDW>=   VW100, +7
+MOVW    +1, VW100
+// 组合1选通(P1+P2):组合号=1 且 总运行(成员标志,故障由泵输出自隔离)
+Network 10 
+LDW=    VW100, +1
+A       M0.0
+=       M1.0
+// 组合2选通(P1+P3):组合号=2 且 总运行
+Network 11 
+LDW=    VW100, +2
+A       M0.0
+=       M1.1
+// 组合3选通(P1+P4):组合号=3 且 总运行
+Network 12 
+LDW=    VW100, +3
+A       M0.0
+=       M1.2
+// 组合4选通(P2+P3):组合号=4 且 总运行
+Network 13 
+LDW=    VW100, +4
+A       M0.0
+=       M1.3
+// 组合5选通(P2+P4):组合号=5 且 总运行
+Network 14 
+LDW=    VW100, +5
+A       M0.0
+=       M1.4
+// 组合6选通(P3+P4):组合号=6 且 总运行
+Network 15 
+LDW=    VW100, +6
+A       M0.0
+=       M1.5
+// 泵1输出 Q0.2 = (组合1或2或3选通) 且 总运行 且 非故障1
+Network 16 
+LD      M1.0
+O       M1.1
+O       M1.2
+A       M0.0
+AN      M2.0
+=       Q0.2
+// 泵2输出 Q0.3 = (组合1或4或5选通) 且 总运行 且 非故障2
+Network 17 
+LD      M1.0
+O       M1.3
+O       M1.4
+A       M0.0
+AN      M2.1
+=       Q0.3
+// 泵3输出 Q0.4 = (组合2或4或6选通) 且 总运行 且 非故障3
+Network 18 
+LD      M1.1
+O       M1.3
+O       M1.5
+A       M0.0
+AN      M2.2
+=       Q0.4
+// 泵4输出 Q0.5 = (组合3或5或6选通) 且 总运行 且 非故障4
+Network 19 
+LD      M1.2
+O       M1.4
+O       M1.5
+A       M0.0
+AN      M2.3
+=       Q0.5
+// 泵故障检测与自锁 P1(运行且I0.2故障=1 -> 置M2.0)
+Network 20 
+LD      Q0.2
+A       I0.2
+S       M2.0, 1
+// 泵故障自锁 P2(I0.3) -> M2.1
+Network 21 
+LD      Q0.3
+A       I0.3
+S       M2.1, 1
+// 泵故障自锁 P3(I0.4) -> M2.2
+Network 22 
+LD      Q0.4
+A       I0.4
+S       M2.2, 1
+// 泵故障自锁 P4(I0.5) -> M2.3
+Network 23 
+LD      Q0.5
+A       I0.5
+S       M2.3, 1
+// 任一台泵故障 -> 声报警 Q0.0
+Network 24 
+LD      M2.0
+O       M2.1
+O       M2.2
+O       M2.3
+=       Q0.0
+// 任一台泵故障 -> 光报警 Q0.1
+Network 25 
+LD      M2.0
+O       M2.1
+O       M2.2
+O       M2.3
+=       Q0.1
+Network 26 
+// 预留
+Network 27 
+// 预留
+Network 28 
+// 预留
+Network 29 
+// 预留
+Network 30 
+// 预留
+END_ORGANIZATION_BLOCK

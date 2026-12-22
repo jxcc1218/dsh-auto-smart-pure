@@ -1,0 +1,37 @@
+{
+  "title": "电机控制系统",
+  "description": "示例:自然语言→程序。启动 I0.0 置位电机 Q0.0,停止 I0.1 复位;运行触发 5 秒定时 TON,到时置位预热完成 M0.0;预热完成上升沿把运行次数 VW100 加一;累计达 50 次亮 Q0.1。",
+  "blocks": [
+    {
+      "type": "OB", "name": "程序块", "number": "1",
+      "networks": [
+        { "comment": "主程序:始终调用电机运行子程序", "rungs": [
+          { "kind": "alwaysOn" },
+          { "kind": "box", "mnemonic": "CALL", "operands": [{ "kind": "label", "value": "SBR0" }] }
+        ] }
+      ]
+    },
+    {
+      "type": "SBR", "name": "电机运行", "number": "0",
+      "networks": [
+        { "comment": "启动 I0.0 置位电机", "rungs": [ { "kind": "contact", "addr": "I0.0" }, { "kind": "set", "addr": "Q0.0", "n": 1 } ] },
+        { "comment": "停止 I0.1 复位电机", "rungs": [ { "kind": "contact", "addr": "I0.1" }, { "kind": "reset", "addr": "Q0.0", "n": 1 } ] },
+        { "comment": "运行触发 5 秒定时,到时置位预热完成", "rungs": [
+          { "kind": "contact", "addr": "Q0.0" },
+          { "kind": "box", "mnemonic": "TON", "operands": ["T37", 500] },
+          { "kind": "and", "addr": "T37" },
+          { "kind": "set", "addr": "M0.0", "n": 1 }
+        ] },
+        { "comment": "预热完成上升沿,运行次数加一", "rungs": [
+          { "kind": "contact", "addr": "M0.0" },
+          { "kind": "rise" },
+          { "kind": "box", "mnemonic": "INC_W", "operands": ["VW100"] }
+        ] },
+        { "comment": "累计达 50 次亮指示灯", "rungs": [
+          { "kind": "box", "mnemonic": "LDW>=", "operands": ["VW100", 50] },
+          { "kind": "coil", "addr": "Q0.1" }
+        ] }
+      ]
+    }
+  ]
+}

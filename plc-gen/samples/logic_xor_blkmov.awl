@@ -1,0 +1,26 @@
+ORGANIZATION_BLOCK 主程序:OB1
+TITLE=
+BEGIN
+// 一组逻辑运算盒共用 SM0.0 使能,同网并列(对应 MicroWIN 原 smart:一个 Network 内 LD SM0.0 一次,盒自上而下各自消耗 RLO=EN)
+Network 1 
+LD      SM0.0
+MOVW    VW0, VW4
+ANDW    VW2, VW4
+MOVW    VW10, VW14
+ORW     VW12, VW14
+MOVW    VW20, VW24
+XORW    VW22, VW24
+MOVW    VW30, VW32
+INVW    VW32
+BMW     VW40, VW100, 10
+Network 2 
+// 预留
+Network 3 
+// 预留
+Network 4 
+// 预留
+Network 5 
+// 预留
+Network 6 
+// 预留
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,130 @@
+# ============================================================================
+# plc-gen 的 git 忽略规则
+# ============================================================================
+# 设计原则:只纳入"会改动、需要历史"的文本与小型二进制;
+#           不变的大体积官方资料**不入库**(它们随文件夹移植,不必存历史)。
+# ----------------------------------------------------------------------------
+
+# ---- 1) 官方资料(不变、体积大,不入库;靠拷文件夹携带) ----
+# 官方系统手册 PDF(约 28MB)
+# 官方 PDF 大文件不入库(约 28MB,不变,靠拷文件夹携带)
+docs/official/*.pdf
+# 但**知识库是我们自己的成果,必须入库**(kb 目录 + README)
+!docs/official/kb/
+!docs/official/README.md
+# 官方帮助手册解包(922 页 html+图,约 25MB)
+samples/_chm_out2/
+# 解包临时目录
+samples/_chm_tmp/
+
+# ---- 2) Office / 系统临时文件 ----
+~$*
+*.tmp
+*.temp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 2b) 提交信息中转文件 ----
+# 教训:PowerShell 不支持 heredoc/多行 -m,故用 `git commit -F <文件>`;
+#       但用完忘删就会误提交进库(2026-09-12 清理掉 3 个残留:_m10/_m6/_msg9.txt;
+#       2026-09-15 又误提交 _cm.txt —— 因规则只覆盖 _msg*/_m*,漏了 _cm*)。
+# 规则:凡"下划线开头的短名 .txt"一律视为提交信息中转,全部忽略(不再逐个补)。
+_msg*.txt
+_m*.txt
+_cm*.txt
+_*.txt
+.git-msg*.txt
+COMMIT_MSG*.txt
+
+# ---- 3) 逆向分析中间产物(可重新生成,不值当存历史) ----
+*.inflated.bin
+*.strings.map.txt
+
+# ---- 4) 生成产物(可由 spec/工具重新生成) ----
+# 语义:tools/plc-program.mjs 等生成的 .awl/.txt/.md 交付物若放在 samples 下,
+#       需要留档时用 git add -f 强制加入;默认忽略避免噪音。
+# 注意:主人实测的**参考语料**(如 samples/中央供料/中央供料系统基础工艺/*.awl|*.smart)
+#       是权威依据,必须入库 → 用 ! 规则显式保留。
+#       (2026-09-12 samples 升级为"工艺/工程"两级目录:交付工程一律落 samples/<工艺>/<工程>/)
+samples/*_spec.json
+samples/*_README.md
+samples/*_db.txt
+samples/*_system_block.md
+
+# ---- 5) 显式保留(覆盖上面的宽泛规则) ----
+# 主人实测/权威语料 —— 必须入库
+!samples/中央供料/**
+!samples/refbase.awl
+!samples/数据块测试.txt
+!samples/pump_rotation.awl
+!samples/pump_rotation_符号表.xlsx
+!samples/pump_symbols_符号表.xlsx
+
+# ---- 6) 临时构建目录(工具运行时创建,用完自动删;中途崩溃会残留)----
+#   gen-smart / 各调试脚本用 mkdtemp 在 samples/ 下建 _xxx-随机 目录。
+#   2026-10-21 教训:一次提交误把 5 个 _smartbuild-*/ 目录(2 万多行)带进仓库。
+samples/_smartbuild-*/
+samples/_dbg*/
+samples/_probe/
+samples/_test_*/
+samples/_*.smart
+# 2026-12-04 补:下划线开头的**整个子目录**也是侦察工作区(_base/_calib/_modtest/_tpltest/_sbprobe…)。
+# 旧规则只匹配"目录内单层的 *.smart",这些子目录里的 awl/json/md 全漏网,一次 git status 就一堆。
+# ⚠️ 放在 §5 显式保留规则之后,以免覆盖 !samples/中央供料/**。
+samples/_*/
+
+# ---- 7) L2 侦察工作区(探查脚本/中间 .smart;结论已写进 _l2/*.md 与 KB G38)----
+_l2/work/
+_l2/*.cs
+_l2/*.exe
+
+# ---- 7) 归档目录(与项目同级生成,不应进入仓库) ----
+../plc-gen-archive-*/
+
+# ---- 8) 探针工作区(2026-10-22 系统块/模块清单逆向;结论见 docs/kb/project/sysblock-reverse-2026-10-22.md)----
+#   _sb/ 是临时探针目录:C# 探针源码 + 编译产物 + 解压出的中间数据 + 550 文件清单。
+#   中间数据可重新生成(all.mjs/scan550.mjs/mdl.mjs),不入库。
+_sb/work/
+_sb/*.exe
+_sb/*.raw
+_sb/*.json
+_sb/*.txt
+
+# ---- 9) 扩展模块探针(2026-10-22/23;结论见 docs/kb/project/sysblock-module-deadend-2026-10-23.md)----
+_sb/ctl*/
+_sb/pf/
+_sb/work/
+
+# ---- 10) 根目录一次性探针脚本(2026-10-23/30 逆向期)----
+#   教训:这些 `_probe_*.mjs` / `_chk*.mjs` / `_t*.mjs` / `_scan*.mjs` 是逐个实验随手建的,
+#   一次 `git status` 就看到 60+ 个未跟踪文件,极易误提交。
+#   它们的结论都已写进 docs/kb/project/(sysblock-*.md / smart-read-absorb-*.md),
+#   脚本本身可随时重写 ⇒ 一律忽略。
+#   ⚠️ 只匹配根目录(`/_`),不影响 lib/platform/tools/test 下的正式文件。
+/_*.mjs
+/_engprobe/
+/_fakeinstall/
+/_decode_test/
+/_decode_sb/
+/_p/
+
+# ---- 10b) 归档目录(2026-12-08 整理)----
+#   把根目录一次性探针/临时文件收进 _archive/,保留可查但不进历史。
+#   (2026-12-08 归档 74 个未跟踪的下划线临时文件 → _archive/根临时文件-2026-12-08/)
+/_archive/
+
+# ---- 10c) devicecaps.exe 的运行时副产物(2026-12-10)----
+#   platform/dll/devicecaps.exe 每次运行都会在**自己所在目录**写 devicecaps.log 与
+#   devicecaps.out.json(结果主通道是 stdout,这两个只是它自己的现场记录)。
+#   结论已固化进 platform/device-caps.mjs 的 FALLBACK_CAPS 与 KB,这两个文件每次
+#   重跑都会变 ⇒ 不入库(否则每跑一次生成器就多一处未提交改动)。
+platform/dll/devicecaps.log
+platform/dll/devicecaps.out.json
+
+# ---- 11) Python 字节码缓存(2026-12-04 教训)----
+#   跑 tools/gen-roadmap-*.py 会在 tools/__pycache__/ 生成 .pyc,
+#   `git add -A` 会把它带进库(提交 e213cb5 里就误入了一个)。
+#   字节码是构建产物,不入历史。
+__pycache__/
+*.pyc

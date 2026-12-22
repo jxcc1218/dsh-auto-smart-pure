@@ -1,0 +1,35 @@
+ORGANIZATION_BLOCK 程序块:OB1
+TITLE=
+BEGIN
+// 主程序:始终调用电机运行子程序
+Network 1 
+LD      SM0.0
+CALL    SBR0
+END_ORGANIZATION_BLOCK
+SUBROUTINE_BLOCK 电机运行:SBR0
+TITLE=
+BEGIN
+// 启动 I0.0 置位 Q0.0
+Network 1 
+LD      I0.0
+S       Q0.0, 1
+// 停止 I0.1 复位 Q0.0
+Network 2 
+LD      I0.1
+R       Q0.0, 1
+// Q0.0运行触发5秒定时;到时置位预热完成(主线式,无栈)
+Network 3 
+LD      Q0.0
+TON     T37, +500
+A       T37
+S       M0.0, 1
+// M0.0 上升沿时运行次数+1
+Network 4 
+LD      M0.0
+EU
+INCW    VW100
+// 累计运行达50次亮灯Q0.1
+Network 5 
+LDW>=   VW100, +50
+=       Q0.1
+END_SUBROUTINE_BLOCK

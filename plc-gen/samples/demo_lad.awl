@@ -1,0 +1,13 @@
+ORGANIZATION_BLOCK Main:OB1
+TITLE=Demo_Start_Stop
+// demo start/stop motor (ladder)
+BEGIN
+Network 1 
+LD     I0.0
+O      Q0.0
+AN     I0.1
+=      Q0.0
+Network 2 
+LD     Q0.0
+=      M0.0
+END_ORGANIZATION_BLOCK
