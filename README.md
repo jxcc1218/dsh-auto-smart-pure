@@ -1,5 +1,7 @@
 # dsh-auto-smart-pure — 通用 PLC 程序工具链
 
+**中文 | [English](README.en.md)**
+
 把自然语言/结构化需求变成 **STEP 7-Micro/WIN SMART** 可导入并渲染成梯形图（LAD）的 `.awl` 程序；配合官方引擎封装可进一步生成 `.smart` 工程。
 
 
